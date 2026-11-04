@@ -422,7 +422,8 @@ else
             var totalAmount = payload.TotalAmount + (_fee ?? 0);
             _result = await TransactionHelper.BroadcastContractCallAsync(
                 Backend, TxTracker, Seed, dest, totalAmount, tick, payload,
-                $"SendToMany: {payload.Transfers.Count} recipients, {payload.TotalAmount:N0} QU + {(_fee ?? 0):N0} fee");
+                $"SendToMany: {payload.Transfers.Count} recipients, {payload.TotalAmount:N0} QU + {(_fee ?? 0):N0} fee",
+                autoTick: _targetTick == 0);
 
             // Collect unknown recipients for address book prompt
             _unknownRecipients.Clear();

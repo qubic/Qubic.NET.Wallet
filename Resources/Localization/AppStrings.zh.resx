@@ -1270,6 +1270,51 @@
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>自动批准开发账户</value>
   </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>请求日志</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>每个传入请求以及此钱包返回的响应。</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>暂无请求。</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>方法</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>客户端</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>请求</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>响应</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>已拒绝</value>
+  </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
   </data>

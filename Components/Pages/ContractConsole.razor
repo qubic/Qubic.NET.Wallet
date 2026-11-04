@@ -351,7 +351,8 @@ else
             var name = Contracts.GetName(_contractIndex) ?? $"#{_contractIndex}";
             var entry = Contracts.Catalog.Get(_contractIndex)?.Procedures.FirstOrDefault(p => p.InputType == _inputType)?.Name ?? $"procedure {_inputType}";
             _txHash = await TransactionHelper.BroadcastContractCallAsync(Backend, TxTracker, Seed,
-                QubicContracts.GetContractIdentity(_contractIndex), _amount, tick, payload, $"{name}: {entry}");
+                QubicContracts.GetContractIdentity(_contractIndex), _amount, tick, payload, $"{name}: {entry}",
+                autoTick: _targetTick == 0);
             _sentTick = tick;
             _receiptNote = Loc["Msg_BroadcastCheck"];
         }

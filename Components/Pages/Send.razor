@@ -172,7 +172,9 @@ else
             var dest = Qubic.Core.Entities.QubicIdentity.FromIdentity(_destination!.Trim());
             var description = $"Send {FormatQu(_amount)} QU" + (string.IsNullOrEmpty(_paymentMessage) ? "" : $" — {_paymentMessage}");
             var tx = await Seed.SignTransferAsync(dest, _amount, _resolvedTick,
-                Qubic.Services.Signing.SigningContext.InApp(description));
+                Qubic.Services.Signing.SigningContext.InApp(description), autoTick: _targetTick == 0);
+            // Auto-tick is re-picked at signing; use the tick actually signed for tracking/display.
+            _resolvedTick = tx.Tick;
             _result = await TransactionHelper.BroadcastAndTrackAsync(
                 Backend, TxTracker, Seed, tx,
                 dest.ToString(), _amount, _resolvedTick, description);

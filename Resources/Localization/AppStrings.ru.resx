@@ -1270,6 +1270,51 @@
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>Авто-одобрение dev-аккаунтов</value>
   </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>Журнал запросов</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>Каждый входящий запрос и ответ, отправленный этим кошельком.</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>Пока нет запросов.</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>Метод</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>Запрос</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>Ответ</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>ок</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>отклонено</value>
+  </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
   </data>

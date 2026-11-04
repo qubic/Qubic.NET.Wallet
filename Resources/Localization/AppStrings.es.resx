@@ -1270,6 +1270,51 @@
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>Aprobar automáticamente cuentas dev</value>
   </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>Registro de solicitudes</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>Cada solicitud entrante y la respuesta que esta cartera devolvió.</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>Aún no hay solicitudes.</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>Método</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>Resultado</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>Solicitud</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>Respuesta</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>ok</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>rechazado</value>
+  </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
   </data>

@@ -889,10 +889,12 @@ else
     private async Task<uint> GetTick() =>
         await TransactionHelper.ResolveTargetTickAsync(Backend, TickMonitor, Settings);
 
+    // autoTick:false — some MSVault flows (asset rights then deposit) sequence ticks deliberately
+    // (tick, tick+1); re-picking the tick per transaction at signing would break that ordering.
     private async Task Broadcast(long amount, uint tick, Qubic.Core.Payloads.ITransactionPayload payload, string desc)
     {
         var dest = Qubic.Core.Entities.QubicIdentity.FromPublicKey(Qubic.Core.QubicContracts.GetContractPublicKey(ContractIndex));
-        _result = await TransactionHelper.BroadcastContractCallAsync(Backend, TxTracker, Seed, dest, amount, tick, payload, desc);
+        _result = await TransactionHelper.BroadcastContractCallAsync(Backend, TxTracker, Seed, dest, amount, tick, payload, desc, autoTick: false);
     }
 
     private void RegisterVault()
