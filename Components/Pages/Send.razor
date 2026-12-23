@@ -57,7 +57,7 @@ else
                     </div>
                     <div class="mb-2">
                         <label class="form-label small">@Loc["Send_Amount"]</label>
-                        <input type="number" class="form-control form-control-sm" min="1" @bind="_amount" />
+                        <QuAmountInput @bind-Value="_amount" Min="1" />
                         @if (BalanceSvc.Balance != null)
                         {
                             <div class="d-flex gap-1 mt-1">
@@ -245,7 +245,7 @@ else
         _dismissSaveContact = true;
     }
 
-    private static string FormatQu(long amount) => amount.ToString("N0");
+    private static string FormatQu(long amount) => QuAmountFormat.Format(amount);
 
     public void Dispose()
     {

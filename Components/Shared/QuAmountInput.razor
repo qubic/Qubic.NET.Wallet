@@ -1,0 +1,129 @@
+@inject IJSRuntime JS
+
+@* A QU amount box: shows the value with a thousand separator ("1,250,000") and reads the typed or
+   pasted value back into a whole number of QU. Use it everywhere a QU amount is entered — a
+   type="number" input cannot show a separator, because the browser rejects a value that has one.
+
+   Usage:  <QuAmountInput @bind-Value="_amount" Min="1" />
+           <QuAmountInput Value="@_fee" ValueChanged="v => _fee = v" Placeholder="0" />
+
+   The separator appears as you type: "1250000" reads "1,250,000" on the way in, not only once the
+   box loses focus (wwwroot/qu-amount.js groups the digits and keeps the caret where you were
+   typing; letters never make it into the box). The amount behind it moves with every keystroke, so
+   totals, fees and payment links keep up. Text holding no number — a pasted "12abc", "1e6", "0x10"
+   — keeps the previous value and is replaced by it; an empty box is 0. Zero renders as an empty
+   box. Losing focus (Enter does that too) is still when the amount is settled and Min is applied. *@
+<input @key="_revision" @ref="_input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+       class="form-control mono @SizeClass @CssClass"
+       value="@Display" @oninput="OnInput" @onchange="OnChange" placeholder="@Placeholder" aria-label="@AriaLabel" />
+
+@code {
+    /// <summary>The amount, in whole QU.</summary>
+    [Parameter] public long Value { get; set; }
+    [Parameter] public EventCallback<long> ValueChanged { get; set; }
+
+    /// <summary>Lowest accepted amount once entry is settled; an emptied box always means 0.</summary>
+    [Parameter] public long Min { get; set; }
+
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+
+    private string SizeClass => "form-control-sm";
+
+    /// <summary>
+    /// Bumped when the text in the box has to be replaced without the script being there to do it
+    /// (a rejected entry, or an amount clamped to Min): Blazor only patches an attribute whose
+    /// rendered value changed, so re-rendering the same value would leave the old text on screen.
+    /// </summary>
+    private int _revision;
+    private ElementReference _input;
+    private int _attachedRevision = -1;
+
+    private string Text => QuAmountFormat.FormatOrEmpty(Value);
+
+    /// <summary>
+    /// What the box shows: the amount, grouped. A typed "0" stays on screen while it is being
+    /// typed — zero renders as an empty box once entry is settled.
+    /// </summary>
+    private string Display => _pending != null && Value == 0 ? _pending : Text;
+    private string? _pending;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_attachedRevision == _revision) return;
+        try
+        {
+            await JS.InvokeVoidAsync("qbQuAmount.attach", _input);
+            _attachedRevision = _revision;
+        }
+        catch (JSException)
+        {
+            _attachedRevision = _revision;   // script missing: still formats on blur
+        }
+        catch (InvalidOperationException) { /* prerendering: try again on the next render */ }
+        catch (JSDisconnectedException) { }
+    }
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        await ReadAsync(e, settle: false);
+    }
+
+    private async Task OnChange(ChangeEventArgs e)
+    {
+        await ReadAsync(e, settle: true);
+    }
+
+    /// <summary>
+    /// Reads what the box holds into the amount. While typing (<paramref name="settle"/> false)
+    /// Min is not applied — "0" on the way to "500" must not jump to 1 — and a bad entry keeps
+    /// the amount it landed on; losing focus settles both.
+    /// </summary>
+    private async Task ReadAsync(ChangeEventArgs e, bool settle)
+    {
+        var raw = e.Value?.ToString() ?? "";
+        var typed = raw.Trim();
+        var previous = Value;
+
+        long next;
+        var emptied = typed.Length == 0;
+        var numeric = !emptied && QuAmountFormat.IsNumeric(typed);
+        if (emptied) next = 0;     // an emptied box means "no amount", even when Min is set
+        else if (numeric) next = QuAmountFormat.Parse(typed, previous);
+        else next = previous;   // not a number: keep what was there
+
+        if (settle && !emptied && Min > 0 && next < Min) next = Min;
+
+        if (next != previous)
+        {
+            Value = next;
+            await ValueChanged.InvokeAsync(next);
+        }
+
+        // A typed "0" stays visible while it is being typed; zero renders as an empty box once
+        // entry is settled. Rendering it keeps this component's own re-render from blanking it.
+        _pending = numeric && next == 0 && !settle ? "0" : null;
+        await ResyncAsync(raw, Display);
+    }
+
+    /// <summary>
+    /// Makes the box show <paramref name="display"/> when it does not already — the typed text
+    /// grouped ("1250000" -> "1,250,000"), or the previous amount again when the entry was
+    /// rejected. Done in the browser when the script is there, so focus and caret stay put;
+    /// otherwise the element is rebuilt.
+    /// </summary>
+    private async Task ResyncAsync(string raw, string display)
+    {
+        if (raw == display) return;
+        try
+        {
+            await JS.InvokeVoidAsync("qbQuAmount.sync", _input, raw, display);
+            return;
+        }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+        catch (JSDisconnectedException) { }
+        _revision++;
+    }
+}
