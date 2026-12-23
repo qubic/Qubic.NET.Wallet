@@ -344,7 +344,7 @@ else if ((_myAskOrders != null && _myAskOrders.Count > 0) || (_myBidOrders != nu
                         else @* Ask / Bid *@
                         {
                             <div class="mb-2"><label class="form-label-sm">@Loc["QX_PricePerShare"]</label>
-                                <input type="number" class="form-control form-control-sm" min="1" @bind="_actionPrice" /></div>
+                                <QuAmountInput @bind-Value="_actionPrice" Min="1" /></div>
                             <div class="mb-2"><label class="form-label-sm">Number of Shares@(_actionMode == ActionMode.Ask ? $" (max: {_actionMaxShares:N0})" : "")</label>
                                 <input type="number" class="form-control form-control-sm" min="1"
                                        max="@(_actionMode == ActionMode.Ask ? _actionMaxShares : long.MaxValue)" @bind="_actionShares" /></div>

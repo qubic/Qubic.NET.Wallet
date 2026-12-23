@@ -671,7 +671,7 @@ class Program
                 await Pace();
             }
 
-            var amountInput = page.Locator("input[type='number']").First;
+            var amountInput = page.Locator("input[inputmode='numeric']").First;
             if (await amountInput.IsVisibleAsync())
             {
                 await amountInput.FillAsync("1");
@@ -711,7 +711,7 @@ class Program
                 await destInput.FillAsync("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
                 await Pace();
             }
-            var amountInput = page.Locator("input[type='number']").First;
+            var amountInput = page.Locator("input[inputmode='numeric']").First;
             if (await amountInput.IsVisibleAsync())
             {
                 await amountInput.FillAsync("1000");
@@ -748,7 +748,7 @@ class Program
 
             // Fill 3 recipient rows (they start at index 0)
             var addrInputs = page.Locator("input.mono[placeholder*='IDENTITY'], input.mono[placeholder*='identity']");
-            var amtInputs = page.Locator("input[type='number'][placeholder*='Amount'], input[type='number'][min='0']");
+            var amtInputs = page.Locator("input[inputmode='numeric']");
             var addrCount = await addrInputs.CountAsync();
 
             for (int i = 0; i < Math.Min(addrCount, 3); i++)
@@ -904,7 +904,7 @@ class Program
 
         // [SCENE: tab_deposit] — Deposit tab
         await ClickTab(page, "Deposit");
-        var depAmountInput = page.Locator("input[type='number'][min='1']").First;
+        var depAmountInput = page.Locator("input[inputmode='numeric']").First;
         if (await depAmountInput.IsVisibleAsync())
         {
             await depAmountInput.FillAsync("10000");

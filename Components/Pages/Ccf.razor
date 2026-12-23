@@ -188,7 +188,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">@Loc["CCF_AmountQu"]</label>
-                        <input type="number" class="form-control form-control-sm" @bind="_propAmount" min="0" />
+                        <QuAmountInput @bind-Value="_propAmount" />
                     </div>
                     @if (TickMonitor.IsConnected)
                     {
@@ -214,7 +214,7 @@
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label">@Loc["CCF_AmountPerPeriodQu"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_propAmountPerPeriod" min="0" />
+                                <QuAmountInput Value="@((long)_propAmountPerPeriod)" ValueChanged="v => _propAmountPerPeriod = (ulong)v" />
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label">@Loc["CCF_NumPeriods"]</label>
