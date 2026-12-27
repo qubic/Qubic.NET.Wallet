@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Remove all tracked transactions?</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 tracked transaction previously shown as "Unknown" was found in your history and marked confirmed.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} tracked transactions previously shown as "Unknown" were found in your history and marked confirmed.</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Register</value>
   </data>

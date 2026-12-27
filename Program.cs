@@ -138,6 +138,8 @@ class Program
         services.AddSingleton<WalletSyncService>();
         services.AddSingleton<WalletStorageService>();
         services.AddSingleton<TransactionTrackerService>();
+        services.AddSingleton<Qubic.Net.Wallet.Services.TrackedTxReconciler>();
+        services.AddHostedService(sp => sp.GetRequiredService<Qubic.Net.Wallet.Services.TrackedTxReconciler>());
         services.AddSingleton<AssetRegistryService>();
         services.AddSingleton<PeerAutoDiscoverService>();
         services.AddSingleton<QubicStaticService>();

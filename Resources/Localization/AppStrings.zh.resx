@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>移除所有已跟踪的交易？</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>之前显示为“未知”的 1 笔已跟踪交易已在历史记录中找到并标记为已确认。</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>之前显示为“未知”的 {0} 笔已跟踪交易已在历史记录中找到并标记为已确认。</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>注册</value>
   </data>

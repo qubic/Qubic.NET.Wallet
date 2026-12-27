@@ -24,6 +24,7 @@
 @inject Qubic.Services.Signing.SigningReviewService SigningReview
 @inject Qubic.WalletConnect.QubicWalletConnectService WalletConnectSvc
 @inject Qubic.Net.Wallet.LocalApi.LocalSigningEndpoint LocalEndpoint
+@inject Qubic.Net.Wallet.Services.TrackedTxReconciler Reconciler
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 <div class="d-flex flex-column vh-100">
@@ -252,6 +253,21 @@
 <VaultSwitchDialog @ref="_switchDlg" OnChanged="OnVaultSwitched" />
 <FeaturesDialog OnSaved="OnFeaturesSaved" />
 
+@* ── Tracked-tx repair notice (Unknown rows fixed from synced history) ── *@
+@if (_reconciled > 0 && !_dismissReconciled)
+{
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+        <div class="toast show align-items-center text-bg-light border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>@string.Format(_reconciled == 1 ? Loc["TH_ReconciledCount"] : Loc["TH_ReconciledCountPlural"], _reconciled)
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" aria-label="Close" @onclick="() => _dismissReconciled = true"></button>
+            </div>
+        </div>
+    </div>
+}
+
 @* ── Save-to-Vault Modal ── *@
 @if (_showSaveToVault && Seed.HasSeed)
 {
@@ -384,6 +400,22 @@
     private string _saveVaultPasswordConfirm = "";
     private string? _saveVaultError;
 
+    // Tracked-transaction repair notice (Unknown rows fixed from synced history)
+    private int _reconciled;
+    private bool _dismissReconciled;
+
+    private void OnReconciled(int count)
+    {
+        if (_disposed) return;
+        InvokeAsync(() =>
+        {
+            if (_disposed) return;
+            _reconciled += count;
+            _dismissReconciled = false;
+            StateHasChanged();
+        });
+    }
+
     // Add-to-vault modal (existing vault)
     private bool _showAddToVault;
     private string _addToVaultLabel = "";
@@ -393,6 +425,7 @@
     protected override async Task OnInitializedAsync()
     {
         TickMonitor.OnTickChanged += OnTickChanged;
+        Reconciler.OnReconciled += OnReconciled;
         TickDrift.OnDriftChanged += OnDriftChanged;
         Vault.OnVaultChanged += OnVaultChanged;
         AutoLock.OnAutoLockTriggered += OnAutoLockTriggered;
@@ -511,7 +544,11 @@
                 TxTracker.SetEncryptionKey(_seedInput);
                 _seedInput = null;
             }
-            catch { }
+            catch (Exception ex)
+            {
+                // Unlock must never crash the layout, but the failure must be visible.
+                Console.Error.WriteLine($"[Wallet] Unlock failed: {ex.GetType().Name}: {ex.Message}");
+            }
         }
     }
 
@@ -889,6 +926,7 @@
     {
         _disposed = true;
         TickMonitor.OnTickChanged -= OnTickChanged;
+        Reconciler.OnReconciled -= OnReconciled;
         TickDrift.OnDriftChanged -= OnDriftChanged;
         NetworkSwitch.OnSwitched -= OnNetworkSwitched;
         Seed.OnSeedChanged -= OnSeedChanged;
