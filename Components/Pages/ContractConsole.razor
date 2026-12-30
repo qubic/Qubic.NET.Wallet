@@ -87,7 +87,7 @@ else
                         <div class="row g-2 mb-2">
                             <div class="col-md-6">
                                 <label class="form-label small">@Loc["CC_AmountCall"]</label>
-                                <input type="number" min="0" class="form-control form-control-sm" @bind="_amount" />
+                                <QuAmountInput @bind-Value="_amount" Placeholder="0" />
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small">@Loc["Send_TargetTick"]</label>

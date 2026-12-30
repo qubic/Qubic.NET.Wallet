@@ -283,7 +283,7 @@ else
                         <input type="number" class="form-control form-control-sm" min="0" @bind="_depVaultId"
                                placeholder="@Loc["MV_VaultIdPlaceholder"]" /></div>
                     <div class="mb-2"><label class="form-label-sm">@Loc["Send_Amount"]</label>
-                        <input type="number" class="form-control form-control-sm" min="1" @bind="_depAmount" /></div>
+                        <QuAmountInput @bind-Value="_depAmount" Min="1" /></div>
                     <button class="btn btn-primary" @onclick="Deposit" disabled="@_sending">@(_sending ? Loc["MV_Depositing"] : Loc["MV_Deposit"])</button>
                     @if (_fees != null) { <div class="form-text">Fee: @_fees.Value.deposit.ToString("N0") QU</div> }
                 </div></div>
@@ -318,7 +318,7 @@ else
                         <div class="mb-2"><label class="form-label-sm">@Loc["AS_DestinationIdentity"]</label>
                             <AddressInput @bind-Value="_relDest" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["Send_Amount"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_relAmount" /></div>
+                            <QuAmountInput Value="@((long)_relAmount)" ValueChanged="v => _relAmount = (ulong)v" /></div>
                     }
                     <button class="btn btn-primary" @onclick="ReleaseOrReset" disabled="@_sending">
                         @(_sending ? Loc["Send_Sending"] : (_resetMode ? Loc["MV_ResetRelease"] : Loc["MV_ReleaseToRadio"]))
@@ -332,19 +332,19 @@ else
                     <p class="small text-muted">@Loc["MV_VoteDesc"]</p>
                     <div class="row g-2 mb-2">
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeRegistering"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfRegFee" /></div>
+                            <QuAmountInput Value="@((long)_vfRegFee)" ValueChanged="v => _vfRegFee = (ulong)v" /></div>
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeRelease"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfRelFee" /></div>
+                            <QuAmountInput Value="@((long)_vfRelFee)" ValueChanged="v => _vfRelFee = (ulong)v" /></div>
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeReset"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfResetFee" /></div>
+                            <QuAmountInput Value="@((long)_vfResetFee)" ValueChanged="v => _vfResetFee = (ulong)v" /></div>
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeHolding"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfHoldFee" /></div>
+                            <QuAmountInput Value="@((long)_vfHoldFee)" ValueChanged="v => _vfHoldFee = (ulong)v" /></div>
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeDeposit"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfDepFee" /></div>
+                            <QuAmountInput Value="@((long)_vfDepFee)" ValueChanged="v => _vfDepFee = (ulong)v" /></div>
                         <div class="col-md-4"><label class="form-label-sm">@Loc["MV_FeeBurn"]</label>
-                            <input type="number" class="form-control form-control-sm" min="0" @bind="_vfBurnFee" /></div>
+                            <QuAmountInput Value="@((long)_vfBurnFee)" ValueChanged="v => _vfBurnFee = (ulong)v" /></div>
                     </div>
                     <button class="btn btn-primary" @onclick="VoteFeeChange" disabled="@_sending">@(_sending ? Loc["MV_Voting"] : Loc["MV_VoteFeeChange"])</button>
                     <div class="form-text">@Loc["MV_NoVoteFee"]</div>

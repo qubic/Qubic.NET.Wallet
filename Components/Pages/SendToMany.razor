@@ -38,8 +38,9 @@ else
                                               Placeholder="Identity (60 chars)" />
                             </div>
                             <div class="col-3">
-                                <input type="number" class="form-control form-control-sm" placeholder="@Loc["Common_AmountField"]"
-                                       @bind="_recipients[idx].Amount" />
+                                <QuAmountInput Value="@_recipients[idx].Amount"
+                                               ValueChanged="(v) => _recipients[idx].Amount = v"
+                                               Placeholder="@Loc["Common_AmountField"]" />
                             </div>
                             <div class="col-2">
                                 @if (_recipients.Count > 1)
@@ -336,6 +337,48 @@ else
 
     private void AddRecipient() { if (_recipients.Count < 25) _recipients.Add(new()); }
 
+    /// <summary>
+    /// Splits a recipient line into its identity and amount. Tab, semicolon, comma and space are all
+    /// accepted as the divider, and the first divider that yields a valid identity followed by a
+    /// number wins — because a comma or space can also be grouping <em>inside</em> an amount
+    /// (<c>1,250,000</c>, <c>1 250 000</c>), a tab- or semicolon-separated line must not be split at
+    /// the commas of its amount. Returns null when no divider yields an identity and a number, so the
+    /// caller can report the line as malformed.
+    /// </summary>
+    private static (string Identity, string Amount)? TrySplitRecipient(string line)
+    {
+        // Tab and semicolon can never be part of an identity or an amount, so they decide outright.
+        foreach (var separator in new[] { '\t', ';' })
+        {
+            var candidate = line.Split(separator, 2, StringSplitOptions.TrimEntries);
+            if (IsIdentityAndAmount(candidate)) return (candidate[0].Trim(), candidate[1]);
+        }
+
+        // Comma and space may be grouping inside the amount, so only accept them when the pieces
+        // actually validate.
+        foreach (var separator in new[] { ',', ' ' })
+        {
+            var candidate = line.Split(separator, 2, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            if (IsIdentityAndAmount(candidate)) return (candidate[0].Trim(), candidate[1]);
+        }
+
+        return null;
+    }
+
+    private static bool IsIdentityAndAmount(string[] parts) =>
+        parts.Length == 2
+        && IdentityValidation.Validate(parts[0].Trim()) == null
+        && QuAmountFormat.IsNumeric(parts[1]);
+
+    /// <summary>The divider order used before grouped amounts existed, kept only to word error messages.</summary>
+    private static string[] SplitOnFirstSeparator(string line)
+    {
+        if (line.Contains(',')) return line.Split(',', 2, StringSplitOptions.TrimEntries);
+        if (line.Contains(';')) return line.Split(';', 2, StringSplitOptions.TrimEntries);
+        if (line.Contains('\t')) return line.Split('\t', 2, StringSplitOptions.TrimEntries);
+        return line.Split(' ', 2, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+    }
+
     private void ImportRecipients()
     {
         _importError = null;
@@ -350,20 +393,24 @@ else
             if (string.IsNullOrWhiteSpace(line)) continue;
 
             // Try comma, semicolon, tab, or space as separator
-            string[] parts;
-            if (line.Contains(',')) parts = line.Split(',', 2, StringSplitOptions.TrimEntries);
-            else if (line.Contains(';')) parts = line.Split(';', 2, StringSplitOptions.TrimEntries);
-            else if (line.Contains('\t')) parts = line.Split('\t', 2, StringSplitOptions.TrimEntries);
-            else parts = line.Split(' ', 2, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-
-            var amountStr = parts.Length == 2 ? parts[1].Replace("'", "").Replace(".", "").Replace(",", "") : "";
-            if (parts.Length != 2 || !long.TryParse(amountStr, out var amount))
+            var split = TrySplitRecipient(line);
+            if (split is not { } parts)
             {
-                _importError = string.Format(Loc["Fmt_LineInvalidFormat"], i + 1);
+                // Nothing parsed: report the same errors as a plain first-separator split would.
+                var fallback = SplitOnFirstSeparator(line);
+                if (fallback.Length != 2 || !QuAmountFormat.IsNumeric(fallback[1]))
+                {
+                    _importError = string.Format(Loc["Fmt_LineInvalidFormat"], i + 1);
+                    return;
+                }
+                var fallbackErr = IdentityValidation.Validate(fallback[0].Trim());
+                _importError = fallbackErr == null
+                    ? string.Format(Loc["Fmt_LineInvalidFormat"], i + 1)
+                    : string.Format(Loc["Fmt_LineErr"], i + 1, fallbackErr);
                 return;
             }
-
-            var identity = parts[0].Trim();
+            var amount = QuAmountFormat.Parse(parts.Amount);
+            var identity = parts.Identity;
             var idErr = IdentityValidation.Validate(identity);
             if (idErr != null)
             {

@@ -52,7 +52,7 @@ else
                     <p class="small text-muted">@Loc["Receive_PaymentHelp"] <code>qubic:</code> @Loc["Receive_PaymentHelpTail"]</p>
                     <div class="mb-2">
                         <label class="form-label small">@Loc["Send_Amount"]</label>
-                        <input type="number" min="1" class="form-control form-control-sm" @bind="_reqAmount" @bind:after="Rebuild" />
+                        <QuAmountInput Value="@(_reqAmount ?? 0)" ValueChanged="OnAmountChanged" />
                     </div>
                     <div class="mb-2">
                         <label class="form-label small">@Loc["Common_Message"]</label>
@@ -79,6 +79,12 @@ else
     private string? _reqMessage;
 
     protected override void OnParametersSet() => Rebuild();
+
+    private void OnAmountChanged(long amount)
+    {
+        _reqAmount = amount;
+        Rebuild();
+    }
 
     private void Rebuild()
     {

@@ -74,11 +74,11 @@ else
                     @if (_liqAdd)
                     {
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_QuAmountTx"]</label>
-                            <input type="number" class="form-control form-control-sm" @bind="_liqQuAmount" /></div>
+                            <QuAmountInput @bind-Value="_liqQuAmount" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_AssetAmountDesired"]</label>
                             <input type="number" class="form-control form-control-sm" @bind="_liqAssetDesired" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_QuAmountMin"]</label>
-                            <input type="number" class="form-control form-control-sm" @bind="_liqQuMin" /></div>
+                            <QuAmountInput @bind-Value="_liqQuMin" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_AssetAmountMin"]</label>
                             <input type="number" class="form-control form-control-sm" @bind="_liqAssetMin" /></div>
                     }
@@ -87,7 +87,7 @@ else
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_BurnLiquidity"]</label>
                             <input type="number" class="form-control form-control-sm" @bind="_liqBurnAmount" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_QuAmountMin"]</label>
-                            <input type="number" class="form-control form-control-sm" @bind="_liqQuMin" /></div>
+                            <QuAmountInput @bind-Value="_liqQuMin" /></div>
                         <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_AssetAmountMin"]</label>
                             <input type="number" class="form-control form-control-sm" @bind="_liqAssetMin" /></div>
                     }
@@ -113,13 +113,13 @@ else
                     {
                         case "exactQuForAsset":
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_QuAmountInTx"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_swapAmount1" /></div>
+                                <QuAmountInput @bind-Value="_swapAmount1" /></div>
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_AssetOutMin"]</label>
                                 <input type="number" class="form-control form-control-sm" @bind="_swapAmount2" /></div>
                             break;
                         case "quForExactAsset":
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_MaxQuInTx"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_swapAmount1" /></div>
+                                <QuAmountInput @bind-Value="_swapAmount1" /></div>
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_ExactAssetOut"]</label>
                                 <input type="number" class="form-control form-control-sm" @bind="_swapAmount2" /></div>
                             break;
@@ -127,13 +127,13 @@ else
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_AssetAmountIn"]</label>
                                 <input type="number" class="form-control form-control-sm" @bind="_swapAmount1" /></div>
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_QuOutMin"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_swapAmount2" /></div>
+                                <QuAmountInput @bind-Value="_swapAmount2" /></div>
                             break;
                         case "assetForExactQu":
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_MaxAssetIn"]</label>
                                 <input type="number" class="form-control form-control-sm" @bind="_swapAmount1" /></div>
                             <div class="mb-2"><label class="form-label-sm">@Loc["QSwap_ExactQuOut"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_swapAmount2" /></div>
+                                <QuAmountInput @bind-Value="_swapAmount2" /></div>
                             break;
                     }
                     <button class="btn btn-primary" @onclick="ExecuteSwap" disabled="@_sending">@(_sending ? Loc["QSwap_Swapping"] : Loc["QSwap_Tab_Swap"])</button>
