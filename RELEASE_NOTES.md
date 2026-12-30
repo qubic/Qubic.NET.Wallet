@@ -1,3 +1,11 @@
+# v0.8.2
+
+## Fixes
+- **Tracked transactions no longer stay stuck on "Unknown".** Once the tracker gave up on a transaction (target tick long past, no verdict yet) it was never re-checked — even after the wallet's own history sync later recorded that same transaction with its outcome, so it kept showing "Unknown" in *Tracked* while the identical hash sat in *All Transactions* as an included transaction. While a wallet is open, a background reconciler now periodically matches Unknown tracked transactions against the synced history: a hash found there proves the transaction was included in a tick, the recorded outcome decides **Confirmed** vs **Failed** (inclusion without a recorded outcome counts as confirmed), and the repaired status is written back so every page shows it. A small toast tells you how many rows were repaired. Pending transactions are untouched, and Confirmed/Failed are never downgraded.
+- **Failed unlocks no longer fail silently.** If opening the wallet database throws during unlock, the error is now logged to the console instead of being swallowed.
+
+---
+
 # v0.8.1
 
 First public 0.8.x release. Brings multi-language support, a redesigned Vault page, computor governance, a send-progress dialog and a number of fixes. Covers everything since v0.7.1.

@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Alle verfolgten Transaktionen entfernen?</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 zuvor als "Unbekannt" angezeigte verfolgte Transaktion wurde in Ihrem Verlauf gefunden und als bestätigt markiert.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} zuvor als "Unbekannt" angezeigte verfolgte Transaktionen wurden in Ihrem Verlauf gefunden und als bestätigt markiert.</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Registrieren</value>
   </data>

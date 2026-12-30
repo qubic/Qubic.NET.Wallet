@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Удалить все отслеживаемые транзакции?</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 отслеживаемая транзакция, ранее показанная как «Неизвестно», найдена в истории и отмечена как подтверждённая.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} отслеживаемых транзакций, ранее показанных как «Неизвестно», найдено в истории и отмечено как подтверждённые.</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Регистрировать</value>
   </data>

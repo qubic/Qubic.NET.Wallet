@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Supprimer toutes les transactions suivies ?</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 transaction suivie affichée auparavant comme « Inconnue » a été trouvée dans votre historique et marquée comme confirmée.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} transactions suivies affichées auparavant comme « Inconnues » ont été trouvées dans votre historique et marquées comme confirmées.</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Enregistrer</value>
   </data>

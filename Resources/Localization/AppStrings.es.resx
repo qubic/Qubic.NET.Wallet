@@ -2722,6 +2722,12 @@
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>¿Eliminar todas las transacciones rastreadas?</value>
   </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 transacción rastreada mostrada antes como "Desconocida" se encontró en su historial y se marcó como confirmada.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} transacciones rastreadas mostradas antes como "Desconocidas" se encontraron en su historial y se marcaron como confirmadas.</value>
+  </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Registrar</value>
   </data>
