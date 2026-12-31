@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>身份</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>应用付款请求：粘贴 qubic: 链接（Ctrl+V）或点击读取其二维码——收款地址、金额和消息将自动填写。</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>读取二维码：点击使用已复制的图片或打开图片文件，也可将图片粘贴（Ctrl+V）或拖放到输入框。复制或粘贴的 qubic: 链接同样有效。</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>在图片中未找到二维码。</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>无法读取图片。</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>无法读取图片：{0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>余额</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>自动</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>更改</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>标签</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>加载余额中…</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>粘贴付款请求（qubic:… 链接或二维码图片）以填写表单</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>目标地址（60 位身份）</value>

@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Идентификатор</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Применить запрос платежа: вставьте ссылку qubic: (Ctrl+V) или нажмите, чтобы прочитать QR-код — получатель, сумма и сообщение заполнятся автоматически.</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Прочитать QR-код: нажмите, чтобы использовать скопированное изображение или открыть файл, либо вставьте (Ctrl+V) / перетащите изображение в поле. Скопированная или вставленная ссылка qubic: тоже подойдёт.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>В изображении не найден QR-код.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Не удалось прочитать изображение.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Не удалось прочитать изображение: {0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Баланс</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Авто</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Метка</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Загрузка баланса...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Вставьте запрос платежа (ссылку qubic:… или изображение QR), чтобы заполнить форму</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Получатель (идентификатор из 60 символов)</value>

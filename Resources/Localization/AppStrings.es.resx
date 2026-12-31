@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Identidad</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Aplicar una solicitud de pago: pegue un enlace qubic: (Ctrl+V) o haga clic para leer su código QR; destino, importe y mensaje se rellenan solos.</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Leer un código QR: haga clic para usar una imagen copiada o abra una, o pegue (Ctrl+V) / arrastre una imagen al campo. También sirve un enlace qubic: copiado o pegado.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>No se encontró ningún código QR en la imagen.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>No se pudo leer la imagen.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>No se pudo leer la imagen: {0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Saldo</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Auto</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Etiqueta</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Cargando saldo...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Pega una solicitud de pago (enlace qubic:… o imagen QR) para rellenar el formulario</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Destino (identidad de 60 caracteres)</value>
