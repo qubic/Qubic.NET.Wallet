@@ -397,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Авто</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Метка</value>
   </data>

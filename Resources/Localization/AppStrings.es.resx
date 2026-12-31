@@ -397,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Auto</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Etiqueta</value>
   </data>

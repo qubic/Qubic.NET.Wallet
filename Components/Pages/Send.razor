@@ -7,6 +7,7 @@
 @inject QubicSettingsService Settings
 @inject VaultService Vault
 @inject BalanceService BalanceSvc
+@inject LabelService Labels
 @inject NavigationManager Nav
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
@@ -23,16 +24,24 @@ else
             <div class="card">
                 <div class="card-header">@Loc["Send_Transfer"]</div>
                 <div class="card-body">
-                    <div class="mb-2">
-                        <label class="form-label small">@Loc["Send_From"]</label>
-                        <input class="form-control form-control-sm mono" value="@Seed.Identity" readonly />
+                    <div class="mb-2 small">
+                        <span class="text-muted me-1">@Loc["Send_From"]</span>
+                        @if (FromAlias is { } alias)
+                        {
+                            <strong class="me-1">@alias</strong>
+                        }
+                        @if (Seed.Identity is { } ident)
+                        {
+                            <span class="mono">@($"{ident.Identity[..5]}…{ident.Identity[^5..]}")</span>
+                        }
                         @if (BalanceSvc.Balance != null)
                         {
-                            <div class="small mt-1">@Loc["Common_Balance"]: <strong>@FormatQu(BalanceSvc.Balance.Value)</strong> QU</div>
+                            <span class="text-muted"> · </span>
+                            <span>@Loc["Common_Balance"]: <strong>@FormatQu(BalanceSvc.Balance.Value)</strong> QU</span>
                         }
                         else if (BalanceSvc.IsLoading)
                         {
-                            <div class="small text-muted mt-1">@Loc["Send_LoadingBalance"]</div>
+                            <span class="text-muted"> · @Loc["Send_LoadingBalance"]</span>
                         }
                     </div>
                     <div class="mb-2">
@@ -53,29 +62,50 @@ else
                     <div class="mb-2">
                         <label class="form-label small">@Loc["Send_Amount"]</label>
                         <QuAmountInput @bind-Value="_amount" Min="1" />
-                        @if (BalanceSvc.Balance != null)
-                        {
-                            <div class="d-flex gap-1 mt-1">
+                        <div class="d-flex gap-1 mt-1 flex-wrap align-items-center">
+                            @if (BalanceSvc.Balance != null)
+                            {
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(10)">10%</button>
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(25)">25%</button>
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(50)">50%</button>
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(100)">100%</button>
-                            </div>
-                        }
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label small">@Loc["Send_TargetTick"]</label>
-                        <div class="input-group input-group-sm">
-                            <input type="number" class="form-control" @bind="_targetTick" />
-                            @if (_targetTick == 0 && TickMonitor.IsConnected)
-                            {
-                                <TickTargetPreview />
-                            }
-                            else if (_targetTick > 0)
-                            {
-                                <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
                             }
                         </div>
+                    </div>
+                    <div class="mb-3">
+                        @if (_showTickInput)
+                        {
+                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                    title="@Loc["Common_Hide"]" @onclick="() => _showTickInput = false">
+                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]
+                                @if (_targetTick > 0)
+                                {
+                                    <span>: @TickSummary</span>
+                                }
+                                <i class="@(TickTargetPreviewVisible ? "bi bi-chevron-up" : "bi bi-chevron-down") ms-1 small"></i>
+                            </button>
+                            <div class="input-group input-group-sm mt-1">
+                                <input type="number" class="form-control" @bind="_targetTick" />
+                                @if (_targetTick > 0)
+                                {
+                                    <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
+                                }
+                            </div>
+                            @if (_targetTick == 0)
+                            {
+                                <div class="mt-1">
+                                    <TickTargetPreview />
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                    title="@Loc["Common_Change"]" @onclick="() => _showTickInput = true">
+                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]: @TickSummary
+                                <i class="bi bi-pencil-square ms-1 small"></i>
+                            </button>
+                        }
                     </div>
 
                     <button class="btn btn-primary" @onclick="SendTransaction" disabled="@(_sending || _loading)">
@@ -123,6 +153,15 @@ else
     private string? _result;
     private string? _error;
     private bool _disposed;
+    private bool _showTickInput;
+
+    private string TickSummary => _targetTick == 0 ? Loc["Common_Auto"].Value : _targetTick.ToString("N0");
+
+    /// <summary>Saved label for the active seed's identity, or the session label (e.g. "Dev #0").</summary>
+    private string? FromAlias => Seed.ActiveLabel ?? (Seed.Identity is { } ident ? Labels.GetLabel(ident.Identity) : null);
+
+    /// <summary>Whether the auto-tick preview has data to show (and is therefore visible).</summary>
+    private bool TickTargetPreviewVisible => TransactionHelper.PreviewTickTarget(Backend, TickMonitor) is not null;
 
     protected override void OnInitialized()
     {

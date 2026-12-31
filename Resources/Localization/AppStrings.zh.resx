@@ -397,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>自动</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>更改</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>标签</value>
   </data>

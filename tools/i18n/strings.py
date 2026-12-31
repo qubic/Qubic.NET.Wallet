@@ -131,6 +131,7 @@ STRINGS = {
   'Home_LoadingOrders': {"en":'Loading orders...', "es":'Cargando órdenes...', "fr":'Chargement des ordres...', "de":'Orders werden geladen...', "ru":'Загрузка ордеров...', "zh":'加载订单中…'},
   'Home_NoOpenOrders': {"en":'No open orders.', "es":'Sin órdenes abiertas.', "fr":'Aucun ordre ouvert.', "de":'Keine offenen Orders.', "ru":'Нет открытых ордеров.', "zh":'没有未完成的订单。'},
   'Common_Auto': {"en":'Auto', "es":'Auto', "fr":'Auto', "de":'Auto', "ru":'Авто', "zh":'自动'},
+  'Common_Change': {"en":'Change', "es":'Cambiar', "fr":'Modifier', "de":'Ändern', "ru":'Изменить', "zh":'更改'},
   'Common_LabelField': {"en":'Label', "es":'Etiqueta', "fr":'Libellé', "de":'Bezeichnung', "ru":'Метка', "zh":'标签'},
   'Send_Title': {"en":'Send QU', "es":'Enviar QU', "fr":'Envoyer des QU', "de":'QU senden', "ru":'Отправить QU', "zh":'发送 QU'},
   'Send_NeedSeed': {"en":'Enter your seed in the top bar to enable sending.', "es":'Introduce tu semilla en la barra superior para poder enviar.', "fr":'Saisissez votre graine dans la barre supérieure pour pouvoir envoyer.', "de":'Gib deinen Seed in der oberen Leiste ein, um senden zu können.', "ru":'Введите seed в верхней панели, чтобы отправлять.', "zh":'在顶部栏输入您的种子以启用发送。'},
