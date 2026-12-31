@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Master UI string table for the Qubic.Net wallet. Edit STRINGS, run to regenerate all 6 resx.
 import os, xml.sax.saxutils as sx, importlib.util, sys
-BASE = "/home/claude/Qubic.Net.Wallet/Resources/Localization"
+BASE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Resources", "Localization"))
 LANGS = ["es","fr","de","ru","zh"]  # en is the neutral base file
 def load_strings():
     # strings.py holds STRINGS = { key: {en,es,fr,de,ru,zh} }

@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Identité</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Appliquer une demande de paiement : collez un lien qubic: (Ctrl+V) ou cliquez pour lire son QR code — destination, montant et message sont remplis automatiquement.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>Aucun QR code trouvé dans l'image.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Impossible de lire l'image.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Impossible de lire l'image : {0}</value>
+  </data>
+  <data name="Common_PaymentRequestInvalid" xml:space="preserve">
+    <value>Ce n'est pas une demande de paiement valide</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Solde</value>
   </data>
@@ -399,9 +414,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Chargement du solde...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Collez une demande de paiement (lien qubic:… ou image QR) pour remplir le formulaire</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Destination (identité de 60 caractères)</value>

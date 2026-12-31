@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Identität</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Zahlungsanforderung anwenden: qubic:-Link einfügen (Strg+V) oder klicken, um den QR-Code zu lesen — Ziel, Betrag und Nachricht werden automatisch ausgefüllt.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>Kein QR-Code im Bild gefunden.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Das Bild konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Das Bild konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Common_PaymentRequestInvalid" xml:space="preserve">
+    <value>Keine gültige Zahlungsanforderung</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Guthaben</value>
   </data>
@@ -399,9 +414,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Guthaben wird geladen...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Zahlungsanforderung einfügen (qubic:…-Link oder QR-Bild), um das Formular auszufüllen</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Ziel (60-Zeichen-Identität)</value>

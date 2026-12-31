@@ -9,7 +9,12 @@
             <input class="form-control form-control-sm mono @ValidationCss @CssClass"
                    value="@Value" @oninput="OnInput" @onfocus="OnFocus"
                    placeholder="@Placeholder" autocomplete="off" />
-            <QrPasteButton OnDecoded="OnQrDecoded" OnError="e => _qrError = e" />
+            @if (ShowPaymentRequestButton)
+            {
+                <PaymentRequestButton OnRequest="OnPaymentRequestDecoded"
+                                      OnError="e => _qrError = e" />
+            }
+            <QrPasteButton OnDecoded="OnQrDecoded" OnError="e => _qrError = e" AttachPasteEvents="!ShowPaymentRequestButton" />
         </div>
     }
     else
@@ -82,6 +87,11 @@
     [Parameter] public bool AllowContractIndex { get; set; }
     /// <summary>Shows a button that reads the address from a QR code image (also accepts pasted / dropped images).</summary>
     [Parameter] public bool ShowQrButton { get; set; } = true;
+    /// <summary>Shows a payment-request button before the QR button: a pasted qubic: link or QR image
+    /// fills the field with its destination (a payment link's amount and message are reported through <see cref="OnPaymentRequestApplied"/>).</summary>
+    [Parameter] public bool ShowPaymentRequestButton { get; set; }
+    /// <summary>Called when a pasted link or scanned QR was a payment request; the destination has already been applied.</summary>
+    [Parameter] public EventCallback<Qubic.Core.Payments.QubicPaymentRequest> OnPaymentRequestApplied { get; set; }
 
     private record Suggestion(string Label, string Address, bool IsOwn);
 
@@ -139,6 +149,26 @@
         }
         await ValueChanged.InvokeAsync(address);
         _showDropdown = false;
+    }
+
+    /// <summary>Applies the destination of a pasted/scanned payment request and reports the full request.</summary>
+    private async Task OnPaymentRequestDecoded(string text)
+    {
+        _qrError = null;
+        if (!Qubic.Core.Payments.QubicPaymentRequest.TryParse(text, out var request, out _) || request is null)
+        {
+            _qrError = Loc["Common_PaymentRequestInvalid"];
+            return;
+        }
+        var problem = AllowContractIndex ? IdentityValidation.ValidateDestination(request.Destination) : IdentityValidation.Validate(request.Destination);
+        if (problem != null)
+        {
+            _qrError = Loc["Msg_QrNoAddress"];
+            return;
+        }
+        await ValueChanged.InvokeAsync(request.Destination);
+        _showDropdown = false;
+        await OnPaymentRequestApplied.InvokeAsync(request);
     }
 
     private async Task OnInput(ChangeEventArgs e)

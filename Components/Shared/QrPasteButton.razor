@@ -16,6 +16,10 @@
     [Parameter] public EventCallback<string> OnError { get; set; }
     [Parameter] public string? CssClass { get; set; }
 
+    /// <summary>Attaches paste/drop handlers that read QR images pasted into the field group.
+    /// Set false when another button in the same group already handles paste/drop (e.g. a PaymentRequestButton).</summary>
+    [Parameter] public bool AttachPasteEvents { get; set; } = true;
+
     private ElementReference _button;
     private DotNetObjectReference<QrPasteButton>? _ref;
     private bool _busy;
@@ -26,8 +30,11 @@
     {
         if (!firstRender) return;
         _ref = DotNetObjectReference.Create(this);
-        try { await JS.InvokeVoidAsync("qbQr.attach", _button, _ref); }
-        catch (JSException) { /* script missing: the button still opens files */ }
+        if (AttachPasteEvents)
+        {
+            try { await JS.InvokeVoidAsync("qbQr.attach", _button, _ref); }
+            catch (JSException) { /* script missing: the button still opens files */ }
+        }
     }
 
     [JSInvokable]

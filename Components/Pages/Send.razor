@@ -36,23 +36,18 @@ else
                         }
                     </div>
                     <div class="mb-2">
-                        <div class="input-group input-group-sm">
-                            <input class="form-control mono" placeholder="@Loc["Send_PaymentPlaceholder"]"
-                                   @bind="_paymentRequest" @bind:event="oninput" @bind:after="ApplyPaymentRequest" />
-                            <QrPasteButton OnDecoded="OnPaymentQr" OnError="OnPaymentQrError" />
-                        </div>
-                        @if (_paymentNote != null)
-                        {
-                            <div class="small mt-1 @(_paymentNoteIsWarning ? "text-warning" : "text-muted")">@_paymentNote</div>
-                        }
-                    </div>
-                    <div class="mb-2">
                         <label class="form-label small">@Loc["Send_Destination"]</label>
-                        <AddressInput @bind-Value="_destination" Placeholder="BAAAAA..." />
+                        <AddressInput @bind-Value="_destination" Placeholder="BAAAAA..."
+                                      ShowPaymentRequestButton="true"
+                                      OnPaymentRequestApplied="ApplyPaymentRequest" />
                         @{ var destErr = IdentityValidation.Validate(_destination); }
                         @if (destErr != null)
                         {
                             <div class="small text-danger mt-1">@destErr</div>
+                        }
+                        @if (_paymentNote != null)
+                        {
+                            <div class="small mt-1 @(_paymentNoteIsWarning ? "text-warning" : "text-muted")">@_paymentNote</div>
                         }
                     </div>
                     <div class="mb-2">
@@ -186,32 +181,15 @@ else
     }
 
     // ── Payment request (qubic: URI) ──
-    private string? _paymentRequest;
     private string? _paymentNote;
     private bool _paymentNoteIsWarning;
     private string? _paymentMessage;
 
-    private void OnPaymentQr(string text)
-    {
-        _paymentRequest = text;
-        ApplyPaymentRequest();
-    }
-
-    private void OnPaymentQrError(string message)
-    {
-        _paymentNote = message;
-        _paymentNoteIsWarning = true;
-    }
-
-    private void ApplyPaymentRequest()
+    // Called by AddressInput after a pasted link or scanned QR parsed as a payment request;
+    // the destination has already been applied to the field.
+    private void ApplyPaymentRequest(Qubic.Core.Payments.QubicPaymentRequest req)
     {
         _paymentNote = null; _paymentNoteIsWarning = false; _paymentMessage = null;
-        if (string.IsNullOrWhiteSpace(_paymentRequest)) return;
-        if (!Qubic.Core.Payments.QubicPaymentRequest.TryParse(_paymentRequest, out var req, out var err) || req == null)
-        {
-            _paymentNote = err; _paymentNoteIsWarning = true;
-            return;
-        }
         if (req.IsAssetTransfer || req.IsContractCall)
         {
             _paymentNote = req.IsAssetTransfer
