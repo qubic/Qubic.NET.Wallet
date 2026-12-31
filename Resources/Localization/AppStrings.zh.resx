@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>在菜单中显示更多页面</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>欢迎使用 Qubic 钱包</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>您想如何使用钱包？您可以随时在设置中更改。</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>简洁</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>核心功能：发送、接收和查看余额。</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>全部功能：交易、治理、开发者工具和所有选项。</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>简洁模式仅显示核心功能。高级模式显示所有功能。</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>执行时间自动处理，无需了解 tick。</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>显示全部</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>语言</value>
   </data>

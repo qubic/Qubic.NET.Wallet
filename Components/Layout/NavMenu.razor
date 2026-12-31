@@ -1,4 +1,5 @@
 @using Qubic.Net.Wallet.Services
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject SeedSessionService Seed
 @inject VaultService Vault
 @inject NavigationManager Nav
@@ -157,7 +158,7 @@
             </NavLink>
         }
 
-        @if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.DeveloperTools))
+        @if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.DeveloperTools) && !UiMode.IsSimple)
         {
             <div class="nav-section-header mt-2">
                 <span class="nav-section-label">@Loc["Nav_Section_Developer"]</span>
@@ -168,6 +169,22 @@
             <NavLink class="nav-link" href="/contracts">
                 <i class="bi bi-braces me-2"></i>@Loc["Nav_ContractConsole"]
             </NavLink>
+        }
+
+        @* ── MORE (Simple mode: on-demand access to everything the preset hides) ── *@
+        @if (UiMode.IsSimple && _moreEntries.Count > 0)
+        {
+            <div class="nav-section-header mt-2">
+                <span class="nav-section-label">@Loc["Nav_More"]</span>
+                <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
+                        title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
+            </div>
+            @foreach (var info in _moreEntries)
+            {
+                <button class="nav-link btn text-start w-100" @onclick="@(() => EnableModule(info.Module))">
+                    <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
+                </button>
+            }
         }
 
         <hr class="my-2" />
@@ -191,6 +208,21 @@
     private static readonly string _version =
         typeof(NavMenu).Assembly.GetName().Version?.ToString(3) ?? "?";
 
+    // Simple mode: modules the Simple preset hides, offered one click away ("on demand").
+    private List<ModuleInfo> _moreEntries = [];
+
+    private void EnableModule(WalletModule m)
+    {
+        Modules.SetEnabled(m, true);
+        var info = ModuleVisibilityService.All.First(i => i.Module == m);
+        Nav.NavigateTo(info.Route);
+    }
+
+    private void EnableAllMore()
+    {
+        foreach (var m in Modules.SimpleHiddenModules.ToList()) Modules.SetEnabled(m, true);
+    }
+
     // Browsable DeFi pages show without a seed; the action pages (QX/QSwap/QEarn/MSVault) only with one.
     private bool _anyDefi =>
         Modules.IsEnabled(WalletModule.ScAuctions) || Modules.IsEnabled(WalletModule.Voting)
@@ -209,9 +241,18 @@
         Features.OnChanged += OnFeatureChanged;
         Vault.OnVaultChanged += OnVaultChanged;
         Modules.OnChanged += OnModulesChanged;
+        RebuildMore();
     }
 
-    private void OnModulesChanged() => InvokeAsync(StateHasChanged);
+    protected override void OnParametersSet() => RebuildMore();
+
+    private void RebuildMore() =>
+        _moreEntries = Modules.SimpleHiddenModules
+            .Select(m => ModuleVisibilityService.All.First(i => i.Module == m))
+            .OrderBy(i => i.Module)
+            .ToList();
+
+    private void OnModulesChanged() => InvokeAsync(() => { RebuildMore(); StateHasChanged(); });
 
     private void OnVaultChanged() => InvokeAsync(StateHasChanged);
 

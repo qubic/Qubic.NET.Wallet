@@ -247,6 +247,7 @@
     </div>
 </div>
 
+<FirstRunWizard OnChosen="OnFirstRunChosen" />
 <SigningReviewHost />
 <WalletConnectProposalHost />
 <TransactionProgressHost />
@@ -389,6 +390,8 @@
     private VaultSwitchDialog? _switchDlg;
 
     private void OnVaultSwitched() => InvokeAsync(StateHasChanged);
+
+    private void OnFirstRunChosen() => InvokeAsync(StateHasChanged);
     private Dictionary<string, string> _vaultLabels = [];
     private int _vaultSelectVersion;
 

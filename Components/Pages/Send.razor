@@ -1,6 +1,7 @@
 @page "/send"
 @implements IDisposable
 @inject QubicBackendService Backend
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject SeedSessionService Seed
 @inject TickMonitorService TickMonitor
 @inject TransactionTrackerService TxTracker
@@ -72,46 +73,53 @@ else
                             }
                         </div>
                     </div>
-                    <div class="mb-3">
-                        @if (_showTickInput)
-                        {
-                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
-                                    title="@Loc["Common_Hide"]" @onclick="() => _showTickInput = false">
-                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]
-                                @if (_targetTick > 0)
-                                {
-                                    <span>: @TickSummary</span>
-                                }
-                                <i class="@(TickTargetPreviewVisible ? "bi bi-chevron-up" : "bi bi-chevron-down") ms-1 small"></i>
-                            </button>
-                            <div class="input-group input-group-sm mt-1">
-                                <input type="number" class="form-control" @bind="_targetTick" />
-                                @if (_targetTick > 0)
-                                {
-                                    <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
-                                }
-                            </div>
-                            @if (_targetTick == 0)
+                    @if (!UiMode.IsSimple)
+                    {
+                        <div class="mb-3">
+                            @if (_showTickInput)
                             {
-                                <div class="mt-1">
-                                    <TickTargetPreview />
+                                <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                        title="@Loc["Common_Hide"]" @onclick="() => _showTickInput = false">
+                                    <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]
+                                    @if (_targetTick > 0)
+                                    {
+                                        <span>: @TickSummary</span>
+                                    }
+                                    <i class="@(TickTargetPreviewVisible ? "bi bi-chevron-up" : "bi bi-chevron-down") ms-1 small"></i>
+                                </button>
+                                <div class="input-group input-group-sm mt-1">
+                                    <input type="number" class="form-control" @bind="_targetTick" />
+                                    @if (_targetTick > 0)
+                                    {
+                                        <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
+                                    }
                                 </div>
+                                @if (_targetTick == 0)
+                                {
+                                    <div class="mt-1">
+                                        <TickTargetPreview />
+                                    </div>
+                                }
                             }
-                        }
-                        else
-                        {
-                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
-                                    title="@Loc["Common_Change"]" @onclick="() => _showTickInput = true">
-                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]: @TickSummary
-                                <i class="bi bi-pencil-square ms-1 small"></i>
-                            </button>
-                        }
-                    </div>
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                        title="@Loc["Common_Change"]" @onclick="() => _showTickInput = true">
+                                    <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]: @TickSummary
+                                    <i class="bi bi-pencil-square ms-1 small"></i>
+                                </button>
+                            }
+                        </div>
+                    }
 
                     <button class="btn btn-primary" @onclick="SendTransaction" disabled="@(_sending || _loading)">
                         <i class="bi bi-pen me-1"></i>@(_sending ? Loc["Send_Sending"] : Loc["Send_ReviewSign"])
                     </button>
                     <div class="small text-muted mt-1">@Loc["Send_ReviewNote"]</div>
+                    @if (UiMode.IsSimple)
+                    {
+                        <div class="small text-muted mt-1"><i class="bi bi-info-circle me-1"></i>@Loc["Send_TickAutoNote"]</div>
+                    }
 
                     @if (_result != null)
                     {

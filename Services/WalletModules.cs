@@ -38,20 +38,72 @@ public sealed record ModuleInfo(
 /// Shows/hides optional wallet pages. Choices are stored in app settings (not in the vault),
 /// default to visible, and drive the navigation menu. Hiding a page only removes it from the
 /// menu; it does not disable any background service.
+///
+/// In Simple mode a preset hides the extra pages. Per-module choices the user makes on top of
+/// the preset are kept per mode ("off-in-simple" overlay), so a power user's Advanced layout
+/// survives a round-trip through Simple mode, and anything they deliberately enabled in Simple
+/// mode stays enabled after switching back to Advanced.
 /// </summary>
-public sealed class ModuleVisibilityService(QubicSettingsService settings)
+public sealed class ModuleVisibilityService
 {
+    private readonly QubicSettingsService _settings;
+    private readonly UiModeService _uiMode;
+
+    public ModuleVisibilityService(QubicSettingsService settings, UiModeService uiMode)
+    {
+        _settings = settings;
+        _uiMode = uiMode;
+        // Mode switches re-render every consumer of visibility (nav menu, settings panel).
+        uiMode.OnModeChanged += () => OnChanged?.Invoke();
+    }
+
     public event Action? OnChanged;
 
-    private static string Key(WalletModule m) => "module." + m;
+    /// <summary>Modules hidden by the Simple-mode preset.</summary>
+    public static readonly IReadOnlySet<WalletModule> SimpleHidden = new HashSet<WalletModule>
+    {
+        WalletModule.SendMany, WalletModule.Qx, WalletModule.Qswap, WalletModule.Qearn,
+        WalletModule.Msvault, WalletModule.ScAuctions, WalletModule.Voting,
+        WalletModule.Governance, WalletModule.Ccf, WalletModule.Watchlist, WalletModule.SignVerify,
+    };
 
-    /// <summary>Visible unless the user explicitly turned it off.</summary>
-    public bool IsEnabled(WalletModule m) => settings.GetCustom<bool?>(Key(m)) ?? true;
+    private static string Key(WalletModule m) => "module." + m;
+    private static string SimpleOffKey(WalletModule m) => "module.simple.off." + m;
+
+    /// <summary>
+    /// Whether the module shows in the navigation right now. An explicit user choice (overlay)
+    /// wins in both modes; otherwise Simple mode applies its preset and Advanced shows everything
+    /// not explicitly turned off.
+    /// </summary>
+    public bool IsEnabled(WalletModule m)
+    {
+        var overlay = _settings.GetCustom<bool?>(SimpleOffKey(m));
+        if (overlay is { } chosen) return !chosen;
+        if (_uiMode.IsSimple) return !SimpleHidden.Contains(m);
+        return _settings.GetCustom<bool?>(Key(m)) ?? true;
+    }
+
+    /// <summary>Modules currently hidden by the Simple preset that the user has not re-enabled.</summary>
+    public IEnumerable<WalletModule> SimpleHiddenModules =>
+        SimpleHidden.Where(m => _uiMode.IsSimple
+            && _settings.GetCustom<bool?>(SimpleOffKey(m)) is null
+            && !IsEnabled(m));
 
     public void SetEnabled(WalletModule m, bool enabled)
     {
         if (IsEnabled(m) == enabled) return;
-        settings.SetCustom(Key(m), enabled);
+
+        if (_uiMode.IsSimple && SimpleHidden.Contains(m))
+        {
+            // Base setting belongs to the Simple preset; record the user's overlay instead.
+            _settings.SetCustom(SimpleOffKey(m), !enabled);
+        }
+        else
+        {
+            _settings.SetCustom(Key(m), enabled);
+            if (enabled) _settings.RemoveCustom(SimpleOffKey(m));
+            else if (SimpleHidden.Contains(m)) _settings.SetCustom(SimpleOffKey(m), true);
+        }
         OnChanged?.Invoke();
     }
 

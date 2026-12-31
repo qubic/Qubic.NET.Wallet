@@ -816,3 +816,50 @@ main {
     color: #06202a;
     font-weight: 600;
 }
+
+/* ── UI mode (Simple/Advanced): first-run wizard cards + Settings mode cards ── */
+.qb-wizard-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.qb-wizard {
+    max-width: 620px;
+    width: 100%;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
+}
+
+.qb-mode-card {
+    display: block;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--qb-border, rgba(0, 0, 0, 0.12));
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.qb-mode-card:hover {
+    border-color: var(--qb-accent-cyan, #22d3ee);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    background: rgba(34, 211, 238, 0.04);
+}
+
+.qb-mode-card.qb-mode-active {
+    border-color: var(--qb-accent-cyan, #22d3ee);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    background: rgba(34, 211, 238, 0.06);
+}
+
+.qb-mode-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.35rem;
+    color: var(--qb-accent-cyan, #22d3ee);
+}

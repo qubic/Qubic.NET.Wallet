@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Настройки</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>Показать больше страниц в меню</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>Добро пожаловать в Qubic Wallet</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>Как вы хотите использовать кошелёк? Это можно изменить в любой момент в настройках.</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>Простой</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>Главное: отправка, получение и просмотр баланса.</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>Расширенный</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>Всё: торговля, управление, инструменты разработчика и все параметры.</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>Простой режим показывает только главное. Расширенный режим — все функции.</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>Время выполнения определяется автоматически — знания о тиках не требуется.</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>Показать все</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>Язык</value>
   </data>

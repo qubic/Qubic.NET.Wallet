@@ -1,3 +1,10 @@
+# Unreleased
+
+## Features
+- **Simple and Advanced mode.** On first start the wallet asks how you want to use it: **Simple** — the essentials (send, receive, balances, history, assets) — or **Advanced** — everything, including trading, governance and developer tools. The choice is one click, is asked only once, and can be changed anytime under *Settings → Interface*; the change applies immediately. In Simple mode the navigation shows only the essentials plus a **More** entry listing every hidden page (QX Trading, QSwap, QEarn, MSVault, SC Auctions, Voting, Governance, CCF, Watchlist, Sign/Verify, Send to Many) — picking one enables it on the spot and jumps straight to it, so nothing is out of reach but nothing clutters the menu. **Show all** restores the full menu at once. Per-page visibility toggles from *Settings → Features* still work on top of either mode and are preserved when you switch. The developer section (Dev Tools, Contract Console) is hidden in Simple mode. On the Send page, Simple mode hides the Target Tick control — timing is handled automatically (a note explains this); Advanced keeps the full control with live tick preview.
+
+---
+
 # v0.8.2
 
 ## Features

@@ -11,6 +11,7 @@
 @inject NavigationManager Nav
 @inject Qubic.Net.Wallet.Localization.LanguageService Language
 @inject Qubic.Net.Wallet.Services.AppRestartService AppRestart
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 <h4>@Loc["ST_Title"]</h4>
@@ -57,6 +58,31 @@
                         <option value="@lang.Code">@lang.NativeName@(lang.Code == "en" ? "" : $" ({lang.EnglishName})")</option>
                     }
                 </select>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-columns-gap me-1"></i>@Loc["ST_UiMode"]</div>
+            <div class="card-body">
+                <p class="small text-muted mb-2">@Loc["ST_UiModeHelp"]</p>
+                <div class="row g-2">
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 @(UiMode.IsSimple ? "qb-mode-active" : "")"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Simple))">
+                            <i class="bi bi-sun qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_SimpleTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_SimpleDesc"]</p>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 @(!UiMode.IsSimple ? "qb-mode-active" : "")"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Advanced))">
+                            <i class="bi bi-binoculars qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_AdvancedTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_AdvancedDesc"]</p>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -258,6 +284,13 @@ else if (_activeTab == "data")
     private string _activeTab = "general";
 
     private void SetTab(string tab) => _activeTab = tab;
+
+    private void SetUiMode(Qubic.Net.Wallet.Services.UiMode mode)
+    {
+        if (UiMode.Current == mode) return;
+        UiMode.SetMode(mode);
+        StateHasChanged();
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>Weitere Seiten im Menü anzeigen</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>Willkommen bei Qubic Wallet</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>Wie möchtest du die Wallet verwenden? Du kannst dies jederzeit in den Einstellungen ändern.</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>Einfach</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>Das Wesentliche: Senden, Empfangen und Guthaben im Blick.</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>Fortgeschritten</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>Alles: Handel, Governance, Dev-Tools und alle Optionen.</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>Oberfläche</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>Einfach zeigt nur das Wesentliche. Fortgeschritten zeigt alle Funktionen.</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>Das Timing wird automatisch geregelt — keine Tick-Kenntnisse nötig.</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>Alle anzeigen</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>Sprache</value>
   </data>
