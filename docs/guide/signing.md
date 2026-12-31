@@ -89,10 +89,10 @@ qubic:BAAAA…AAAA?amount=100&network=testnet
 
 On a network that is not Mainnet, the link is marked `network=testnet`.
 
-On *Send*, use the **payment-request button** right of the destination field: click it to read the QR
-image from the clipboard (or pick an image file), or simply paste a payment link with Ctrl+V while the
-form has the focus. The wallet fills in the destination, amount and message, and a note names the
-request's message. Dropping an image on the destination field works too. If the link is for a different
+On *Send*, use the **QR button** right of the destination field: click it to read the QR image from
+the clipboard (or pick an image file), or simply paste a payment link with Ctrl+V while the form has
+the focus. The wallet fills in the destination, amount and message, and a note names the request's
+message. Dropping an image on the destination field works too. If the link is for a different
 network than the active one, it shows a warning.
 
 ![Send from a payment link](../screenshots/0.7.0/09-send-from-link.png)

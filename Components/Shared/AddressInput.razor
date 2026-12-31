@@ -9,12 +9,8 @@
             <input class="form-control form-control-sm mono @ValidationCss @CssClass"
                    value="@Value" @oninput="OnInput" @onfocus="OnFocus"
                    placeholder="@Placeholder" autocomplete="off" />
-            @if (ShowPaymentRequestButton)
-            {
-                <PaymentRequestButton OnRequest="OnPaymentRequestDecoded"
-                                      OnError="e => _qrError = e" />
-            }
-            <QrPasteButton OnDecoded="OnQrDecoded" OnError="e => _qrError = e" AttachPasteEvents="!ShowPaymentRequestButton" />
+            <QrPasteButton OnDecoded="OnCodeDecoded" OnError="e => _qrError = e"
+                           Title="@(AcceptsPaymentRequests ? Loc["Common_PaymentRequestHint"].Value : null)" />
         </div>
     }
     else
@@ -87,9 +83,10 @@
     [Parameter] public bool AllowContractIndex { get; set; }
     /// <summary>Shows a button that reads the address from a QR code image (also accepts pasted / dropped images).</summary>
     [Parameter] public bool ShowQrButton { get; set; } = true;
-    /// <summary>Shows a payment-request button before the QR button: a pasted qubic: link or QR image
-    /// fills the field with its destination (a payment link's amount and message are reported through <see cref="OnPaymentRequestApplied"/>).</summary>
-    [Parameter] public bool ShowPaymentRequestButton { get; set; }
+    /// <summary>The QR button also applies payment requests: a pasted/copied qubic: link or a QR image
+    /// fills the field with its destination, and the full request is reported through <see cref="OnPaymentRequestApplied"/>.
+    /// Without it, only the destination of a scanned payment link is used.</summary>
+    [Parameter] public bool AcceptsPaymentRequests { get; set; }
     /// <summary>Called when a pasted link or scanned QR was a payment request; the destination has already been applied.</summary>
     [Parameter] public EventCallback<Qubic.Core.Payments.QubicPaymentRequest> OnPaymentRequestApplied { get; set; }
 
@@ -134,41 +131,36 @@
             _allSuggestions.Add(new Suggestion(contact.Label, contact.Address, IsOwn: false));
     }
 
-    /// <summary>Accepts a bare identity or a qubic: payment link (its destination is used).</summary>
-    private async Task OnQrDecoded(string text)
+    /// <summary>Applies a scanned/pasted QR code or qubic: link: a payment request fills the
+    /// destination (and is reported in full when <see cref="AcceptsPaymentRequests"/> is set),
+    /// any other text is treated as a bare identity.</summary>
+    private async Task OnCodeDecoded(string text)
     {
         _qrError = null;
-        var address = Qubic.Core.Payments.QubicPaymentRequest.TryParse(text, out var request, out _) && request != null
-            ? request.Destination
-            : text.Trim();
-        var problem = AllowContractIndex ? IdentityValidation.ValidateDestination(address) : IdentityValidation.Validate(address);
-        if (problem != null)
+        string address;
+        if (Qubic.Core.Payments.QubicPaymentRequest.TryParse(text, out var request, out _) && request != null)
+        {
+            address = request.Destination;
+            var problem = AllowContractIndex ? IdentityValidation.ValidateDestination(address) : IdentityValidation.Validate(address);
+            if (problem != null)
+            {
+                _qrError = Loc["Msg_QrNoAddress"];
+                return;
+            }
+            await ValueChanged.InvokeAsync(address);
+            _showDropdown = false;
+            if (AcceptsPaymentRequests) await OnPaymentRequestApplied.InvokeAsync(request);
+            return;
+        }
+        address = text.Trim();
+        var invalid = AllowContractIndex ? IdentityValidation.ValidateDestination(address) : IdentityValidation.Validate(address);
+        if (invalid != null)
         {
             _qrError = Loc["Msg_QrNoAddress"];
             return;
         }
         await ValueChanged.InvokeAsync(address);
         _showDropdown = false;
-    }
-
-    /// <summary>Applies the destination of a pasted/scanned payment request and reports the full request.</summary>
-    private async Task OnPaymentRequestDecoded(string text)
-    {
-        _qrError = null;
-        if (!Qubic.Core.Payments.QubicPaymentRequest.TryParse(text, out var request, out _) || request is null)
-        {
-            _qrError = Loc["Common_PaymentRequestInvalid"];
-            return;
-        }
-        var problem = AllowContractIndex ? IdentityValidation.ValidateDestination(request.Destination) : IdentityValidation.Validate(request.Destination);
-        if (problem != null)
-        {
-            _qrError = Loc["Msg_QrNoAddress"];
-            return;
-        }
-        await ValueChanged.InvokeAsync(request.Destination);
-        _showDropdown = false;
-        await OnPaymentRequestApplied.InvokeAsync(request);
     }
 
     private async Task OnInput(ChangeEventArgs e)

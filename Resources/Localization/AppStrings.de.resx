@@ -211,6 +211,9 @@
   <data name="Common_PaymentRequestHint" xml:space="preserve">
     <value>Zahlungsanforderung anwenden: qubic:-Link einfügen (Strg+V) oder klicken, um den QR-Code zu lesen — Ziel, Betrag und Nachricht werden automatisch ausgefüllt.</value>
   </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>QR-Code lesen: kopiertes Bild verwenden oder eines öffnen, bzw. Bild in das Feld einfügen (Strg+V) / ziehen. Ein kopierter oder eingefügter qubic:-Link funktioniert ebenfalls.</value>
+  </data>
   <data name="Common_PaymentRequestNoQr" xml:space="preserve">
     <value>Kein QR-Code im Bild gefunden.</value>
   </data>
@@ -219,9 +222,6 @@
   </data>
   <data name="Common_PaymentRequestImageError" xml:space="preserve">
     <value>Das Bild konnte nicht gelesen werden: {0}</value>
-  </data>
-  <data name="Common_PaymentRequestInvalid" xml:space="preserve">
-    <value>Keine gültige Zahlungsanforderung</value>
   </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Guthaben</value>

@@ -211,6 +211,9 @@
   <data name="Common_PaymentRequestHint" xml:space="preserve">
     <value>Appliquer une demande de paiement : collez un lien qubic: (Ctrl+V) ou cliquez pour lire son QR code — destination, montant et message sont remplis automatiquement.</value>
   </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Lire un QR code : cliquez pour utiliser une image copiée ou en ouvrir une, ou collez (Ctrl+V) / déposez une image dans le champ. Un lien qubic: copié ou collé fonctionne aussi.</value>
+  </data>
   <data name="Common_PaymentRequestNoQr" xml:space="preserve">
     <value>Aucun QR code trouvé dans l'image.</value>
   </data>
@@ -219,9 +222,6 @@
   </data>
   <data name="Common_PaymentRequestImageError" xml:space="preserve">
     <value>Impossible de lire l'image : {0}</value>
-  </data>
-  <data name="Common_PaymentRequestInvalid" xml:space="preserve">
-    <value>Ce n'est pas une demande de paiement valide</value>
   </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Solde</value>

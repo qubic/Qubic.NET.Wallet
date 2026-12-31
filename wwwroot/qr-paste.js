@@ -44,25 +44,29 @@ window.qbQr = (() => {
     }
 
     // Listens for pasted or dropped images on the button's parent (the field group).
+    // A pasted qubic: payment link is reported as text instead of going into the field.
     function attach(button, dotNetRef) {
         const scope = button && button.parentElement;
         if (!scope) return;
-        const report = async (file) => {
+        const reportImage = async (file) => {
             const text = await decodeBlob(file);
-            await dotNetRef.invokeMethodAsync('OnImageDecoded', text);
+            await dotNetRef.invokeMethodAsync('OnCodeDecoded', text);
         };
         const onPaste = (e) => {
             const file = imageFile(e.clipboardData);
-            if (!file) return; // plain text paste stays untouched
-            e.preventDefault();
-            report(file);
+            if (file) { e.preventDefault(); reportImage(file); return; }
+            const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
+            if (text && text.trim().toLowerCase().startsWith('qubic:')) {
+                e.preventDefault(); // keep the link out of the field; the form fills instead
+                dotNetRef.invokeMethodAsync('OnCodeDecoded', text.trim());
+            }
         };
         const onDragOver = (e) => { if (hasFiles(e.dataTransfer)) e.preventDefault(); };
         const onDrop = (e) => {
             const file = imageFile(e.dataTransfer);
             if (!file) return;
             e.preventDefault();
-            report(file);
+            reportImage(file);
         };
         scope.addEventListener('paste', onPaste);
         scope.addEventListener('dragover', onDragOver);
@@ -110,13 +114,6 @@ window.qbQr = (() => {
         });
     }
 
-    return { attach, detach, fromClipboard, fromFile, decodeBlob, imageFile, hasFiles };
-})();
-
-// ── Payment-request helpers (qbPay) ───────────────────────────────────────
-// Lets an icon in a field group apply a payment request: a pasted qubic: link
-// (Ctrl+V) or an image holding its QR code (pasted, dropped or picked).
-window.qbPay = (() => {
     // Returns the clipboard's plain text, or null when there is none / no access.
     async function readText() {
         if (!navigator.clipboard || !navigator.clipboard.readText) return null;
@@ -124,49 +121,5 @@ window.qbPay = (() => {
         catch { return null; }
     }
 
-    // Listens on the button's parent (the field group) so a paste or drop with
-    // the focus anywhere in the group applies the payment request. Plain-text
-    // pastes that are not qubic: links (e.g. a bare identity) stay untouched.
-    function attach(button, dotNetRef) {
-        const scope = button && button.parentElement;
-        if (!scope) return;
-        const decode = async (file) => {
-            const text = await window.qbQr.decodeBlob(file);
-            await dotNetRef.invokeMethodAsync('OnPastedImage', text);
-        };
-        const onPaste = async (e) => {
-            const file = window.qbQr.imageFile(e.clipboardData);
-            if (file) {
-                e.preventDefault();
-                await decode(file);
-                return;
-            }
-            const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
-            if (text && text.trim().toLowerCase().startsWith('qubic:')) {
-                e.preventDefault(); // keep the link out of the field; the form fills instead
-                await dotNetRef.invokeMethodAsync('OnPastedText', text);
-            }
-        };
-        const onDragOver = (e) => { if (window.qbQr.hasFiles(e.dataTransfer)) e.preventDefault(); };
-        const onDrop = async (e) => {
-            const file = window.qbQr.imageFile(e.dataTransfer);
-            if (!file) return;
-            e.preventDefault();
-            await decode(file);
-        };
-        scope.addEventListener('paste', onPaste);
-        scope.addEventListener('dragover', onDragOver);
-        scope.addEventListener('drop', onDrop);
-        button._qbPayDetach = () => {
-            scope.removeEventListener('paste', onPaste);
-            scope.removeEventListener('dragover', onDragOver);
-            scope.removeEventListener('drop', onDrop);
-        };
-    }
-
-    function detach(button) {
-        if (button && button._qbPayDetach) { button._qbPayDetach(); delete button._qbPayDetach; }
-    }
-
-    return { attach, detach, readText };
+    return { attach, detach, fromClipboard, fromFile, readText, decodeBlob, imageFile, hasFiles };
 })();

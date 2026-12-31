@@ -38,7 +38,7 @@ else
                     <div class="mb-2">
                         <label class="form-label small">@Loc["Send_Destination"]</label>
                         <AddressInput @bind-Value="_destination" Placeholder="BAAAAA..."
-                                      ShowPaymentRequestButton="true"
+                                      AcceptsPaymentRequests="true"
                                       OnPaymentRequestApplied="ApplyPaymentRequest" />
                         @{ var destErr = IdentityValidation.Validate(_destination); }
                         @if (destErr != null)

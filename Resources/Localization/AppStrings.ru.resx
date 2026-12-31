@@ -211,6 +211,9 @@
   <data name="Common_PaymentRequestHint" xml:space="preserve">
     <value>Применить запрос платежа: вставьте ссылку qubic: (Ctrl+V) или нажмите, чтобы прочитать QR-код — получатель, сумма и сообщение заполнятся автоматически.</value>
   </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Прочитать QR-код: нажмите, чтобы использовать скопированное изображение или открыть файл, либо вставьте (Ctrl+V) / перетащите изображение в поле. Скопированная или вставленная ссылка qubic: тоже подойдёт.</value>
+  </data>
   <data name="Common_PaymentRequestNoQr" xml:space="preserve">
     <value>В изображении не найден QR-код.</value>
   </data>
@@ -219,9 +222,6 @@
   </data>
   <data name="Common_PaymentRequestImageError" xml:space="preserve">
     <value>Не удалось прочитать изображение: {0}</value>
-  </data>
-  <data name="Common_PaymentRequestInvalid" xml:space="preserve">
-    <value>Недействительный запрос платежа</value>
   </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Баланс</value>

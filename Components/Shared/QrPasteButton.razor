@@ -1,24 +1,25 @@
 @inject IJSRuntime JS
+@inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 @implements IAsyncDisposable
 
-@* Reads a QR code from an image: click to use the clipboard image (or pick a file),
-   or paste / drop an image into the surrounding field group. Place it inside an input-group. *@
+@* Reads a QR code from an image: click to use the clipboard image (or pick a file), or paste / drop
+   an image into the surrounding field group. A copied or pasted qubic: link works too: the click
+   falls back to it when the clipboard holds no image, and a paste of it fills the form instead of
+   the field. Place it inside an input-group. *@
 <button type="button" class="btn btn-outline-secondary @CssClass" @ref="_button" @onclick="FromClipboard"
-        disabled="@_busy" title="Read a QR code: click to use a copied image or open one, or paste (Ctrl+V) / drop an image into the field">
+        disabled="@_busy" title="@(Title ?? Loc["Common_QrReadHint"])">
     @if (_busy) { <span class="spinner-border spinner-border-sm"></span> }
     else { <i class="bi bi-qr-code-scan"></i> }
 </button>
 
 @code {
-    /// <summary>Called with the text of the decoded QR code.</summary>
+    /// <summary>Called with the text of a decoded QR code or of a pasted qubic: link.</summary>
     [Parameter] public EventCallback<string> OnDecoded { get; set; }
-    /// <summary>Called with a short message when no QR code could be read.</summary>
+    /// <summary>Called with a short message when nothing could be read.</summary>
     [Parameter] public EventCallback<string> OnError { get; set; }
     [Parameter] public string? CssClass { get; set; }
-
-    /// <summary>Attaches paste/drop handlers that read QR images pasted into the field group.
-    /// Set false when another button in the same group already handles paste/drop (e.g. a PaymentRequestButton).</summary>
-    [Parameter] public bool AttachPasteEvents { get; set; } = true;
+    /// <summary>Optional tooltip override (e.g. payment-request wording on the Send page); defaults to the QR hint.</summary>
+    [Parameter] public string? Title { get; set; }
 
     private ElementReference _button;
     private DotNetObjectReference<QrPasteButton>? _ref;
@@ -30,15 +31,13 @@
     {
         if (!firstRender) return;
         _ref = DotNetObjectReference.Create(this);
-        if (AttachPasteEvents)
-        {
-            try { await JS.InvokeVoidAsync("qbQr.attach", _button, _ref); }
-            catch (JSException) { /* script missing: the button still opens files */ }
-        }
+        try { await JS.InvokeVoidAsync("qbQr.attach", _button, _ref); }
+        catch (JSException) { /* script missing: the button still opens files */ }
     }
 
+    /// <summary>Paste/drop handler from qbQr: a decoded image, or a pasted qubic: link.</summary>
     [JSInvokable]
-    public Task OnImageDecoded(string? text) => InvokeAsync(() => Deliver(text, "No QR code found in the pasted image."));
+    public Task OnCodeDecoded(string? text) => InvokeAsync(() => Deliver(text, Loc["Common_PaymentRequestNoQr"].Value));
 
     private async Task FromClipboard()
     {
@@ -46,15 +45,24 @@
         try
         {
             var r = await JS.InvokeAsync<QrResult>("qbQr.fromClipboard");
-            // No image on the clipboard (or no clipboard access): let the user pick an image file.
+            // No image on the clipboard (or no clipboard access): a copied qubic: link
+            // applies directly, otherwise let the user pick an image file.
             if (r.Status is "noimage" or "unsupported")
+            {
+                var text = await JS.InvokeAsync<string?>("qbQr.readText");
+                if (!string.IsNullOrWhiteSpace(text) && text.Trim().StartsWith("qubic:", StringComparison.OrdinalIgnoreCase))
+                {
+                    await OnDecoded.InvokeAsync(text.Trim());
+                    return;
+                }
                 r = await JS.InvokeAsync<QrResult>("qbQr.fromFile");
+            }
             if (r.Status == "cancelled") return;
-            await Deliver(r.Text, r.Status == "noqr" ? "No QR code found in the image." : "Could not read the image.");
+            await Deliver(r.Text, r.Status == "noqr" ? Loc["Common_PaymentRequestNoQr"].Value : Loc["Common_PaymentRequestReadError"].Value);
         }
         catch (JSException ex)
         {
-            await OnError.InvokeAsync("Could not read the image: " + ex.Message);
+            await OnError.InvokeAsync(string.Format(Loc["Common_PaymentRequestImageError"].Value, ex.Message));
         }
         finally
         {
