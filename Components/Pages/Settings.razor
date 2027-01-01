@@ -35,10 +35,6 @@
             <i class="bi bi-arrow-left-right me-1"></i>@Loc["ST_Tab_Transactions"]</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link @(_activeTab == "labels" ? "active" : "")" href="" @onclick="@(() => SetTab("labels"))" @onclick:preventDefault>
-            <i class="bi bi-tags me-1"></i>@Loc["ST_Tab_Labels"]</a>
-    </li>
-    <li class="nav-item">
         <a class="nav-link @(_activeTab == "data" ? "active" : "")" href="" @onclick="@(() => SetTab("data"))" @onclick:preventDefault>
             <i class="bi bi-database me-1"></i>@Loc["ST_Tab_Data"]</a>
     </li>
@@ -154,45 +150,6 @@ else if (_activeTab == "transactions")
                        value="@Cfg.AutoResendMaxRetries"
                        @onchange="e => Cfg.AutoResendMaxRetries = int.TryParse(e.Value?.ToString(), out var v) ? v : 3" />
             </div>
-        }
-    </div></div>
-}
-else if (_activeTab == "labels")
-{
-    <div class="row"><div class="col-md-6">
-        <div class="mb-3">
-            <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="remoteLabels"
-                       checked="@Features.IsEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels)"
-                       @onchange="OnRemoteLabelsToggled" />
-                <label class="form-check-label" for="remoteLabels">
-                    @Loc["ST_RemoteLabels"]
-                </label>
-            </div>
-            <div class="form-text">
-                Fetches known address labels from <code>static.qubic.org</code> on startup.
-                Only used on networks with the Mainnet data bundle enabled.
-            </div>
-        </div>
-
-        @if (Cfg.RemoteLabelsEnabled)
-        {
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <button class="btn btn-outline-primary btn-sm" @onclick="RefreshLabels" disabled="@StaticData.IsLoading">
-                    <i class="bi bi-arrow-clockwise me-1"></i>@(StaticData.IsLoading ? Loc["Common_Loading"] : Loc["ST_RefreshLabels"])
-                </button>
-                @if (StaticData.LastFetched != null)
-                {
-                    <span class="text-muted small">
-                        @Labels.RemoteLabelCount labels at @StaticData.LastFetched.Value.ToString("HH:mm:ss")
-                    </span>
-                }
-            </div>
-
-            @if (StaticData.LastError != null)
-            {
-                <div class="alert alert-danger small py-1 mb-0">@StaticData.LastError</div>
-            }
         }
     </div></div>
 }
@@ -324,15 +281,6 @@ else if (_activeTab == "data")
         _theme = e.Value?.ToString() ?? "light";
         Cfg.SetCustom("theme", _theme);
         await JS.InvokeVoidAsync("setTheme", _theme);
-    }
-
-    private async Task OnRemoteLabelsToggled(ChangeEventArgs e)
-    {
-        Features.SetEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels, (bool)(e.Value ?? false));
-        if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels))
-            await RefreshLabels();
-        else
-            StaticData.Disable();
     }
 
     private async Task OnFeatureChanged()

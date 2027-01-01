@@ -1990,9 +1990,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>Транзакции</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>Метки</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>Данные</value>
   </data>
@@ -2019,12 +2016,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>Дополнительные функции выключены, пока не включены здесь. Выключенные функции не работают вовсе.</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>Обновить метки</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>Загружать метки из удалённого реестра</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>Автоматически повторять неудавшиеся транзакции</value>

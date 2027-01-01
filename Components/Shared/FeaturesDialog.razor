@@ -1,6 +1,8 @@
 @using Qubic.Services.Features
 @inject FeatureService Features
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
+@implements IDisposable
 
 @* Shown on first launch and after an update that adds opt-in features. Nothing optional runs until saved. *@
 @if (_visible)
@@ -38,15 +40,37 @@
 
     private FeaturesPanel? _panel;
     private ModulesPanel? _modules;
-    private bool _visible;
 
-    protected override void OnInitialized() => _visible = Features.NeedsReview;
+    /// <summary>
+    /// Shown when the feature set needs a first/updated review — but never during the very
+    /// first run: a Simple user keeps the defaults (the wizard completes the review), and an
+    /// Advanced user sees the dialog right after closing the wizard.
+    /// </summary>
+    private bool _visible => Features.NeedsReview && !UiMode.IsFirstRun;
+
+    protected override void OnInitialized()
+    {
+        // Visibility depends on the mode and the review state, which change outside this
+        // component (the first-run wizard sets the mode) — re-render when they do.
+        UiMode.OnModeChanged += OnStateChanged;
+        Features.OnChanged += OnFeatureChanged;
+    }
+
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    private void OnFeatureChanged(Qubic.Services.Features.WalletFeature _) => InvokeAsync(StateHasChanged);
 
     private async Task Save()
     {
         _panel?.Save();
         _modules?.Save();
-        _visible = false;
         await OnSaved.InvokeAsync();
+        StateHasChanged();   // re-evaluate _visible in case CompleteReview raised no event
+    }
+
+    public void Dispose()
+    {
+        UiMode.OnModeChanged -= OnStateChanged;
+        Features.OnChanged -= OnFeatureChanged;
     }
 }

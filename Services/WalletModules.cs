@@ -39,10 +39,9 @@ public sealed record ModuleInfo(
 /// default to visible, and drive the navigation menu. Hiding a page only removes it from the
 /// menu; it does not disable any background service.
 ///
-/// In Simple mode a preset hides the extra pages. Per-module choices the user makes on top of
-/// the preset are kept per mode ("off-in-simple" overlay), so a power user's Advanced layout
-/// survives a round-trip through Simple mode, and anything they deliberately enabled in Simple
-/// mode stays enabled after switching back to Advanced.
+/// In Simple mode a preset hides the extra pages. A per-module choice the user makes (Settings
+/// or the More menu) is stored for the mode it was made in and wins there; switching modes
+/// re-derives visibility from the preset, so neither mode is ever pinned by the other's layout.
 /// </summary>
 public sealed class ModuleVisibilityService
 {
@@ -55,6 +54,16 @@ public sealed class ModuleVisibilityService
         _uiMode = uiMode;
         // Mode switches re-render every consumer of visibility (nav menu, settings panel).
         uiMode.OnModeChanged += () => OnChanged?.Invoke();
+
+        // One-time cleanup: builds before 0.9.0 stored Simple-mode overrides under
+        // "module.simple.off.<Module>" and applied them in BOTH modes, pinning the preset.
+        // Fold each old override into the per-mode choice and drop the legacy key.
+        foreach (var info in All)
+        {
+            if (_settings.GetCustom<bool?>(LegacyOffPrefix + info.Module) is not { } chosen) continue;
+            _settings.SetCustom(Key(info.Module), !chosen);
+            _settings.RemoveCustom(LegacyOffPrefix + info.Module);
+        }
     }
 
     public event Action? OnChanged;
@@ -68,42 +77,35 @@ public sealed class ModuleVisibilityService
     };
 
     private static string Key(WalletModule m) => "module." + m;
-    private static string SimpleOffKey(WalletModule m) => "module.simple.off." + m;
+    private const string LegacyOffPrefix = "module.simple.off.";
 
     /// <summary>
-    /// Whether the module shows in the navigation right now. An explicit user choice (overlay)
-    /// wins in both modes; otherwise Simple mode applies its preset and Advanced shows everything
-    /// not explicitly turned off.
+    /// Whether the module shows in the navigation right now. An explicit choice made in the
+    /// current mode wins; otherwise Simple applies its preset and Advanced shows everything.
     /// </summary>
     public bool IsEnabled(WalletModule m)
     {
-        var overlay = _settings.GetCustom<bool?>(SimpleOffKey(m));
-        if (overlay is { } chosen) return !chosen;
+        if (_settings.GetCustom<bool?>(Key(m)) is { } chosen) return chosen;
         if (_uiMode.IsSimple) return !SimpleHidden.Contains(m);
-        return _settings.GetCustom<bool?>(Key(m)) ?? true;
+        return true;
     }
 
-    /// <summary>Modules currently hidden by the Simple preset that the user has not re-enabled.</summary>
+    /// <summary>Modules the Simple preset hides that the user has not re-enabled in Simple mode.</summary>
     public IEnumerable<WalletModule> SimpleHiddenModules =>
-        SimpleHidden.Where(m => _uiMode.IsSimple
-            && _settings.GetCustom<bool?>(SimpleOffKey(m)) is null
-            && !IsEnabled(m));
+        SimpleHidden.Where(m => _uiMode.IsSimple && !IsEnabled(m));
 
     public void SetEnabled(WalletModule m, bool enabled)
     {
         if (IsEnabled(m) == enabled) return;
 
-        if (_uiMode.IsSimple && SimpleHidden.Contains(m))
-        {
-            // Base setting belongs to the Simple preset; record the user's overlay instead.
-            _settings.SetCustom(SimpleOffKey(m), !enabled);
-        }
-        else
-        {
-            _settings.SetCustom(Key(m), enabled);
-            if (enabled) _settings.RemoveCustom(SimpleOffKey(m));
-            else if (SimpleHidden.Contains(m)) _settings.SetCustom(SimpleOffKey(m), true);
-        }
+        // Store the choice only while it differs from the current mode's default, so the preset
+        // keeps driving the layout and a choice never pins visibility in the other mode.
+        var matchesDefault = _uiMode.IsSimple
+            ? !enabled && SimpleHidden.Contains(m)
+            : enabled;
+        if (matchesDefault) _settings.RemoveCustom(Key(m));
+        else _settings.SetCustom(Key(m), enabled);
+
         OnChanged?.Invoke();
     }
 

@@ -1,4 +1,5 @@
 @inject Qubic.Net.Wallet.Services.UiModeService UiMode
+@inject Qubic.Services.Features.FeatureService Features
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 @if (Visible)
@@ -40,6 +41,13 @@
     {
         if (!Visible) return;
         UiMode.SetMode(mode);
+        if (mode == Qubic.Net.Wallet.Services.UiMode.Simple)
+        {
+            // Simple mode needs no opt-in review: keep the library defaults for optional
+            // features and mark the set reviewed, so the heavy dialog never pops up later.
+            Features.CompleteReview(Qubic.Services.Features.FeatureService.All.ToDictionary(
+                f => f.Feature, f => Features.IsEnabled(f.Feature)));
+        }
         await OnChosen.InvokeAsync();
     }
 }

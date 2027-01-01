@@ -1990,9 +1990,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>交易</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>标签</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>数据</value>
   </data>
@@ -2019,12 +2016,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>除非在此启用，否则可选功能处于关闭状态。关闭的功能完全不运行。</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>刷新标签</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>从远程注册表加载标签</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>自动重发失败的交易</value>
