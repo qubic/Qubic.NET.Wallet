@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Идентификатор</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Применить запрос платежа: вставьте ссылку qubic: (Ctrl+V) или нажмите, чтобы прочитать QR-код — получатель, сумма и сообщение заполнятся автоматически.</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Прочитать QR-код: нажмите, чтобы использовать скопированное изображение или открыть файл, либо вставьте (Ctrl+V) / перетащите изображение в поле. Скопированная или вставленная ссылка qubic: тоже подойдёт.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>В изображении не найден QR-код.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Не удалось прочитать изображение.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Не удалось прочитать изображение: {0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Баланс</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Авто</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Метка</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Загрузка баланса...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Вставьте запрос платежа (ссылку qubic:… или изображение QR), чтобы заполнить форму</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Получатель (идентификатор из 60 символов)</value>
@@ -1269,6 +1284,51 @@
   </data>
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>Авто-одобрение dev-аккаунтов</value>
+  </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>Журнал запросов</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>Каждый входящий запрос и ответ, отправленный этим кошельком.</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>Пока нет запросов.</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>Метод</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>Подробности</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>Запрос</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>Ответ</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>ок</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>отклонено</value>
   </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
@@ -2676,6 +2736,12 @@
   </data>
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Удалить все отслеживаемые транзакции?</value>
+  </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 отслеживаемая транзакция, ранее показанная как «Неизвестно», найдена в истории и отмечена как подтверждённая.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} отслеживаемых транзакций, ранее показанных как «Неизвестно», найдено в истории и отмечено как подтверждённые.</value>
   </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Регистрировать</value>

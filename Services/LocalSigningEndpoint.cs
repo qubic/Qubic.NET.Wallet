@@ -9,6 +9,12 @@ using Qubic.Services.Signing;
 
 namespace Qubic.Net.Wallet.LocalApi;
 
+/// <summary>One logged call to the local signing endpoint: the incoming request and the response sent back.</summary>
+/// <param name="Outcome">"ok" for a result, "error" for a JSON-RPC error, "rejected" for an auth/origin refusal.</param>
+public sealed record SignLogEntry(
+    DateTime TimestampUtc, string Method, string Client, string? Params,
+    int HttpStatus, string Outcome, string? Response, long DurationMs);
+
 /// <summary>
 /// Local JSON-RPC signing endpoint for scripts and tests (desktop only, opt-in feature).
 /// Listens on 127.0.0.1 only, requires a bearer token, and offers the same method set as
@@ -39,6 +45,31 @@ public sealed class LocalSigningEndpoint : IAsyncDisposable
     public bool IsInOtherInstance { get; private set; }
     public int RequestCount { get; private set; }
     public DateTime? LastRequestUtc { get; private set; }
+
+    private const int MaxLog = 100;
+    private readonly object _logLock = new();
+    private readonly List<SignLogEntry> _log = [];
+
+    /// <summary>The last <see cref="MaxLog"/> calls, oldest first.</summary>
+    public IReadOnlyList<SignLogEntry> Log
+    {
+        get { lock (_logLock) return _log.ToList(); }
+    }
+
+    public void ClearLog()
+    {
+        lock (_logLock) _log.Clear();
+        Raise();
+    }
+
+    private void AddLog(SignLogEntry entry)
+    {
+        lock (_logLock)
+        {
+            _log.Add(entry);
+            if (_log.Count > MaxLog) _log.RemoveAt(0);
+        }
+    }
 
     public event Action? OnChanged;
 
@@ -208,6 +239,11 @@ public sealed class LocalSigningEndpoint : IAsyncDisposable
 
     private async Task Handle(HttpContext ctx)
     {
+        var started = System.Diagnostics.Stopwatch.StartNew();
+        var clientUa = ctx.Request.Headers.UserAgent.ToString();
+        var client = string.IsNullOrEmpty(clientUa) ? "local client" : clientUa;
+        var method = "?";
+
         // Only same-machine callers with the token; no CORS — browsers cannot call this.
         var auth = ctx.Request.Headers.Authorization.ToString();
         var expected = "Bearer " + Token;
@@ -215,36 +251,46 @@ public sealed class LocalSigningEndpoint : IAsyncDisposable
                 System.Text.Encoding.UTF8.GetBytes(auth), System.Text.Encoding.UTF8.GetBytes(expected)))
         {
             ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            AddLog(new SignLogEntry(DateTime.UtcNow, method, client, null,
+                StatusCodes.Status401Unauthorized, "rejected",
+                "Unauthorized — missing or wrong bearer token.", started.ElapsedMilliseconds));
+            Raise();
             return;
         }
         if (ctx.Request.Headers.ContainsKey("Origin"))
         {
             ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+            AddLog(new SignLogEntry(DateTime.UtcNow, method, client, null,
+                StatusCodes.Status403Forbidden, "rejected",
+                "Forbidden — request carried an Origin header; browsers are refused.", started.ElapsedMilliseconds));
+            Raise();
             return;
         }
 
         JsonNode? id = null;
+        string? paramsSummary = null;
         object response;
+        var outcome = "error";
         try
         {
             var body = await JsonNode.ParseAsync(ctx.Request.Body) as JsonObject
                 ?? throw new ExternalRequestException(-32600, "Invalid request");
             id = body["id"]?.DeepClone();
-            var method = body["method"]?.GetValue<string>() ?? throw new ExternalRequestException(-32600, "Missing method");
+            method = body["method"]?.GetValue<string>() ?? throw new ExternalRequestException(-32600, "Missing method");
             var p = body["params"] switch
             {
                 JsonObject o => o,
                 JsonArray { Count: > 0 } a when a[0] is JsonObject first => first,
                 _ => new JsonObject()
             };
+            paramsSummary = Summarize(p);
             RequestCount++;
             LastRequestUtc = DateTime.UtcNow;
             Raise();
-            var client = ctx.Request.Headers.UserAgent.ToString();
-            var context = new SigningContext(SigningOrigin.LocalEndpoint, Describe(method),
-                string.IsNullOrEmpty(client) ? "local client" : client, null);
+            var context = new SigningContext(SigningOrigin.LocalEndpoint, Describe(method), client, null);
             var result = await Dispatch(method, p, context, ctx.RequestAborted);
             response = new { jsonrpc = "2.0", id, result };
+            outcome = "ok";
         }
         catch (ExternalRequestException ex)
         {
@@ -258,7 +304,48 @@ public sealed class LocalSigningEndpoint : IAsyncDisposable
         {
             response = new { jsonrpc = "2.0", id, error = new { code = ExternalRequestException.InternalError, message = ex.Message } };
         }
+
+        AddLog(new SignLogEntry(DateTime.UtcNow, method, client, paramsSummary,
+            StatusCodes.Status200OK, outcome, Summarize(response), started.ElapsedMilliseconds));
         await ctx.Response.WriteAsJsonAsync(response);
+        Raise();
+    }
+
+    /// <summary>
+    /// Serializes a request/response for the log, truncating long string values (base64 payloads
+    /// and signatures) so the log stays readable. Operates on a clone — never mutates the request.
+    /// </summary>
+    private static string Summarize(object value)
+    {
+        try
+        {
+            var node = (value as JsonNode)?.DeepClone() ?? JsonSerializer.SerializeToNode(value);
+            TruncateStrings(node);
+            return node?.ToJsonString() ?? "null";
+        }
+        catch
+        {
+            return "(unserializable)";
+        }
+    }
+
+    private static void TruncateStrings(JsonNode? node)
+    {
+        switch (node)
+        {
+            case JsonObject o:
+                foreach (var key in o.Select(kv => kv.Key).ToList())
+                {
+                    if (o[key] is JsonValue v && v.TryGetValue<string>(out var s) && s.Length > 96)
+                        o[key] = s[..40] + "…(" + s.Length + " chars)";
+                    else
+                        TruncateStrings(o[key]);
+                }
+                break;
+            case JsonArray a:
+                foreach (var item in a) TruncateStrings(item);
+                break;
+        }
     }
 
     private async Task<object?> Dispatch(string method, JsonObject p, SigningContext context, CancellationToken ct)

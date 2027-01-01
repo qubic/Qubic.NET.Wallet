@@ -160,7 +160,7 @@ else
                             <AssetSelector @bind-IssuerValue="_orderIssuer" @bind-NameValue="_orderAssetName" />
                             <div class="mb-2">
                                 <label class="form-label-sm">@Loc["QX_PricePerShare"]</label>
-                                <input type="number" class="form-control form-control-sm" @bind="_orderPrice" />
+                                <QuAmountInput @bind-Value="_orderPrice" />
                             </div>
                             <div class="mb-2">
                                 <label class="form-label-sm">@Loc["Common_NumberOfShares"]</label>

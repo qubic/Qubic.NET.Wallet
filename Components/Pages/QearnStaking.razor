@@ -69,8 +69,10 @@ else if (_activeLocks.Count > 0 || _autoEndedStatus != null)
                                         @if (_unlockingEpoch == l.Epoch && !_sending)
                                         {
                                             <div class="d-flex align-items-center gap-1">
-                                                <input type="text" inputmode="numeric" class="form-control form-control-sm" style="width:160px"
-                                                       value="@FormatQu((long)_unlockAmount)" @onchange="e => _unlockAmount = (ulong)ParseQu(e.Value?.ToString())" />
+                                                <div style="width:160px">
+                                                    <QuAmountInput Value="@((long)_unlockAmount)"
+                                                                   ValueChanged="v => _unlockAmount = (ulong)v" />
+                                                </div>
                                                 <button class="btn btn-sm btn-warning" @onclick="() => ConfirmUnlock(lk)">@Loc["Common_OK"]</button>
                                                 <button class="btn btn-sm btn-outline-secondary" @onclick="() => _unlockingEpoch = null">X</button>
                                             </div>
@@ -138,8 +140,7 @@ else if (_activeLocks.Count > 0 || _autoEndedStatus != null)
                 <p class="small text-muted">@Loc["QE_LockDesc"]</p>
                 <div class="mb-2">
                     <label class="form-label-sm">@Loc["QE_AmountToLock"]</label>
-                    <input type="text" inputmode="numeric" class="form-control form-control-sm"
-                           value="@FormatQu(_lockAmount)" @onchange="e => _lockAmount = ParseQu(e.Value?.ToString())" />
+                    <QuAmountInput @bind-Value="_lockAmount" />
                     @if (BalanceSvc.Balance != null)
                     {
                         <div class="d-flex gap-1 mt-1">
@@ -597,8 +598,4 @@ else if (_activeLocks.Count > 0 || _autoEndedStatus != null)
         }
         return list;
     }
-
-    private static string FormatQu(long amount) => amount > 0 ? amount.ToString("N0") : "";
-    private static long ParseQu(string? text) =>
-        long.TryParse(text?.Replace(",", "").Replace(" ", "").Trim(), out var v) && v >= 0 ? v : 0;
 }

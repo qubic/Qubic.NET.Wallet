@@ -292,7 +292,7 @@
 
                     <div class="mb-2">
                         <label class="form-label-sm">@Loc["VOT_MinAmount"]</label>
-                        <input type="number" class="form-control form-control-sm" min="0" @bind="_minAmount" />
+                        <QuAmountInput Value="@((long)_minAmount)" ValueChanged="v => _minAmount = (ulong)v" />
                     </div>
 
                     <div class="mb-2">

@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>身份</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>应用付款请求：粘贴 qubic: 链接（Ctrl+V）或点击读取其二维码——收款地址、金额和消息将自动填写。</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>读取二维码：点击使用已复制的图片或打开图片文件，也可将图片粘贴（Ctrl+V）或拖放到输入框。复制或粘贴的 qubic: 链接同样有效。</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>在图片中未找到二维码。</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>无法读取图片。</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>无法读取图片：{0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>余额</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>自动</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>更改</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>标签</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>加载余额中…</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>粘贴付款请求（qubic:… 链接或二维码图片）以填写表单</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>目标地址（60 位身份）</value>
@@ -1269,6 +1284,51 @@
   </data>
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>自动批准开发账户</value>
+  </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>请求日志</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>每个传入请求以及此钱包返回的响应。</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>暂无请求。</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>方法</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>客户端</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>请求</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>响应</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>已拒绝</value>
   </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
@@ -2676,6 +2736,12 @@
   </data>
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>移除所有已跟踪的交易？</value>
+  </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>之前显示为“未知”的 1 笔已跟踪交易已在历史记录中找到并标记为已确认。</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>之前显示为“未知”的 {0} 笔已跟踪交易已在历史记录中找到并标记为已确认。</value>
   </data>
   <data name="MV_Register" xml:space="preserve">
     <value>注册</value>

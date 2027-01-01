@@ -80,6 +80,78 @@ else
                 </div>
             </div>
         </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex align-items-center">
+                    <i class="bi bi-journal-text me-1"></i>@Loc["LEP_Log_Title"]
+                    @{ var log = Endpoint.Log; }
+                    <span class="badge bg-secondary ms-2">@log.Count</span>
+                    <button class="btn btn-sm btn-outline-secondary ms-auto" @onclick="Endpoint.ClearLog" disabled="@(log.Count == 0)">
+                        <i class="bi bi-trash me-1"></i>@Loc["LEP_Log_Clear"]
+                    </button>
+                </div>
+                <div class="card-body small">
+                    <div class="text-muted mb-2">@Loc["LEP_Log_Desc"]</div>
+                    @if (log.Count == 0)
+                    {
+                        <div class="text-muted fst-italic">@Loc["LEP_Log_Empty"]</div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Loc["LEP_Log_Time"]</th>
+                                        <th>@Loc["LEP_Log_Method"]</th>
+                                        <th>@Loc["LEP_Log_Outcome"]</th>
+                                        <th class="text-end">@Loc["LEP_Log_Duration"]</th>
+                                        <th>@Loc["LEP_Log_Client"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var e in log.AsEnumerable().Reverse())
+                                    {
+                                        <tr>
+                                            <td class="mono text-nowrap">@e.TimestampUtc.ToLocalTime().ToString("HH:mm:ss")</td>
+                                            <td class="mono">@e.Method</td>
+                                            <td>
+                                                <span class="badge @OutcomeClass(e.Outcome)">@OutcomeLabel(e.Outcome)</span>
+                                                @if (e.Outcome != "rejected") { <span class="text-muted ms-1">@e.HttpStatus</span> }
+                                                else { <span class="text-muted ms-1">@e.HttpStatus</span> }
+                                            </td>
+                                            <td class="text-end mono text-nowrap">@e.DurationMs ms</td>
+                                            <td class="text-truncate" style="max-width:160px" title="@e.Client">@e.Client</td>
+                                        </tr>
+                                        @if (e.Params != null || e.Response != null)
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="pt-0">
+                                                    <details>
+                                                        <summary class="text-muted" style="cursor:pointer">@Loc["LEP_Log_Details"]</summary>
+                                                        @if (e.Params != null)
+                                                        {
+                                                            <div class="mt-1"><span class="text-muted">@Loc["LEP_Log_Request"]</span>
+                                                                <pre class="qb-message-preview mono small mb-1">@e.Params</pre></div>
+                                                        }
+                                                        @if (e.Response != null)
+                                                        {
+                                                            <div><span class="text-muted">@Loc["LEP_Log_Response"]</span>
+                                                                <pre class="qb-message-preview mono small mb-0">@e.Response</pre></div>
+                                                        }
+                                                    </details>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
     </div>
 }
 
@@ -105,6 +177,20 @@ else
     }
 
     private Task Regenerate() => Endpoint.RegenerateTokenAsync();
+
+    private static string OutcomeClass(string outcome) => outcome switch
+    {
+        "ok" => "bg-success",
+        "rejected" => "bg-warning text-dark",
+        _ => "bg-danger"
+    };
+
+    private string OutcomeLabel(string outcome) => outcome switch
+    {
+        "ok" => Loc["LEP_Log_OutcomeOk"],
+        "rejected" => Loc["LEP_Log_OutcomeRejected"],
+        _ => Loc["LEP_Log_OutcomeError"]
+    };
 
     private async Task CopyToken() => await JS.InvokeVoidAsync("navigator.clipboard.writeText", Endpoint.Token);
 

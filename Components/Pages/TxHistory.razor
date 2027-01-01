@@ -4,6 +4,7 @@
 @inject Qubic.Services.Storage.WalletStorageService WalletStorage
 @inject TickMonitorService TickMonitor
 @inject SeedSessionService Seed
+@inject Qubic.Net.Wallet.Services.TrackedTxReconciler Reconciler
 @inject IJSRuntime JS
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
@@ -413,11 +414,14 @@ else
     private string? _allExpandedHash;
 
     private bool _disposed;
+    private Action<int>? _onReconciled;
 
     protected override void OnInitialized()
     {
+        _onReconciled = _ => OnTrackerChanged();
         TxTracker.OnChanged += OnTrackerChanged;
         TickMonitor.OnTickChanged += OnTickChanged;
+        Reconciler.OnReconciled += _onReconciled;
         WalletStorage.Sync.OnSyncStateChanged += OnSyncChanged;
     }
 
@@ -603,6 +607,7 @@ else
     {
         _disposed = true;
         TxTracker.OnChanged -= OnTrackerChanged;
+        if (_onReconciled != null) Reconciler.OnReconciled -= _onReconciled;
         TickMonitor.OnTickChanged -= OnTickChanged;
         WalletStorage.Sync.OnSyncStateChanged -= OnSyncChanged;
     }

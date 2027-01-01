@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Identity</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Apply a payment request: paste a qubic: link (Ctrl+V) or click to read its QR code — destination, amount and message are filled in.</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Read a QR code: click to use a copied image or open one, or paste (Ctrl+V) / drop an image into the field. A copied or pasted qubic: link works too.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>No QR code found in the image.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Could not read the image.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Could not read the image: {0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Balance</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Auto</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Label</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Loading balance...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Paste a payment request (qubic:… link or QR image) to fill the form</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Destination (60-char identity)</value>
@@ -1269,6 +1284,51 @@
   </data>
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>Auto-approve dev accounts</value>
+  </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>Request log</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>Every incoming request and the response this wallet sent back.</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>No requests yet.</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>Request</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>Response</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>ok</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>rejected</value>
   </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
@@ -2676,6 +2736,12 @@
   </data>
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Remove all tracked transactions?</value>
+  </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 tracked transaction previously shown as "Unknown" was found in your history and marked confirmed.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} tracked transactions previously shown as "Unknown" were found in your history and marked confirmed.</value>
   </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Register</value>

@@ -208,6 +208,21 @@
   <data name="Common_Identity" xml:space="preserve">
     <value>Identité</value>
   </data>
+  <data name="Common_PaymentRequestHint" xml:space="preserve">
+    <value>Appliquer une demande de paiement : collez un lien qubic: (Ctrl+V) ou cliquez pour lire son QR code — destination, montant et message sont remplis automatiquement.</value>
+  </data>
+  <data name="Common_QrReadHint" xml:space="preserve">
+    <value>Lire un QR code : cliquez pour utiliser une image copiée ou en ouvrir une, ou collez (Ctrl+V) / déposez une image dans le champ. Un lien qubic: copié ou collé fonctionne aussi.</value>
+  </data>
+  <data name="Common_PaymentRequestNoQr" xml:space="preserve">
+    <value>Aucun QR code trouvé dans l'image.</value>
+  </data>
+  <data name="Common_PaymentRequestReadError" xml:space="preserve">
+    <value>Impossible de lire l'image.</value>
+  </data>
+  <data name="Common_PaymentRequestImageError" xml:space="preserve">
+    <value>Impossible de lire l'image : {0}</value>
+  </data>
   <data name="Common_Balance" xml:space="preserve">
     <value>Solde</value>
   </data>
@@ -382,6 +397,9 @@
   <data name="Common_Auto" xml:space="preserve">
     <value>Auto</value>
   </data>
+  <data name="Common_Change" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
   <data name="Common_LabelField" xml:space="preserve">
     <value>Libellé</value>
   </data>
@@ -399,9 +417,6 @@
   </data>
   <data name="Send_LoadingBalance" xml:space="preserve">
     <value>Chargement du solde...</value>
-  </data>
-  <data name="Send_PaymentPlaceholder" xml:space="preserve">
-    <value>Collez une demande de paiement (lien qubic:… ou image QR) pour remplir le formulaire</value>
   </data>
   <data name="Send_Destination" xml:space="preserve">
     <value>Destination (identité de 60 caractères)</value>
@@ -1269,6 +1284,51 @@
   </data>
   <data name="LEP_AutoApprove" xml:space="preserve">
     <value>Approuver automatiquement les comptes dev</value>
+  </data>
+  <data name="LEP_Log_Title" xml:space="preserve">
+    <value>Journal des requêtes</value>
+  </data>
+  <data name="LEP_Log_Desc" xml:space="preserve">
+    <value>Chaque requête entrante et la réponse renvoyée par ce portefeuille.</value>
+  </data>
+  <data name="LEP_Log_Empty" xml:space="preserve">
+    <value>Aucune requête pour l'instant.</value>
+  </data>
+  <data name="LEP_Log_Clear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="LEP_Log_Time" xml:space="preserve">
+    <value>Heure</value>
+  </data>
+  <data name="LEP_Log_Method" xml:space="preserve">
+    <value>Méthode</value>
+  </data>
+  <data name="LEP_Log_Outcome" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="LEP_Log_Duration" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="LEP_Log_Client" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="LEP_Log_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="LEP_Log_Request" xml:space="preserve">
+    <value>Requête</value>
+  </data>
+  <data name="LEP_Log_Response" xml:space="preserve">
+    <value>Réponse</value>
+  </data>
+  <data name="LEP_Log_OutcomeOk" xml:space="preserve">
+    <value>ok</value>
+  </data>
+  <data name="LEP_Log_OutcomeError" xml:space="preserve">
+    <value>erreur</value>
+  </data>
+  <data name="LEP_Log_OutcomeRejected" xml:space="preserve">
+    <value>rejeté</value>
   </data>
   <data name="WC_Title" xml:space="preserve">
     <value>WalletConnect</value>
@@ -2676,6 +2736,12 @@
   </data>
   <data name="TH_RemoveAllConfirm" xml:space="preserve">
     <value>Supprimer toutes les transactions suivies ?</value>
+  </data>
+  <data name="TH_ReconciledCount" xml:space="preserve">
+    <value>1 transaction suivie affichée auparavant comme « Inconnue » a été trouvée dans votre historique et marquée comme confirmée.</value>
+  </data>
+  <data name="TH_ReconciledCountPlural" xml:space="preserve">
+    <value>{0} transactions suivies affichées auparavant comme « Inconnues » ont été trouvées dans votre historique et marquées comme confirmées.</value>
   </data>
   <data name="MV_Register" xml:space="preserve">
     <value>Enregistrer</value>
