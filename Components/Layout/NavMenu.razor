@@ -171,19 +171,32 @@
             </NavLink>
         }
 
-        @* ── MORE (Simple mode: on-demand access to everything the preset hides) ── *@
-        @if (UiMode.IsSimple && _moreEntries.Count > 0)
+        @* ── MORE (Simple mode: collapsed on-demand access to everything the preset hides;
+              only offered once a seed is active, when the pages can actually be used) ── *@
+        @if (UiMode.IsSimple && Seed.HasSeed && _moreEntries.Count > 0)
         {
-            <div class="nav-section-header mt-2">
-                <span class="nav-section-label">@Loc["Nav_More"]</span>
-                <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
-                        title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
-            </div>
-            @foreach (var info in _moreEntries)
+            @if (!_moreOpen)
             {
-                <button class="nav-link btn text-start w-100" @onclick="@(() => EnableModule(info.Module))">
-                    <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
+                <button class="nav-link btn text-start w-100 d-flex align-items-center" @onclick="() => _moreOpen = true"
+                        title="@Loc["Nav_MoreHint"]">
+                    <i class="bi bi-three-dots me-2"></i>@Loc["Nav_More"]
+                    <i class="bi bi-chevron-down ms-auto small text-muted"></i>
                 </button>
+            }
+            else
+            {
+                <div class="nav-section-header mt-2">
+                    <span class="nav-section-label">@Loc["Nav_More"]</span>
+                    <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
+                            title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
+                </div>
+                @foreach (var info in _moreEntries)
+                {
+                    <button class="nav-link btn text-start w-100" title="@Loc[info.DescKey]"
+                            @onclick="@(() => EnableModule(info.Module))">
+                        <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
+                    </button>
+                }
             }
         }
 
@@ -210,6 +223,7 @@
 
     // Simple mode: modules the Simple preset hides, offered one click away ("on demand").
     private List<ModuleInfo> _moreEntries = [];
+    private bool _moreOpen;
 
     private void EnableModule(WalletModule m)
     {
@@ -246,11 +260,14 @@
 
     protected override void OnParametersSet() => RebuildMore();
 
-    private void RebuildMore() =>
+    private void RebuildMore()
+    {
         _moreEntries = Modules.SimpleHiddenModules
             .Select(m => ModuleVisibilityService.All.First(i => i.Module == m))
             .OrderBy(i => i.Module)
             .ToList();
+        if (_moreEntries.Count == 0) _moreOpen = false;
+    }
 
     private void OnModulesChanged() => InvokeAsync(() => { RebuildMore(); StateHasChanged(); });
 
