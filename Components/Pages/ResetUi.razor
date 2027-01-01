@@ -1,0 +1,21 @@
+@page "/reset-ui"
+@attribute [StreamRendering(false)]
+@inject Qubic.Net.Wallet.Services.UiResetService Reset
+@inject NavigationManager Nav
+
+<h4>Resetting UI…</h4>
+<p class="text-muted">Clearing first-run state, feature choices and page visibility, then reloading.</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        // Hidden support/testing route: make the app behave like a fresh install.
+        // The wizard (and, for Advanced, the features review) will show on the next page.
+        Reset.ResetUi();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) Nav.NavigateTo("/", forceLoad: true);
+    }
+}
