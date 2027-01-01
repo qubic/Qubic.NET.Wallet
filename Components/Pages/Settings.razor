@@ -15,6 +15,68 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 <h4>@Loc["ST_Title"]</h4>
+
+@if (UiMode.IsSimple && !_showAdvancedInSimple)
+{
+    @* ── SIMPLE: essentials only — no tab wall; everything else lives in Advanced ── *@
+    <p class="text-muted">@Loc["Simple_SettingsIntro"]</p>
+    <div class="row"><div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-translate me-1"></i>@Loc["Language_Title"]</div>
+            <div class="card-body">
+                <label class="form-label small">@Loc["Language_Label"]</label>
+                <select class="form-select" value="@Language.CurrentCode" @onchange="OnLanguageChanged">
+                    @foreach (var lang in Qubic.Net.Wallet.Localization.LanguageService.Supported)
+                    {
+                        <option value="@lang.Code">@lang.NativeName@(lang.Code == "en" ? "" : $" ({lang.EnglishName})")</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-columns-gap me-1"></i>@Loc["ST_UiMode"]</div>
+            <div class="card-body">
+                <p class="small text-muted mb-2">@Loc["ST_UiModeHelp"]</p>
+                <div class="row g-2">
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 qb-mode-active"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Simple))">
+                            <i class="bi bi-sun qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_SimpleTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_SimpleDesc"]</p>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Advanced))">
+                            <i class="bi bi-binoculars qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_AdvancedTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_AdvancedDesc"]</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (_activeTab != "advanced")
+        {
+        <a class="btn btn-outline-secondary w-100 mb-3" href="/accounts">
+            <i class="bi bi-wallet2 me-1"></i>@Loc["Simple_ManageAddresses"]
+        </a>
+
+        <a class="qb-simple-tile w-100 text-start" href="/settings?tab=advanced">
+            <i class="bi bi-hdd-network qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Simple_OpenAdvanced"]</span>
+                <span class="qb-simple-tile-desc d-block">@Loc["Simple_OpenAdvancedDesc"]</span>
+            </span>
+        </a>
+        }
+    </div></div>
+}
+else
+{
 <p class="text-muted">@Loc["ST_Subtitle"]</p>
 
 <ul class="nav nav-tabs mb-3">
@@ -235,10 +297,12 @@ else if (_activeTab == "data")
         }
     </div></div>
 }
+}
 
 @code {
     private string _theme = "light";
     private string _activeTab = "general";
+    private bool _showAdvancedInSimple;
 
     private void SetTab(string tab) => _activeTab = tab;
 
@@ -385,6 +449,8 @@ else if (_activeTab == "data")
         var tab = System.Web.HttpUtility.ParseQueryString(uri.Query)["tab"];
         if (tab == "vault") { Nav.NavigateTo("/accounts"); return; } // vault management moved to the Vault page
         if (!string.IsNullOrEmpty(tab)) _activeTab = tab;
+        // Simple mode shows a compact pane; an explicit ?tab= deep link opens the full Advanced settings.
+        _showAdvancedInSimple = !string.IsNullOrEmpty(tab);
     }
 
 }

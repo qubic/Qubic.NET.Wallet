@@ -90,6 +90,9 @@
         <button class="btn btn-sm btn-outline-secondary" @onclick="ExportToFile" disabled="@(TxTracker.Transactions.Count == 0)">
             @Loc["TH_ExportJson"]
         </button>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="ExportCsv" disabled="@(TxTracker.Transactions.Count == 0)">
+            <i class="bi bi-filetype-csv me-1"></i>@Loc["Simple_ExportCsv"]
+        </button>
         <button class="btn btn-sm btn-outline-secondary" @onclick="() => _showImport = !_showImport">
             @(_showImport ? Loc["TH_HideImport"] : Loc["TH_ImportJson"])
         </button>
@@ -481,6 +484,43 @@ else
             var base64 = Convert.ToBase64String(bytes);
             var filename = $"qubic-tx-{DateTime.Now:yyyyMMdd-HHmmss}.json";
             await JS.InvokeVoidAsync("downloadFile", filename, "application/json", base64);
+            _exportMessage = string.Format(Loc["Fmt_Exported"], TxTracker.Transactions.Count, filename);
+        }
+        catch (Exception ex)
+        {
+            _exportMessage = Loc["Msg_ExportFailed"] + ex.Message;
+        }
+    }
+
+    /// <summary>Spreadsheet-friendly export of the tracked transactions (web-wallet parity).</summary>
+    private async Task ExportCsv()
+    {
+        try
+        {
+            static string Esc(string? s) => s == null ? ""
+                : (s.Contains(',') || s.Contains('"') || s.Contains('\n') ? '"' + s.Replace("\"", "\"\"") + '"' : s);
+            var me = Seed.Identity?.ToString();
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("Date,Direction,Counterparty,Amount,TargetTick,Status,Hash");
+            foreach (var tx in TxTracker.Transactions.OrderBy(t => t.CreatedUtc))
+            {
+                var isIn = me != null && tx.Destination == me && tx.Source != me;
+                var dir = isIn ? Loc["Simple_CsvReceived"].ToString() : Loc["Simple_CsvSent"].ToString();
+                var party = isIn ? string.Format(Loc["Simple_CsvFrom"], tx.Source)
+                                 : string.Format(Loc["Simple_CsvTo"], tx.Destination);
+                sb.AppendLine(string.Join(",",
+                    Esc(tx.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")),
+                    Esc(dir),
+                    Esc(party),
+                    tx.Amount.ToString(),
+                    tx.TargetTick.ToString(),
+                    Esc(tx.Status.ToString()),
+                    Esc(tx.Hash)));
+            }
+            var bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
+            var base64 = Convert.ToBase64String(bytes);
+            var filename = $"qubic-transactions-{DateTime.Now:yyyyMMdd-HHmmss}.csv";
+            await JS.InvokeVoidAsync("downloadFile", filename, "text/csv", base64);
             _exportMessage = string.Format(Loc["Fmt_Exported"], TxTracker.Transactions.Count, filename);
         }
         catch (Exception ex)

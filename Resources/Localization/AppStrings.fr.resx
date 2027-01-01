@@ -3617,4 +3617,100 @@ Frais : 100 QU</value>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Identité de destination invalide.</value>
   </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Solde total</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Masquer les soldes</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Afficher les soldes</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Vos adresses</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Ajouter une adresse</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Générez une adresse supplémentaire dans le même coffre.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Libellé de la nouvelle adresse</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Ajouter l'adresse</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>L'adresse {0} a été ajoutée à votre coffre. Elle est maintenant active.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Impossible d'ajouter l'adresse : {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Actions rapides</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Activité récente</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>Voir toute l'activité</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Afficher les détails en mode Avancé</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Recevoir sur {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Envoyer depuis {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Partagez ce code ou cette adresse pour recevoir des QU. Le partager est sûr : il ne permet jamais de dépenser.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Tout ce que cette adresse a envoyé et reçu.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Exporter en CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Envoyé</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Reçu</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>À</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Retour à l'aperçu</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Paramètres du portefeuille</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>L'essentiel. Tout le reste se trouve en mode Avancé.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Paramètres avancés</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Gérer les adresses</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Renommez, examinez et basculez entre vos adresses.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Impossible de charger les soldes. Vérifiez votre connexion.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>Nouvelle adresse</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Réseaux, fonctions, import/export de données et toutes les autres options.</value>
+  </data>
 </root>

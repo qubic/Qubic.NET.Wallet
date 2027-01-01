@@ -3617,4 +3617,100 @@
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>目标身份无效。</value>
   </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>总余额</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>隐藏余额</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>显示余额</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>您的地址</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>添加地址</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>在同一保险库中生成附加地址。</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>新地址的标签</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>添加地址</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>地址 {0} 已添加到保险库，现已激活。</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>无法添加地址：{0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>快速操作</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>查看全部活动</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>在高级模式下显示详情</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>在 {0} 接收</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>从 {0} 发送</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>分享此二维码或地址即可接收 QU。分享是安全的——它不能用于花钱。</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>此地址发送和接收的所有内容。</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>导出 CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>已接收</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>返回总览</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>钱包设置</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>核心设置。其余都在高级模式中。</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>高级设置</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>管理地址</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>重命名、查看并切换您的地址。</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>无法加载余额，请检查网络连接。</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>新地址</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>网络、功能、数据导入/导出及其它所有选项。</value>
+  </data>
 </root>

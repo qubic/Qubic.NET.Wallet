@@ -3617,4 +3617,100 @@
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Недопустимый идентификатор назначения.</value>
   </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Общий баланс</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Скрыть балансы</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Показать балансы</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Ваши адреса</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Добавить адрес</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Создать дополнительный адрес в том же хранилище.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Метка нового адреса</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Добавить адрес</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>Адрес {0} добавлен в хранилище. Сейчас он активен.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Не удалось добавить адрес: {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Быстрые действия</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Последняя активность</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>Вся активность</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Показать подробности в расширенном режиме</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Получить на {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Отправить с {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Поделитесь этим кодом или адресом, чтобы получить QU. Это безопасно — потратить с его помощью невозможно.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Всё, что этот адрес отправил и получил.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Экспорт CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Отправлено</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Получено</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>Кому</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>От</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Назад к обзору</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Настройки кошелька</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>Главное. Всё остальное — в расширенном режиме.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Расширенные настройки</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Управление адресами</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Переименовывайте, просматривайте и переключайте адреса.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Не удалось загрузить балансы. Проверьте соединение.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>Новый адрес</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Сети, функции, импорт/экспорт данных и все остальные параметры.</value>
+  </data>
 </root>

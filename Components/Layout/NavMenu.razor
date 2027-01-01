@@ -10,6 +10,65 @@
 
 <div class="qb-sidebar p-2 d-flex flex-column">
     <nav class="nav flex-column flex-grow-1">
+        @if (UiMode.IsSimple)
+        {
+            @* ── SIMPLE: flat, dashboard-first — no section headers, everything one tap away ── *@
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                <i class="bi bi-house me-2"></i>@Loc["Nav_Home"]
+            </NavLink>
+            @if (Seed.HasSeed)
+            {
+                <NavLink class="nav-link" href="/send">
+                    <i class="bi bi-send me-2"></i>@Loc["Nav_Send"]
+                </NavLink>
+                <NavLink class="nav-link" href="/receive">
+                    <i class="bi bi-qr-code me-2"></i>@Loc["Nav_Receive"]
+                </NavLink>
+                <NavLink class="nav-link" href="/assets">
+                    <i class="bi bi-grid-3x3-gap me-2"></i>@Loc["Nav_Assets"]
+                </NavLink>
+                <NavLink class="nav-link" href="/history">
+                    <i class="bi bi-list-ul me-2"></i>@Loc["Nav_TxHistory"]
+                </NavLink>
+            }
+            else
+            {
+                <span class="nav-link text-muted small" title="Unlock seed to enable">
+                    <i class="bi bi-lock me-2"></i>@Loc["Nav_UnlockToSend"]
+                </span>
+            }
+
+            @* ── MORE: collapsed on-demand access to everything the Simple preset hides;
+                  only offered once a seed is active, when the pages can actually be used ── *@
+            @if (Seed.HasSeed && _moreEntries.Count > 0)
+            {
+                @if (!_moreOpen)
+                {
+                    <button class="nav-link btn text-start w-100 d-flex align-items-center" @onclick="() => _moreOpen = true"
+                            title="@Loc["Nav_MoreHint"]">
+                        <i class="bi bi-three-dots me-2"></i>@Loc["Nav_More"]
+                        <i class="bi bi-chevron-down ms-auto small text-muted"></i>
+                    </button>
+                }
+                else
+                {
+                    <div class="nav-section-header mt-2">
+                        <span class="nav-section-label">@Loc["Nav_More"]</span>
+                        <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
+                                title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
+                    </div>
+                    @foreach (var info in _moreEntries)
+                    {
+                        <button class="nav-link btn text-start w-100" title="@Loc[info.DescKey]"
+                                @onclick="@(() => EnableModule(info.Module))">
+                            <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
+                        </button>
+                    }
+                }
+            }
+        }
+        else
+        {
         <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
             <i class="bi bi-house me-2"></i>@Loc["Nav_Home"]
         </NavLink>
@@ -171,33 +230,6 @@
             </NavLink>
         }
 
-        @* ── MORE (Simple mode: collapsed on-demand access to everything the preset hides;
-              only offered once a seed is active, when the pages can actually be used) ── *@
-        @if (UiMode.IsSimple && Seed.HasSeed && _moreEntries.Count > 0)
-        {
-            @if (!_moreOpen)
-            {
-                <button class="nav-link btn text-start w-100 d-flex align-items-center" @onclick="() => _moreOpen = true"
-                        title="@Loc["Nav_MoreHint"]">
-                    <i class="bi bi-three-dots me-2"></i>@Loc["Nav_More"]
-                    <i class="bi bi-chevron-down ms-auto small text-muted"></i>
-                </button>
-            }
-            else
-            {
-                <div class="nav-section-header mt-2">
-                    <span class="nav-section-label">@Loc["Nav_More"]</span>
-                    <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
-                            title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
-                </div>
-                @foreach (var info in _moreEntries)
-                {
-                    <button class="nav-link btn text-start w-100" title="@Loc[info.DescKey]"
-                            @onclick="@(() => EnableModule(info.Module))">
-                        <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
-                    </button>
-                }
-            }
         }
 
         <hr class="my-2" />

@@ -64,7 +64,7 @@ else
                         <label class="form-label small">@Loc["Send_Amount"]</label>
                         <QuAmountInput @bind-Value="_amount" Min="1" />
                         <div class="d-flex gap-1 mt-1 flex-wrap align-items-center">
-                            @if (BalanceSvc.Balance != null)
+                            @if (BalanceSvc.Balance != null && _showMoreOptions)
                             {
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(10)">10%</button>
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(25)">25%</button>
@@ -73,6 +73,13 @@ else
                             }
                         </div>
                     </div>
+                    @if (UiMode.IsSimple)
+                    {
+                        <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none mb-2"
+                                @onclick="() => _showMoreOptions = !_showMoreOptions">
+                            <i class="bi bi-chevron-@(_showMoreOptions ? "up" : "down") me-1"></i>@Loc["Send_MoreOptions"]
+                        </button>
+                    }
                     @if (!UiMode.IsSimple)
                     {
                         <div class="mb-3">
@@ -162,6 +169,7 @@ else
     private string? _error;
     private bool _disposed;
     private bool _showTickInput;
+    private bool _showMoreOptions;
 
     private string TickSummary => _targetTick == 0 ? Loc["Common_Auto"].Value : _targetTick.ToString("N0");
 

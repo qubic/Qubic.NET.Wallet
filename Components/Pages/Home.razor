@@ -11,7 +11,14 @@
 @inject QubicSettingsService Settings
 @inject Qubic.Net.Wallet.Services.VaultActivationService VaultActivation
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 
+@if (UiMode.IsSimple)
+{
+    <SimpleHome />
+}
+else
+{
 <h4>@Loc["Home_Welcome"]</h4>
 
 <VaultSwitchDialog @ref="_vaultDlg" OnChanged="OnVaultChangedFromDialog" />
@@ -423,6 +430,8 @@ else
         </div>
     </div>
 }
+}
+@* end Simple/Advanced branch *@
 
 @code {
     private bool _disposed;

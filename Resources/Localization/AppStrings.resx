@@ -3617,4 +3617,100 @@ Fee: 100 QU</value>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Invalid destination identity.</value>
   </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Total balance</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Hide balances</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Show balances</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Your addresses</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Add address</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Generate an additional address inside the same vault.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Label for the new address</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Add address</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>Address {0} added to your vault. It is now active.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Could not add the address: {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>View all activity</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Show details in Advanced mode</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Receive on {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Send from {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Share this code or address to receive QU. It is safe to share — it never allows spending.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Everything this address sent and received.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Back to overview</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Wallet settings</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>The essentials. Everything else lives in Advanced mode.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Advanced settings</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Manage addresses</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Rename, review and switch between your addresses.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Could not load balances. Check your connection.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>New address</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Networks, features, data import/export and every other option.</value>
+  </data>
 </root>
