@@ -21,37 +21,36 @@
 @inject Qubic.Net.Wallet.Services.VaultActivationService VaultActivation
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-    <h4 class="mb-0">@Loc["Nav_Home"]</h4>
-    <button type="button" class="qb-simple-eye" title="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
-            aria-label="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
-            @onclick="() => HideAmounts = !HideAmounts">
-        <i class="bi @(HideAmounts ? "bi-eye" : "bi-eye-slash")"></i>
-    </button>
-</div>
-
-<div class="mb-4">
-    <div class="text-muted small">@Loc["Simple_TotalBalance"]</div>
-    <div class="d-flex align-items-baseline">
+@* Web-wallet parity: no page title — the balance block leads, eye toggle at the right. *@
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+    <div>
+        <div class="text-muted small">@Loc["Simple_TotalBalance"]</div>
+        <div class="d-flex align-items-baseline">
         @if (HideAmounts)
         {
             <span class="qb-simple-total qb-simple-hidden">••••••</span>
-            <span class="qb-simple-total-unit">QU</span>
+            <span class="qb-simple-total-unit">QUBIC</span>
         }
         else
         {
             <span class="qb-simple-total">@(BalanceSvc.Balance?.ToString("N0") ?? "—")</span>
-            <span class="qb-simple-total-unit">QU</span>
+            <span class="qb-simple-total-unit">QUBIC</span>
         }
         @if (BalanceSvc.IsLoading)
         {
             <span class="spinner-border spinner-border-sm text-secondary ms-3" role="status"></span>
         }
+        </div>
+        @if (_balanceError != null)
+        {
+            <div class="text-danger small mt-1"><i class="bi bi-exclamation-triangle me-1"></i>@_balanceError</div>
+        }
     </div>
-    @if (_balanceError != null)
-    {
-        <div class="text-danger small mt-1"><i class="bi bi-exclamation-triangle me-1"></i>@_balanceError</div>
-    }
+    <button type="button" class="qb-simple-eye" title="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
+            aria-label="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
+            @onclick="() => HideAmounts = !HideAmounts">
+        <i class="bi @(HideAmounts ? "bi-eye" : "bi-eye-slash")"></i>
+    </button>
 </div>
 
 @if (Vault.Entries.Count == 0)
@@ -86,10 +85,16 @@ else
                     }
                     <span class="text-truncate">@(string.IsNullOrWhiteSpace(entry.Label) ? ShortId(entry.Identity) : entry.Label)</span>
                 </div>
-                <button type="button" class="qb-simple-card-id" title="@Loc["Shell_CopyIdentity"]"
-                        @onclick="() => CopyIdentity(entry.Identity)">
-                    <i class="bi @(_copiedId == entry.Identity ? "bi-check-lg text-success" : "bi-clipboard") me-1"></i>@entry.Identity
-                </button>
+                <div class="qb-simple-card-idrow">
+                    <button type="button" class="qb-simple-card-id" title="@Loc["Shell_CopyIdentity"]"
+                            @onclick="() => CopyIdentity(entry.Identity)">
+                        <i class="bi @(_copiedId == entry.Identity ? "bi-check-lg text-success" : "bi-clipboard") me-1"></i>@entry.Identity
+                    </button>
+                    <button type="button" class="qb-simple-explore" title="@Loc["Simple_ViewOnExplorer"]"
+                            @onclick="() => OpenExplorer(entry.Identity)">
+                        <i class="mi">explore</i>
+                    </button>
+                </div>
                 <div class="qb-simple-card-balance">
                     @if (HideAmounts)
                     {
@@ -97,7 +102,7 @@ else
                     }
                     else if (_balances.TryGetValue(entry.Identity, out var bal))
                     {
-                        <text>@bal.ToString("N0")<span class="unit">QU</span></text>
+                        <text>@bal.ToString("N0")<span class="unit">QUBIC</span></text>
                     }
                     else if (_failed.Contains(entry.Identity))
                     {
@@ -531,6 +536,9 @@ else
         }
         catch { /* clipboard unavailable */ }
     }
+
+    private void OpenExplorer(string identity) =>
+        _ = JS.InvokeVoidAsync("open", $"https://explorer.qubic.org/network/address/{identity}", "_blank");
 
     private void GoSend() => Nav.NavigateTo("/send");
     private void GoReceive() => Nav.NavigateTo("/receive");

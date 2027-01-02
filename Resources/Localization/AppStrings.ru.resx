@@ -3656,6 +3656,9 @@
   <data name="Simple_HistoryTitle" xml:space="preserve">
     <value>Последняя активность</value>
   </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>Открыть в обозревателе</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Вся активность</value>
   </data>

@@ -12,41 +12,42 @@
     <nav class="nav flex-column flex-grow-1">
         @if (UiMode.IsSimple)
         {
-            @* ── SIMPLE: flat, dashboard-first — no section headers, everything one tap away ── *@
+            @* ── SIMPLE: flat, dashboard-first — no section headers, everything one tap away.
+                  Material glyphs + 24px gap to mirror the web wallet's sidenav. ── *@
             <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
-                <i class="bi bi-house me-2"></i>@Loc["Nav_Home"]
+                <i class="mi">home</i>@Loc["Nav_Home"]
             </NavLink>
             @if (Seed.HasSeed)
             {
                 <NavLink class="nav-link" href="/send">
-                    <i class="bi bi-send me-2"></i>@Loc["Nav_Send"]
+                    <i class="mi">payments</i>@Loc["Nav_Send"]
                 </NavLink>
                 <NavLink class="nav-link" href="/receive">
-                    <i class="bi bi-qr-code me-2"></i>@Loc["Nav_Receive"]
+                    <i class="mi">qr_code_2</i>@Loc["Nav_Receive"]
                 </NavLink>
                 <NavLink class="nav-link" href="/assets">
-                    <i class="bi bi-grid-3x3-gap me-2"></i>@Loc["Nav_Assets"]
+                    <i class="mi">category</i>@Loc["Nav_Assets"]
                 </NavLink>
                 <NavLink class="nav-link" href="/history">
-                    <i class="bi bi-list-ul me-2"></i>@Loc["Nav_TxHistory"]
+                    <i class="mi">account_balance</i>@Loc["Nav_TxHistory"]
                 </NavLink>
                 @if (Modules.IsEnabled(WalletModule.ScAuctions))
                 {
                     <NavLink class="nav-link" href="/sc-auctions">
-                        <i class="bi bi-graph-up-arrow me-2"></i>@Loc["Nav_ScAuctions"]
+                        <i class="mi">toll</i>@Loc["Nav_ScAuctions"]
                     </NavLink>
                 }
                 @if (Modules.IsEnabled(WalletModule.Qearn))
                 {
                     <NavLink class="nav-link" href="/qearn">
-                        <i class="bi bi-piggy-bank me-2"></i>QEarn
+                        <i class="mi">savings</i>QEarn
                     </NavLink>
                 }
             }
             else
             {
                 <span class="nav-link text-muted small" title="Unlock seed to enable">
-                    <i class="bi bi-lock me-2"></i>@Loc["Nav_UnlockToSend"]
+                    <i class="mi">lock</i>@Loc["Nav_UnlockToSend"]
                 </span>
             }
 

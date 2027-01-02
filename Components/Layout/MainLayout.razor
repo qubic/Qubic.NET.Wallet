@@ -25,9 +25,11 @@
 @inject Qubic.WalletConnect.QubicWalletConnectService WalletConnectSvc
 @inject Qubic.Net.Wallet.LocalApi.LocalSigningEndpoint LocalEndpoint
 @inject Qubic.Net.Wallet.Services.TrackedTxReconciler Reconciler
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
-<div class="d-flex flex-column vh-100">
+@* Simple mode gets the web-wallet shell (fonts, colors, flat nav) via qb-mode-simple. *@
+<div class="d-flex flex-column vh-100 @(UiMode.IsSimple ? "qb-mode-simple" : "")">
     <nav class="qb-navbar">
         <a class="qb-logo" href="/">
             <img src="qubic-logo.svg" alt="Qubic" class="logo-dark" />
@@ -429,6 +431,7 @@
     {
         TickMonitor.OnTickChanged += OnTickChanged;
         Reconciler.OnReconciled += OnReconciled;
+        UiMode.OnModeChanged += OnModeChanged;
         TickDrift.OnDriftChanged += OnDriftChanged;
         Vault.OnVaultChanged += OnVaultChanged;
         AutoLock.OnAutoLockTriggered += OnAutoLockTriggered;
@@ -489,6 +492,12 @@
     }
 
     private void OnDriftChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnModeChanged()
     {
         if (_disposed) return;
         InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
@@ -929,6 +938,7 @@
     {
         _disposed = true;
         TickMonitor.OnTickChanged -= OnTickChanged;
+        UiMode.OnModeChanged -= OnModeChanged;
         Reconciler.OnReconciled -= OnReconciled;
         TickDrift.OnDriftChanged -= OnDriftChanged;
         NetworkSwitch.OnSwitched -= OnNetworkSwitched;

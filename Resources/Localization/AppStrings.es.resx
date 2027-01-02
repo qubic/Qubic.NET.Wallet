@@ -3656,6 +3656,9 @@ Comisión: 100 QU</value>
   <data name="Simple_HistoryTitle" xml:space="preserve">
     <value>Actividad reciente</value>
   </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>Ver en el explorador</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Ver toda la actividad</value>
   </data>

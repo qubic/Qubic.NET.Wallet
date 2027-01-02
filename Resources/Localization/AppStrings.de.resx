@@ -3656,6 +3656,9 @@ Gebühr: 100 QU</value>
   <data name="Simple_HistoryTitle" xml:space="preserve">
     <value>Letzte Aktivitäten</value>
   </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>Im Explorer anzeigen</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Alle Aktivitäten anzeigen</value>
   </data>

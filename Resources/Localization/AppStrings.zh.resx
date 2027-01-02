@@ -3656,6 +3656,9 @@
   <data name="Simple_HistoryTitle" xml:space="preserve">
     <value>最近活动</value>
   </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>在浏览器中查看</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>查看全部活动</value>
   </data>

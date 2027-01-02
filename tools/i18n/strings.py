@@ -1207,6 +1207,7 @@ STRINGS = {
   'Simple_AddAddressFailed': {"en":'Could not add the address: {0}', "es":'No se pudo añadir la dirección: {0}', "fr":'Impossible d\'ajouter l\'adresse : {0}', "de":'Adresse konnte nicht hinzugefügt werden: {0}', "ru":'Не удалось добавить адрес: {0}', "zh":'无法添加地址：{0}'},
   'Simple_QuickActions': {"en":'Quick actions', "es":'Acciones rápidas', "fr":'Actions rapides', "de":'Schnellaktionen', "ru":'Быстрые действия', "zh":'快速操作'},
   'Simple_HistoryTitle': {"en":'Recent activity', "es":'Actividad reciente', "fr":'Activité récente', "de":'Letzte Aktivitäten', "ru":'Последняя активность', "zh":'最近活动'},
+  'Simple_ViewOnExplorer': {"en":'View on explorer', "es":'Ver en el explorador', "fr":'Voir sur l\'explorateur', "de":'Im Explorer anzeigen', "ru":'Открыть в обозревателе', "zh":'在浏览器中查看'},
   'Simple_ViewAllHistory': {"en":'View all activity', "es":'Ver toda la actividad', "fr":'Voir toute l\'activité', "de":'Alle Aktivitäten anzeigen', "ru":'Вся активность', "zh":'查看全部活动'},
   'Simple_HideDetails': {"en":'Show details in Advanced mode', "es":'Mostrar detalles en modo Avanzado', "fr":'Afficher les détails en mode Avancé', "de":'Details im Profi-Modus anzeigen', "ru":'Показать подробности в расширенном режиме', "zh":'在高级模式下显示详情'},
   'Simple_ReceiveFor': {"en":'Receive on {0}', "es":'Recibir en {0}', "fr":'Recevoir sur {0}', "de":'Auf {0} empfangen', "ru":'Получить на {0}', "zh":'在 {0} 接收'},
