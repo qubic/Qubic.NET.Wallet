@@ -245,8 +245,9 @@
 
         }
 
-        <hr class="my-2" />
-        @if (Seed.HasSeed)
+        @* Sync Manager: diagnostics + watermark resets — an Advanced feature.
+           (Also drops the stray <hr> the Simple flat nav used to render above it.) *@
+        @if (Seed.HasSeed && !UiMode.IsSimple)
         {
             <NavLink class="nav-link" href="/sync">
                 <i class="bi bi-arrow-repeat me-2"></i>@Loc["Nav_SyncManager"]
