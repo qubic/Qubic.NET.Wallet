@@ -5,8 +5,12 @@
 @inject NavigationManager Nav
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 @implements IDisposable
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 
-@* Active network selector for the top bar. Each network keeps its own history, assets and endpoints. *@
+@if (!UiMode.IsSimple)
+{
+@* Active network selector for the top bar. Each network keeps its own history, assets and endpoints.
+   Hidden in Simple mode: it is mainnet-only (MainLayout switches back to Mainnet if needed). *@
 <div class="qb-network-switcher" title="@Tooltip">
     <span class="qb-network-dot" style="background:@_active.BadgeColor"></span>
     <select class="form-select form-select-sm" value="@_active.Id" @onchange="OnChanged"
@@ -30,6 +34,7 @@
         <span class="spinner-border spinner-border-sm ms-1" role="status"></span>
     }
 </div>
+}
 
 @code {
     private NetworkProfile _active = default!;

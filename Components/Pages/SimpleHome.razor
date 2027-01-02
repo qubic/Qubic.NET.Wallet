@@ -118,7 +118,7 @@ else
                             @onclick="() => OpenReceive(entry)">
                         <i class="bi bi-qr-code me-1"></i>@Loc["Nav_Receive"]
                     </button>
-                    <button type="button" class="btn btn-sm btn-qb-primary" disabled="@(!isActive)"
+                    <button type="button" class="btn btn-sm btn-qb-primary"
                             title="@(isActive ? "" : Loc["Home_UseThisSeed"])"
                             @onclick="() => SendFrom(entry)">
                         <i class="bi bi-send me-1"></i>@Loc["Nav_Send"]
@@ -459,7 +459,13 @@ else
 
     private void SendFrom(VaultEntry entry)
     {
-        if (Seed.Identity?.ToString() != entry.Identity) return; // only the active address can sign
+        // Only the active address can sign: auto-switch to the requested one first.
+        if (Seed.Identity?.ToString() != entry.Identity)
+        {
+            var current = Vault.Entries.FirstOrDefault(x => x.Identity == Seed.Identity?.ToString());
+            if (current == null) return; // seed session gone; ignore stale click
+            VaultActivation.Activate(entry);
+        }
         Nav.NavigateTo("/send");
     }
 

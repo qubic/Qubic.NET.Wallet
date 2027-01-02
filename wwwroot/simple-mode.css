@@ -63,20 +63,6 @@
     color: var(--ww-text);
 }
 
-.qb-mode-simple .qb-navbar .form-control,
-.qb-mode-simple .qb-navbar .form-select {
-    background: var(--ww-bg-raised) !important;
-    border-color: transparent !important;
-    color: var(--ww-text) !important;
-    border-radius: 4px;
-}
-
-.qb-mode-simple .qb-navbar .form-control:focus,
-.qb-mode-simple .qb-navbar .form-select:focus {
-    border-color: var(--ww-accent) !important;
-    box-shadow: none;
-}
-
 /* Web-wallet buttons: filled = cyan + black text; outlined = cyan label + border. */
 .qb-mode-simple .btn-qb-primary {
     background: var(--ww-accent);
@@ -105,6 +91,60 @@
     border-color: var(--ww-accent);
 }
 
+/* Raw Bootstrap button classes used inside pages → web-wallet palette.
+   (Pages written before the restyle emit btn-primary/btn-secondary/btn-danger;
+   unstyled they fall through to the legacy gold theme.) */
+.qb-mode-simple .btn-primary {
+    background: var(--ww-accent);
+    border-color: var(--ww-accent);
+    color: #000;
+}
+
+.qb-mode-simple .btn-primary:hover,
+.qb-mode-simple .btn-primary:focus {
+    background: #3ce4f7;
+    border-color: #3ce4f7;
+    color: #000;
+}
+
+.qb-mode-simple .btn-outline-primary {
+    background: transparent;
+    border-color: rgba(27, 222, 245, 0.4);
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .btn-outline-primary:hover,
+.qb-mode-simple .btn-outline-primary:focus {
+    background: var(--ww-accent-dim);
+    border-color: var(--ww-accent);
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .btn-secondary:hover,
+.qb-mode-simple .btn-secondary:focus {
+    background: var(--ww-bg-hover);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .btn-danger {
+    background: #F44336;
+    border-color: #F44336;
+    color: #fff;
+}
+
+.qb-mode-simple .btn-danger:hover {
+    background: #ff5b4f;
+    border-color: #ff5b4f;
+    color: #fff;
+}
+
 .qb-mode-simple .qb-navbar .btn-qb-ghost,
 .qb-mode-simple .btn-qb-ghost {
     color: var(--ww-text-muted);
@@ -116,6 +156,38 @@
 .qb-mode-simple .btn-qb-ghost:hover {
     color: var(--ww-text);
     background: var(--ww-bg-hover);
+}
+
+/* Inputs & selects → web-wallet filled text fields (container #222e39, cyan focus) */
+.qb-mode-simple .form-control,
+.qb-mode-simple .form-select {
+    background-color: #222E39;
+    border: 1px solid transparent;
+    color: var(--ww-text);
+    border-radius: 4px;
+    font-family: "Space Grotesk", sans-serif;
+    min-height: 36px;
+    padding: 0.375rem 0.75rem;
+}
+
+.qb-mode-simple .form-control::placeholder {
+    color: var(--ww-text-muted);
+    opacity: 1;
+}
+
+.qb-mode-simple .form-control:focus,
+.qb-mode-simple .form-select:focus {
+    background-color: #222E39;
+    border-color: var(--ww-accent);
+    box-shadow: none;
+    color: var(--ww-text);
+    outline: none;
+}
+
+.qb-mode-simple .form-control:disabled,
+.qb-mode-simple .form-select:disabled {
+    background-color: #1E2935;
+    color: var(--ww-text-muted);
 }
 
 /* Badges → web-wallet raised chips */
