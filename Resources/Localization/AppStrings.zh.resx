@@ -148,6 +148,9 @@
   <data name="Common_Close" xml:space="preserve">
     <value>关闭</value>
   </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>重新连接</value>
+  </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>保险库</value>
   </data>
@@ -3676,6 +3679,9 @@
   </data>
   <data name="Simple_AssetsFor" xml:space="preserve">
     <value>{0} 的资产</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>查看资产</value>
   </data>
   <data name="Simple_OpenAssetsPage" xml:space="preserve">
     <value>打开资产页面</value>

@@ -208,13 +208,13 @@ else
                                 </td>
                                 <td class="text-end">
                                     <div class="d-inline-flex gap-1">
-                                        <button type="button" class="btn btn-sm btn-qb-secondary" @onclick="() => OpenReceive(entry)">
+                                        <button type="button" class="btn btn-sm btn-qb-secondary" title="@Loc["Nav_Receive"]" @onclick="() => OpenReceive(entry)">
                                             <i class="bi bi-qr-code"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-qb-primary" @onclick="() => SendFrom(entry)">
+                                        <button type="button" class="btn btn-sm btn-qb-primary" title="@Loc["Nav_Send"]" @onclick="() => SendFrom(entry)">
                                             <i class="bi bi-send"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-qb-ghost" title="@Loc["Simple_AssetsForTitle"]" @onclick="() => OpenAssets(entry.Identity)">
+                                        <button type="button" class="btn btn-sm btn-qb-ghost" title="@Loc["Simple_ShowAssets"]" @onclick="() => OpenAssets(entry.Identity)">
                                             <i class="mi">category</i>
                                         </button>
                                         <button type="button" class="btn btn-sm btn-qb-ghost" title="@Loc["Simple_ViewOnExplorer"]" @onclick="() => OpenExplorer(entry.Identity)">
@@ -339,7 +339,7 @@ else
 {
     <div class="alert alert-success alert-dismissible py-2 small mt-2">
         @_statusMsg
-        <button type="button" class="btn-close btn-close-sm" @onclick="() => _statusMsg = null"></button>
+        <button type="button" class="btn-close btn-close-sm" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="() => _statusMsg = null"></button>
     </div>
 }
 
@@ -353,7 +353,7 @@ else
             <div class="modal-content">
                 <div class="modal-header card-header-accent">
                     <h5 class="modal-title"><i class="mi me-2">category</i>@_assetsTitle</h5>
-                    <button type="button" class="btn-close" @onclick="CloseAssets"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAssets"></button>
                 </div>
                 <div class="modal-body">
                     @{ var rows = GetAddressAssets(_assetsIdentity); }
@@ -399,7 +399,7 @@ else
             <div class="modal-content">
                 <div class="modal-header card-header-accent">
                     <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>@Loc["Simple_AddAddress"]</h5>
-                    <button type="button" class="btn-close" @onclick="CloseAdd"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAdd"></button>
                 </div>
                 <div class="modal-body">
                     <label class="form-label small" for="qb-add-label">@Loc["Shell_LabelForSeed"]</label>

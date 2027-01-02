@@ -190,7 +190,7 @@
             <NetworkSwitcher />
             @if (TickMonitor.IsConnected)
             {
-                <button class="btn btn-sm btn-qb-danger" @onclick="Disconnect">
+                <button class="btn btn-sm btn-qb-danger" @onclick="Disconnect" title="@Loc["WC_Disconnect"]">
                     <i class="bi bi-power"></i>
                 </button>
                 <span class="badge-qb-success mono">E@(TickMonitor.Epoch) | T@(TickMonitor.Tick)</span>
@@ -270,7 +270,7 @@
                 <div class="toast-body">
                     <i class="bi bi-check-circle-fill text-success me-2"></i>@string.Format(_reconciled == 1 ? Loc["TH_ReconciledCount"] : Loc["TH_ReconciledCountPlural"], _reconciled)
                 </div>
-                <button type="button" class="btn-close me-2 m-auto" aria-label="Close" @onclick="() => _dismissReconciled = true"></button>
+                <button type="button" class="btn-close me-2 m-auto" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="() => _dismissReconciled = true"></button>
             </div>
         </div>
     </div>
@@ -284,7 +284,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title"><i class="bi bi-shield-plus me-2"></i>@Loc["Shell_SaveSeedToVaultTitle"]</h6>
-                    <button type="button" class="btn-close" @onclick="CloseSaveToVault"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseSaveToVault"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
@@ -348,7 +348,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title"><i class="bi bi-shield-plus me-2"></i>@Loc["Shell_AddSeedToVaultTitle"]</h6>
-                    <button type="button" class="btn-close" @onclick="CloseAddToVault"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAddToVault"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">

@@ -148,6 +148,9 @@
   <data name="Common_Close" xml:space="preserve">
     <value>Cerrar</value>
   </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>Reconectar</value>
+  </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>Baúl</value>
   </data>
@@ -3676,6 +3679,9 @@ Comisión: 100 QU</value>
   </data>
   <data name="Simple_AssetsFor" xml:space="preserve">
     <value>Activos de {0}</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>Ver activos</value>
   </data>
   <data name="Simple_OpenAssetsPage" xml:space="preserve">
     <value>Abrir página de activos</value>
