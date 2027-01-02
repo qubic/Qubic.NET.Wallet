@@ -46,6 +46,7 @@ STRINGS = {
   'Common_Lock': {"en":'Lock', "es":'Bloquear', "fr":'Verrouiller', "de":'Sperren', "ru":'Заблокировать', "zh":'锁定'},
   'Common_Unlock': {"en":'Unlock', "es":'Desbloquear', "fr":'Déverrouiller', "de":'Entsperren', "ru":'Разблокировать', "zh":'解锁'},
   'Common_Clear': {"en":'Clear', "es":'Limpiar', "fr":'Effacer', "de":'Leeren', "ru":'Очистить', "zh":'清除'},
+  'Common_Edit': {"en":'Edit', "es":'Editar', "fr":'Modifier', "de":'Bearbeiten', "ru":'Изменить', "zh":'编辑'},
   'Common_Close': {"en":'Close', "es":'Cerrar', "fr":'Fermer', "de":'Schließen', "ru":'Закрыть', "zh":'关闭'},
   'Shell_Vault': {"en":'Vault', "es":'Baúl', "fr":'Coffre', "de":'Tresor', "ru":'Хранилище', "zh":'保险库'},
   'Shell_CopyIdentity': {"en":'Copy full identity', "es":'Copiar identidad completa', "fr":"Copier l'identité complète", "de":'Vollständige Identität kopieren', "ru":'Копировать полный идентификатор', "zh":'复制完整身份'},

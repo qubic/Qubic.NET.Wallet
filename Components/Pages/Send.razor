@@ -7,6 +7,7 @@
 @inject TransactionTrackerService TxTracker
 @inject QubicSettingsService Settings
 @inject VaultService Vault
+@inject Qubic.Net.Wallet.Services.VaultActivationService VaultActivation
 @inject BalanceService BalanceSvc
 @inject LabelService Labels
 @inject NavigationManager Nav
@@ -33,7 +34,21 @@ else
                         }
                         @if (Seed.Identity is { } ident)
                         {
-                            <span class="mono">@($"{ident.Identity[..5]}…{ident.Identity[^5..]}")</span>
+                            @if (UiMode.IsSimple && Vault.IsUnlocked && Vault.Entries.Count > 1)
+                            {
+                                <select class="form-select form-select-sm mono d-inline-block w-auto"
+                                        value="@Seed.Identity?.ToString()" @onchange="SwitchSender"
+                                        title="@Loc["Shell_CopyIdentity"]">
+                                    @foreach (var entry in Vault.Entries)
+                                    {
+                                        <option value="@entry.Identity">@(string.IsNullOrWhiteSpace(entry.Label) ? $"{entry.Identity[..5]}…{entry.Identity[^5..]}" : entry.Label)</option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <span class="mono">@($"{ident.Identity[..5]}…{ident.Identity[^5..]}")</span>
+                            }
                         }
                         @if (BalanceSvc.Balance != null)
                         {
@@ -183,6 +198,20 @@ else
     {
         TickMonitor.OnTickChanged += OnTickChanged;
         BalanceSvc.OnBalanceChanged += OnBalanceChanged;
+        Seed.OnSeedChanged += OnSeedChanged;
+        Vault.OnVaultChanged += OnVaultChanged;
+    }
+
+    private void OnSeedChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnVaultChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
     }
 
     private void OnTickChanged()
@@ -195,6 +224,16 @@ else
     {
         if (_disposed) return;
         InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    /// <summary>Simple mode: switch which vault address sends (activates the seed session).</summary>
+    private void SwitchSender(ChangeEventArgs e)
+    {
+        var identity = e.Value?.ToString();
+        if (string.IsNullOrEmpty(identity)) return;
+        var entry = Vault.Entries.FirstOrDefault(x => x.Identity == identity);
+        if (entry != null && entry.Identity != Seed.Identity?.ToString())
+            VaultActivation.Activate(entry);
     }
 
     private void SetPercent(int pct)
@@ -285,5 +324,7 @@ else
         _disposed = true;
         TickMonitor.OnTickChanged -= OnTickChanged;
         BalanceSvc.OnBalanceChanged -= OnBalanceChanged;
+        Seed.OnSeedChanged -= OnSeedChanged;
+        Vault.OnVaultChanged -= OnVaultChanged;
     }
 }

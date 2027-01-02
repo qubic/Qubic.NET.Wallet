@@ -71,8 +71,8 @@ public sealed class ModuleVisibilityService
     /// <summary>Modules hidden by the Simple-mode preset.</summary>
     public static readonly IReadOnlySet<WalletModule> SimpleHidden = new HashSet<WalletModule>
     {
-        WalletModule.SendMany, WalletModule.Qx, WalletModule.Qswap, WalletModule.Qearn,
-        WalletModule.Msvault, WalletModule.ScAuctions, WalletModule.Voting,
+        WalletModule.SendMany, WalletModule.Qx, WalletModule.Qswap,
+        WalletModule.Msvault, WalletModule.Voting,
         WalletModule.Governance, WalletModule.Ccf, WalletModule.Watchlist, WalletModule.SignVerify,
     };
 

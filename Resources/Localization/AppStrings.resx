@@ -142,6 +142,9 @@
   <data name="Common_Clear" xml:space="preserve">
     <value>Clear</value>
   </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Close</value>
   </data>

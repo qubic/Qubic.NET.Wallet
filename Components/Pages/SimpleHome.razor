@@ -121,7 +121,7 @@ else
                 </div>
             </div>
         }
-        <button type="button" class="qb-simple-addcard" @onclick="AddAddress" disabled="@_adding">
+        <button type="button" class="qb-simple-addcard" @onclick="() => OpenAddDialog()" disabled="@_adding">
             <i class="bi bi-plus-lg"></i>
             <span>@Loc["Simple_AddAddress"]</span>
         </button>
@@ -238,6 +238,37 @@ else
 
 <ReceiveDialog Visible="_receiveOpen" Identity="@_receiveIdentity" Title="@_receiveTitle" OnClose="CloseReceive" />
 
+@* ── Add-address: ask for a label first (web-wallet parity) ── *@
+@if (_addOpen)
+{
+    <div class="modal d-block" tabindex="-1" style="background:rgba(0,0,0,0.5)" @onclick="CloseAdd">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation>
+            <div class="modal-content">
+                <div class="modal-header card-header-accent">
+                    <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>@Loc["Simple_AddAddress"]</h5>
+                    <button type="button" class="btn-close" @onclick="CloseAdd"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label small" for="qb-add-label">@Loc["Shell_LabelForSeed"]</label>
+                    <input id="qb-add-label" type="text" class="form-control" placeholder="@Loc["Shell_LabelPlaceholder"]"
+                           value="@_addLabel" @oninput="e => _addLabel = e.Value?.ToString() ?? string.Empty"
+                           @onkeydown="OnAddLabelKey" />
+                    @if (_addError != null)
+                    {
+                        <div class="text-danger small mt-2">@_addError</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" @onclick="CloseAdd">@Loc["Common_Cancel"]</button>
+                    <button class="btn btn-qb-primary" @onclick="ConfirmAdd" disabled="@_adding">
+                        <i class="bi bi-plus-lg me-1"></i>@Loc["VO_AddSeed"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     private const string HideKey = "ui.hideAmounts";
 
@@ -251,6 +282,9 @@ else
     private string? _receiveTitle;
     private string? _copiedId;
     private string? _statusMsg;
+    private bool _addOpen;
+    private string _addLabel = string.Empty;
+    private string? _addError;
 
     private readonly Dictionary<string, long> _balances = new();
     private readonly HashSet<string> _failed = new();
@@ -284,7 +318,8 @@ else
     protected override void OnInitialized()
     {
         _disposed = false;
-        _hideAmounts = Cfg.GetCustom<bool>(HideKey);
+        // Amounts are shown by default; the eye toggle persists the user's choice.
+        _hideAmounts = Cfg.GetCustom<bool?>(HideKey) == true;
         Seed.OnSeedChanged += OnSeedChanged;
         BalanceSvc.OnBalanceChanged += OnBalanceChanged;
         TxTracker.OnChanged += OnTrackerChanged;
@@ -423,25 +458,52 @@ else
         Nav.NavigateTo("/send");
     }
 
-    private async Task AddAddress()
+    private void OpenAddDialog()
+    {
+        _addLabel = string.Empty;
+        _addError = null;
+        _addOpen = true;
+    }
+
+    private void CloseAdd()
     {
         if (_adding) return;
+        _addOpen = false;
+        _addError = null;
+    }
+
+    private void OnAddLabelKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") _ = ConfirmAdd();
+    }
+
+    private async Task ConfirmAdd()
+    {
+        if (_adding) return;
+        var label = (_addLabel ?? string.Empty).Trim();
+        if (label.Length == 0)
+        {
+            _addError = Loc["Msg_LabelRequired"];
+            return;
+        }
         _adding = true;
+        _addError = null;
         _statusMsg = null;
         StateHasChanged();
         try
         {
-            // Web-wallet behavior: generate an additional address inside the same vault
-            // and make it active. Label the user can rename later on /accounts.
+            // Web-wallet behavior: generate an additional address inside the same vault,
+            // labeled by the user, and make it active.
             var seed = Qubic.Core.QubicSeed.Generate();
-            Vault.AddEntry(Loc["Simple_NewAddressLabel"], seed);
+            Vault.AddEntry(label, seed);
             var identity = Vault.Entries.First(e => e.Seed == seed).Identity;
             VaultActivation.Activate(Vault.Entries.First(e => e.Identity == identity));
+            _addOpen = false;
             _statusMsg = string.Format(Loc["Simple_AddAddressDone"], ShortId(identity));
         }
         catch (Exception ex)
         {
-            _statusMsg = string.Format(Loc["Simple_AddAddressFailed"], ex.Message);
+            _addError = string.Format(Loc["Simple_AddAddressFailed"], ex.Message);
         }
         finally
         {
