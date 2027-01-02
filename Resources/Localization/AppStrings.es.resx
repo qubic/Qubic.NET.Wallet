@@ -3659,6 +3659,30 @@ Comisión: 100 QU</value>
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>Ver en el explorador</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Mostrar tabla</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Mostrar tarjetas</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Activos de {0}</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Abrir página de activos</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>No se pudieron cargar los activos: {0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Ver toda la actividad</value>
   </data>

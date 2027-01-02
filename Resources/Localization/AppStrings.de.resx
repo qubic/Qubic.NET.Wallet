@@ -3659,6 +3659,30 @@ Gebühr: 100 QU</value>
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>Im Explorer anzeigen</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Tabelle anzeigen</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Karten anzeigen</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Guthaben</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Assets von {0}</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Asset-Seite öffnen</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Assets konnten nicht geladen werden: {0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Alle Aktivitäten anzeigen</value>
   </data>

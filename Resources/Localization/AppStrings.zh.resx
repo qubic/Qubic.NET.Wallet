@@ -3659,6 +3659,30 @@
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>在浏览器中查看</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>显示表格</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>显示卡片</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>{0} 的资产</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>打开资产页面</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>无法加载资产：{0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>查看全部活动</value>
   </data>

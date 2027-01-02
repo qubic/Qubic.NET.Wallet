@@ -190,6 +190,42 @@
     color: var(--ww-text-muted);
 }
 
+/* Address table view (web-wallet mat-table look) */
+.qb-mode-simple .qb-simple-tablecard {
+    background: var(--ww-bg-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 1px 1px 1px 0px rgba(63, 62, 62, 1);
+}
+
+.qb-mode-simple .qb-simple-table {
+    color: var(--ww-text);
+    font-family: "Space Grotesk", sans-serif;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ww-text);
+}
+
+.qb-mode-simple .qb-simple-table thead th {
+    color: var(--ww-text-muted);
+    font-weight: 500;
+    font-size: 0.85em;
+    border-bottom: 1px solid #222930;
+    padding: 0.75rem 1rem;
+}
+
+.qb-mode-simple .qb-simple-table td {
+    border-bottom: 1px solid rgba(34, 41, 48, 0.6);
+    padding: 0.75rem 1rem;
+}
+
+.qb-mode-simple .qb-simple-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.qb-mode-simple .qb-simple-table tbody tr.row-active td {
+    background: rgba(27, 222, 245, 0.05);
+}
+
 /* Badges → web-wallet raised chips */
 .qb-mode-simple .badge-qb-cyan {
     background: var(--ww-bg-raised);

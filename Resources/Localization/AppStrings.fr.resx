@@ -3659,6 +3659,30 @@ Frais : 100 QU</value>
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>Voir sur l'explorateur</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Afficher le tableau</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Afficher les cartes</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Solde</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Actifs de {0}</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Ouvrir la page des actifs</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Impossible de charger les actifs : {0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Voir toute l'activité</value>
   </data>

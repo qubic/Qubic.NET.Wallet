@@ -3659,6 +3659,30 @@ Fee: 100 QU</value>
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>View on explorer</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Show table</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Show cards</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Assets of {0}</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Open assets page</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Assets could not be loaded: {0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>View all activity</value>
   </data>

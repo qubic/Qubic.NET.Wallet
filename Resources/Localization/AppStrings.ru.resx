@@ -3659,6 +3659,30 @@
   <data name="Simple_ViewOnExplorer" xml:space="preserve">
     <value>Открыть в обозревателе</value>
   </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Показать таблицу</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Показать карточки</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Баланс</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Активы {0}</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Открыть страницу активов</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить активы: {0}</value>
+  </data>
   <data name="Simple_ViewAllHistory" xml:space="preserve">
     <value>Вся активность</value>
   </data>
