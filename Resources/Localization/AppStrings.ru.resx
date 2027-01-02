@@ -145,6 +145,12 @@
   <data name="Common_Edit" xml:space="preserve">
     <value>Изменить</value>
   </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Подробнее</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Закрыть</value>
   </data>
@@ -660,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Сумма</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Удалить</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Загрузить</value>
@@ -1206,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Подключение...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>История транзакций</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>Один список: ваши отправления отображаются вместе с полной синхронизированной историей.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>Все транзакции</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>Мои отправления</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>отправляется</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>Синхронизированных транзакций пока нет. Ваши отправления отслеживаются здесь; полная история появится по мере синхронизации.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>Нет транзакций, соответствующих текущим фильтрам.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>Кому</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>От</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Тик</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>История транзакций</value>

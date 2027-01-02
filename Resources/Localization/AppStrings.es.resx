@@ -145,6 +145,12 @@
   <data name="Common_Edit" xml:space="preserve">
     <value>Editar</value>
   </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Cerrar</value>
   </data>
@@ -660,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Cantidad</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Quitar</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Cargar</value>
@@ -1206,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Conectando...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>Historial de transacciones</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>Una sola lista: tus envíos aparecen junto con tu historial sincronizado completo.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>Todas las transacciones</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>Mis envíos</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>transmitiendo</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>Aún no hay transacciones sincronizadas. Los envíos que hagas se registran aquí; tu historial completo aparece a medida que lo recoge la sincronización.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>Ninguna transacción coincide con los filtros actuales.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>Para</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>Historial de transacciones</value>

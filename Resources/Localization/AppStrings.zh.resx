@@ -145,6 +145,12 @@
   <data name="Common_Edit" xml:space="preserve">
     <value>编辑</value>
   </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>关闭</value>
   </data>
@@ -660,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>金额</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>移除</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>加载</value>
@@ -1206,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>连接中…</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>交易记录</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>统一列表：您的转账广播与完整同步历史显示在同一处。</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>所有交易</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>我的转账</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>广播中</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>暂无同步交易。您发出的转账会显示在此处；完整历史记录将随同步逐步出现。</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>没有符合当前筛选条件的交易。</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>来自</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>交易历史</value>

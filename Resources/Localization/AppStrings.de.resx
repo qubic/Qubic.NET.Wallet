@@ -145,6 +145,12 @@
   <data name="Common_Edit" xml:space="preserve">
     <value>Bearbeiten</value>
   </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
@@ -660,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Betrag</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Entfernen</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Laden</value>
@@ -1206,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Wird verbunden...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>Transaktionsverlauf</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>Eine Liste: Ihre Sendungen erscheinen zusammen mit dem vollständigen synchronisierten Verlauf.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>Alle Transaktionen</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>Meine Sendungen</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>wird gesendet</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>Noch keine synchronisierten Transaktionen. Gesendete Transaktionen werden hier verfolgt; der vollständige Verlauf erscheint, sobald die Synchronisierung ihn sammelt.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>Keine Transaktionen entsprechen den aktuellen Filtern.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>Transaktionsverlauf</value>

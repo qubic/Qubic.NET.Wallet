@@ -145,6 +145,12 @@
   <data name="Common_Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -660,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Amount</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Remove</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Load</value>
@@ -1206,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Connecting...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>Transaction History</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>One list: your broadcasts live here alongside your full synced history.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>All transactions</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>My broadcasts</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>broadcasting</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>No synced transactions yet. Broadcasts you make are tracked here; your full history appears as sync collects it.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>No transactions match the current filters.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>Transaction History</value>
