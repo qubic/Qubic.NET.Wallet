@@ -18,3 +18,6 @@ publish/
 ## OS
 .DS_Store
 Thumbs.db
+
+# python i18n tool cache
+tools/i18n/__pycache__/

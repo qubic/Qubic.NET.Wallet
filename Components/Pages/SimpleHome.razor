@@ -1,0 +1,798 @@
+@* ────────────────────────────────────────────────────────────────────
+   Simple Home — the web wallet's dashboard, native Blazor.
+   Total balance + per-address cards (label, identity, balance, quick
+   receive/send), quick actions, pending payments and recent activity.
+   Rendered by Home.razor when UiMode.IsSimple; no @page of its own.
+   Balances come from the same public API the Advanced home uses;
+   seeds/keys stay in the server process.
+   ──────────────────────────────────────────────────────────────────── *@
+@using Qubic.Core.Entities
+@implements IDisposable
+@inject QubicBackendService Backend
+@inject IJSRuntime JS
+@inject SeedSessionService Seed
+@inject VaultService Vault
+@inject BalanceService BalanceSvc
+@inject TransactionTrackerService TxTracker
+@inject Qubic.Services.Storage.WalletStorageService WalletStorage
+@inject TickMonitorService TickMonitor
+@inject NavigationManager Nav
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
+@inject Qubic.Net.Wallet.Services.VaultActivationService VaultActivation
+@inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
+
+@* Web-wallet parity: no page title — the balance block leads, eye toggle at the right. *@
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-4">
+    <div>
+        <div class="text-muted small">@Loc["Simple_TotalBalance"]</div>
+        <div class="d-flex align-items-baseline">
+        @if (HideAmounts)
+        {
+            <span class="qb-simple-total qb-simple-hidden">••••••</span>
+            <span class="qb-simple-total-unit">QUBIC</span>
+        }
+        else
+        {
+            <span class="qb-simple-total">@(BalanceSvc.Balance?.ToString("N0") ?? "—")</span>
+            <span class="qb-simple-total-unit">QUBIC</span>
+        }
+        @if (BalanceSvc.IsLoading)
+        {
+            <span class="spinner-border spinner-border-sm text-secondary ms-3" role="status"></span>
+        }
+        </div>
+        @if (_balanceError != null)
+        {
+            <div class="text-danger small mt-1"><i class="bi bi-exclamation-triangle me-1"></i>@_balanceError</div>
+        }
+    </div>
+    <button type="button" class="qb-simple-eye" title="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
+            aria-label="@(HideAmounts ? Loc["Simple_ShowAmounts"] : Loc["Simple_HideAmounts"])"
+            @onclick="() => HideAmounts = !HideAmounts">
+        <i class="bi @(HideAmounts ? "bi-eye" : "bi-eye-slash")"></i>
+    </button>
+</div>
+
+@if (Vault.Entries.Count == 0)
+{
+    <div class="alert alert-info d-flex align-items-center gap-2 flex-wrap">
+        <span>@Loc["VO_NoIdentities"] @Loc["VO_SettingsVault"].</span>
+        <button class="btn btn-sm btn-outline-primary" @onclick="GoAccounts">@Loc["Simple_ManageAddresses"]</button>
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h6 class="text-muted mb-0">@Loc["Simple_Accounts"] (@Vault.Entries.Count)</h6>
+        <div class="d-flex align-items-center gap-3">
+            @* Web-wallet parity: card/table view toggle (persisted). *@
+            <div class="form-check form-switch mb-0" title="@(TableView ? Loc["Simple_ShowCards"] : Loc["Simple_ShowTable"])"
+                 style="cursor:pointer">
+                <input class="form-check-input" type="checkbox" role="switch" id="qb-view-toggle"
+                       checked="@TableView" @onchange="e => TableView = e.Value is true" />
+                <label class="form-check-label small text-muted mb-0" for="qb-view-toggle" style="cursor:pointer">
+                    @(TableView ? Loc["Simple_ShowCards"] : Loc["Simple_ShowTable"])
+                </label>
+            </div>
+            @if (Vault.Entries.Count > 1)
+            {
+                <button type="button" class="btn btn-sm btn-link text-decoration-none p-0"
+                        title="@Loc["Simple_ManageAddresses"]" @onclick="GoAccounts">
+                    <i class="bi bi-pencil me-1"></i>@Loc["Common_Edit"]
+                </button>
+            }
+        </div>
+    </div>
+
+
+    @if (!TableView)
+    {
+    <div class="qb-simple-cards mb-4">
+        @foreach (var entry in Vault.Entries)
+        {
+            var isActive = Seed.Identity?.ToString() == entry.Identity;
+            <div class="qb-simple-card @(isActive ? "is-active" : "")">
+                <div class="qb-simple-card-label">
+                    @if (isActive)
+                    {
+                        <span class="qb-simple-badge">@Loc["VO_Active"]</span>
+                    }
+                    <span class="text-truncate">@(string.IsNullOrWhiteSpace(entry.Label) ? ShortId(entry.Identity) : entry.Label)</span>
+                </div>
+                <div class="qb-simple-card-idrow">
+                    <button type="button" class="qb-simple-card-id" title="@Loc["Shell_CopyIdentity"]"
+                            @onclick="() => CopyIdentity(entry.Identity)">
+                        <i class="bi @(_copiedId == entry.Identity ? "bi-check-lg text-success" : "bi-clipboard") me-1"></i>@entry.Identity
+                    </button>
+                    <button type="button" class="qb-simple-explore" title="@Loc["Simple_ViewOnExplorer"]"
+                            @onclick="() => OpenExplorer(entry.Identity)">
+                        <i class="mi">explore</i>
+                    </button>
+                </div>
+                <div class="qb-simple-card-balance">
+                    @if (HideAmounts)
+                    {
+                        <span class="qb-simple-hidden">••••</span>
+                    }
+                    else if (_balances.TryGetValue(entry.Identity, out var bal))
+                    {
+                        <text>@bal.ToString("N0")<span class="unit">QUBIC</span></text>
+                    }
+                    else if (_failed.Contains(entry.Identity))
+                    {
+                        <span class="text-muted small">@Loc["Home_Offline"]</span>
+                    }
+                    else
+                    {
+                        <span class="spinner-border spinner-border-sm text-secondary" role="status"></span>
+                    }
+                </div>
+                <div class="qb-simple-card-actions">
+                    <button type="button" class="btn btn-sm btn-qb-secondary"
+                            @onclick="() => OpenReceive(entry)">
+                        <i class="bi bi-qr-code me-1"></i>@Loc["Nav_Receive"]
+                    </button>
+                    <button type="button" class="btn btn-sm btn-qb-primary"
+                            title="@(isActive ? "" : Loc["Home_UseThisSeed"])"
+                            @onclick="() => SendFrom(entry)">
+                        <i class="bi bi-send me-1"></i>@Loc["Nav_Send"]
+                    </button>
+                </div>
+            </div>
+        }
+        <button type="button" class="qb-simple-addcard" @onclick="() => OpenAddDialog()" disabled="@_adding">
+            <i class="bi bi-plus-lg"></i>
+            <span>@Loc["Simple_AddAddress"]</span>
+        </button>
+    </div>
+    }
+
+    @* Web-wallet parity: table view of all addresses *@
+    @if (TableView)
+    {
+        <div class="card qb-simple-tablecard mb-4">
+            <div class="table-responsive">
+                <table class="table qb-simple-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Loc["Simple_TblAddress"]</th>
+                            <th class="text-end">@Loc["Simple_TblBalance"]</th>
+                            <th class="text-end">@Loc["Simple_TblActions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in Vault.Entries)
+                        {
+                            var isActive = Seed.Identity?.ToString() == entry.Identity;
+                            <tr class="@(isActive ? "row-active" : "")">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="fw-semibold">@(string.IsNullOrWhiteSpace(entry.Label) ? ShortId(entry.Identity) : entry.Label)</span>
+                                        @if (isActive)
+                                        {
+                                            <span class="qb-simple-badge">@Loc["VO_Active"]</span>
+                                        }
+                                    </div>
+                                    <button type="button" class="qb-simple-card-id small" title="@Loc["Shell_CopyIdentity"]"
+                                            @onclick="() => CopyIdentity(entry.Identity)">
+                                        <i class="bi @(_copiedId == entry.Identity ? "bi-check-lg text-success" : "bi-clipboard") me-1"></i>@entry.Identity
+                                    </button>
+                                </td>
+                                <td class="text-end">
+                                    @if (HideAmounts)
+                                    {
+                                        <span class="qb-simple-hidden">••••</span>
+                                    }
+                                    else if (_balances.TryGetValue(entry.Identity, out var bal))
+                                    {
+                                        <span class="mono">@bal.ToString("N0")</span> <span class="unit text-muted small">QUBIC</span>
+                                    }
+                                    else if (_failed.Contains(entry.Identity))
+                                    {
+                                        <span class="text-muted small">@Loc["Home_Offline"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="spinner-border spinner-border-sm text-secondary" role="status"></span>
+                                    }
+                                    @{ var assets = GetAddressAssets(entry.Identity); }
+                                    @if (assets.Count > 0 && !HideAmounts)
+                                    {
+                                        <div class="small text-muted">
+                                            @foreach (var (name, amt) in assets)
+                                            {
+                                                <span class="me-2">@amt.ToString("N0") × @name</span>
+                                            }
+                                        </div>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <button type="button" class="btn btn-sm btn-qb-secondary" title="@Loc["Nav_Receive"]" @onclick="() => OpenReceive(entry)">
+                                            <i class="bi bi-qr-code"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-qb-primary" title="@Loc["Nav_Send"]" @onclick="() => SendFrom(entry)">
+                                            <i class="bi bi-send"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-qb-ghost" title="@Loc["Simple_ShowAssets"]" @onclick="() => OpenAssets(entry.Identity)">
+                                            <i class="mi">category</i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-qb-ghost" title="@Loc["Simple_ViewOnExplorer"]" @onclick="() => OpenExplorer(entry.Identity)">
+                                            <i class="mi">explore</i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <button type="button" class="qb-simple-addcard mb-4" @onclick="() => OpenAddDialog()" disabled="@_adding">
+            <i class="bi bi-plus-lg"></i>
+            <span>@Loc["Simple_AddAddress"]</span>
+        </button>
+    }
+}
+
+<h6 class="text-muted">@Loc["Simple_QuickActions"]</h6>
+<div class="row g-2 mb-4">
+    <div class="col-6 col-md-3">
+        <button type="button" class="qb-simple-tile w-100" @onclick="GoSend">
+            <i class="bi bi-send qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Send_Title"]</span>
+                <span class="qb-simple-tile-desc d-block">@GetSendFromLabel()</span>
+            </span>
+        </button>
+    </div>
+    <div class="col-6 col-md-3">
+        <button type="button" class="qb-simple-tile w-100" @onclick="OpenReceiveActive">
+            <i class="bi bi-qr-code qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Receive_Title"]</span>
+                <span class="qb-simple-tile-desc d-block">@Loc["Receive_ShareAddress"]</span>
+            </span>
+        </button>
+    </div>
+    <div class="col-6 col-md-3">
+        <button type="button" class="qb-simple-tile w-100" @onclick="GoAssets">
+            <i class="bi bi-grid-3x3-gap qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Nav_Assets"]</span>
+                <span class="qb-simple-tile-desc d-block">@Loc["Nav_Section_Assets"]</span>
+            </span>
+        </button>
+    </div>
+    <div class="col-6 col-md-3">
+        <button type="button" class="qb-simple-tile w-100" @onclick="GoHistory">
+            <i class="bi bi-clock-history qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Nav_TxHistory"]</span>
+                <span class="qb-simple-tile-desc d-block">@Loc["Simple_HistorySubtitle"]</span>
+            </span>
+        </button>
+    </div>
+</div>
+
+@if (_pending.Count > 0)
+{
+    <h6 class="text-muted">@Loc["Home_PendingTitle"]</h6>
+    <div class="card mb-4">
+        <div class="card-body py-2">
+            @foreach (var tx in _pending)
+            {
+                <div class="qb-simple-tx">
+                    <div class="qb-simple-tx-dir out"><i class="bi bi-arrow-up-right"></i></div>
+                    <div class="qb-simple-tx-main">
+                        <div class="who">
+                            @Loc["Simple_CsvSent"]
+                            <span class="mono text-muted small">@(ShortId(tx.Destination))</span>
+                        </div>
+                        <div class="when">@Loc["Home_AtTick"] @tx.TargetTick.ToString("N0")</div>
+                    </div>
+                    <div class="qb-simple-tx-amount">@(HideAmounts ? "•••" : tx.Amount.ToString("N0"))</div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<div class="d-flex align-items-center justify-content-between mb-2">
+    <h6 class="text-muted mb-0">@Loc["Simple_HistoryTitle"]</h6>
+    <button type="button" class="btn btn-sm btn-link text-decoration-none p-0" @onclick="GoHistory">
+        @Loc["Simple_ViewAllHistory"] <i class="bi bi-chevron-right small"></i>
+    </button>
+</div>
+<div class="card">
+    <div class="card-body py-2">
+        @if (_recent.Count == 0)
+        {
+            <div class="text-muted small py-2">@Loc["TH_NoTracked"]</div>
+        }
+        else
+        {
+            @foreach (var tx in _recent)
+            {
+                var isIn = Seed.Identity != null && tx.Destination == Seed.Identity.Value.ToString();
+                <div class="qb-simple-tx">
+                    <div class="qb-simple-tx-dir @(isIn ? "in" : "out")">
+                        <i class="bi @(isIn ? "bi-arrow-down-left" : "bi-arrow-up-right")"></i>
+                    </div>
+                    <div class="qb-simple-tx-main">
+                        <div class="who">@(isIn ? Loc["Simple_CsvReceived"] : Loc["Simple_CsvSent"])</div>
+                        <div class="when">@FormatWhen(tx)</div>
+                    </div>
+                    <div class="qb-simple-tx-amount @(isIn ? "in" : "out")">
+                        @(HideAmounts ? "•••" : $"{(isIn ? "+" : "−")}{tx.Amount:N0}")
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+<p class="small text-muted mt-2">
+    <i class="bi bi-info-circle me-1"></i>@Loc["Simple_HideDetails"]
+</p>
+
+@if (_statusMsg != null)
+{
+    <div class="alert alert-success alert-dismissible py-2 small mt-2">
+        @_statusMsg
+        <button type="button" class="btn-close btn-close-sm" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="() => _statusMsg = null"></button>
+    </div>
+}
+
+<ReceiveDialog Visible="_receiveOpen" Identity="@_receiveIdentity" Title="@_receiveTitle" OnClose="CloseReceive" />
+
+@* ── Per-address assets dialog (web-wallet parity) ── *@
+@if (_assetsOpen && _assetsIdentity != null)
+{
+    <div class="modal d-block" tabindex="-1" style="background:rgba(0,0,0,0.5)" @onclick="CloseAssets">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation>
+            <div class="modal-content">
+                <div class="modal-header card-header-accent">
+                    <h5 class="modal-title"><i class="mi me-2">category</i>@_assetsTitle</h5>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAssets"></button>
+                </div>
+                <div class="modal-body">
+                    @{ var rows = GetAddressAssets(_assetsIdentity); }
+                    @if (_assetsFailed.Contains(_assetsIdentity) && rows.Count == 0)
+                    {
+                        <div class="text-danger small">
+                            @string.Format(Loc["Simple_AssetsLoadFailed"], Loc["Home_Offline"])
+                        </div>
+                    }
+                    else if (rows.Count == 0)
+                    {
+                        <span class="text-muted">@Loc["Home_NoOwnedAssets"]</span>
+                    }
+                    else
+                    {
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                @foreach (var (name, units) in rows)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@name</td>
+                                        <td class="text-end mono">@units.ToString("N0")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-qb-secondary" @onclick="() => { CloseAssets(); GoAssets(); }">@Loc["Simple_OpenAssetsPage"]</button>
+                    <button class="btn btn-qb-primary" @onclick="CloseAssets">@Loc["Common_Close"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@* ── Add-address: ask for a label first (web-wallet parity) ── *@
+@if (_addOpen)
+{
+    <div class="modal d-block" tabindex="-1" style="background:rgba(0,0,0,0.5)" @onclick="CloseAdd">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation>
+            <div class="modal-content">
+                <div class="modal-header card-header-accent">
+                    <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>@Loc["Simple_AddAddress"]</h5>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAdd"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label small" for="qb-add-label">@Loc["Shell_LabelForSeed"]</label>
+                    <input id="qb-add-label" type="text" class="form-control" placeholder="@Loc["Shell_LabelPlaceholder"]"
+                           value="@_addLabel" @oninput="e => _addLabel = e.Value?.ToString() ?? string.Empty"
+                           @onkeydown="OnAddLabelKey" />
+                    @if (_addError != null)
+                    {
+                        <div class="text-danger small mt-2">@_addError</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" @onclick="CloseAdd">@Loc["Common_Cancel"]</button>
+                    <button class="btn btn-qb-primary" @onclick="ConfirmAdd" disabled="@_adding">
+                        <i class="bi bi-plus-lg me-1"></i>@Loc["VO_AddSeed"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private const string HideKey = "ui.hideAmounts";
+
+    [Inject] private QubicSettingsService Cfg { get; set; } = null!;
+
+    private bool _disposed;
+    private bool _adding;
+    private string? _balanceError;
+    private bool _receiveOpen;
+    private string? _receiveIdentity;
+    private string? _receiveTitle;
+    private bool _assetsOpen;
+    private string? _assetsIdentity;
+    private string? _assetsTitle;
+    private string? _copiedId;
+    private string? _statusMsg;
+    private bool _addOpen;
+    private string _addLabel = string.Empty;
+    private string? _addError;
+
+    private readonly Dictionary<string, long> _balances = new();
+    private readonly HashSet<string> _failed = new();
+    private readonly List<TrackedTransaction> _pending = new();
+    private readonly List<TrackedTransaction> _recent = new();
+    private readonly Dictionary<string, List<(string Name, long Units)>> _assets = new();
+    private readonly HashSet<string> _assetsFailed = new();
+    private bool _assetsLoading;
+    private SemaphoreSlim? _gate;
+
+    // Web-wallet parity: card/table overview toggle (persisted per device).
+    private const string TableKey = "ui.simpleTable";
+    private bool _tableView;
+    private bool TableView
+    {
+        get => _tableView;
+        set
+        {
+            if (_tableView == value) return;
+            _tableView = value;
+            Cfg.SetCustom(TableKey, value);
+            StateHasChanged();
+        }
+    }
+
+    private string GetSendFromLabel() =>
+        string.IsNullOrEmpty(ActiveLabel) ? "" : string.Format(Loc["Simple_SendFrom"], ActiveLabel);
+
+    private string ActiveLabel =>
+        Vault.Entries.FirstOrDefault(e => e.Identity == Seed.Identity?.ToString())?.Label is { } l && l.Length > 0
+            ? l
+            : ShortId(Seed.Identity?.ToString() ?? "");
+
+    /// <summary>Balance amounts are hidden behind the eye toggle (persisted per device).</summary>
+    private bool _hideAmounts;
+
+    private bool HideAmounts
+    {
+        get => _hideAmounts;
+        set
+        {
+            if (_hideAmounts == value) return;
+            _hideAmounts = value;
+            Cfg.SetCustom(HideKey, value); // persisted for next visit
+            StateHasChanged();
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _disposed = false;
+        // Amounts are shown by default; the eye toggle persists the user's choice.
+        _hideAmounts = Cfg.GetCustom<bool?>(HideKey) == true;
+        _tableView = Cfg.GetCustom<bool?>(TableKey) == true;
+        Seed.OnSeedChanged += OnSeedChanged;
+        BalanceSvc.OnBalanceChanged += OnBalanceChanged;
+        TxTracker.OnChanged += OnTrackerChanged;
+        TickMonitor.OnTickChanged += OnTickChanged;
+        WalletStorage.Sync.OnSyncStateChanged += OnSyncChanged;
+        Vault.OnVaultChanged += OnVaultChanged;
+        RefreshDerivedState();
+        _ = LoadBalancesAsync();
+        _ = LoadAssetsAsync();
+    }
+
+    protected override void OnParametersSet() => RefreshDerivedState();
+
+    // ── Derived lists (pending + recent) from the tracked transactions ──
+    private void RefreshDerivedState()
+    {
+        if (_disposed || !Seed.HasSeed) return;
+        _pending.Clear();
+        _pending.AddRange(TxTracker.Transactions
+            .Where(t => t.Status == TrackedTxStatus.Pending)
+            .OrderByDescending(t => t.CreatedUtc));
+        _recent.Clear();
+        _recent.AddRange(TxTracker.Transactions
+            .OrderByDescending(t => t.CreatedUtc).Take(5));
+    }
+
+    private void OnSeedChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() =>
+        {
+            if (_disposed) return;
+            _balances.Clear();
+            _failed.Clear();
+            _assets.Clear();
+            _assetsFailed.Clear();
+            RefreshDerivedState();
+            StateHasChanged();
+            _ = LoadBalancesAsync();
+        });
+    }
+
+    private void OnBalanceChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnTrackerChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) { RefreshDerivedState(); StateHasChanged(); } });
+    }
+
+    private void OnTickChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnSyncChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnVaultChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) { RefreshDerivedState(); StateHasChanged(); _ = LoadBalancesAsync(); _ = LoadAssetsAsync(); } });
+    }
+
+    // ── Per-address balances: same public-API approach as the Advanced home ──
+    private async Task LoadBalancesAsync()
+    {
+        if (!Seed.HasSeed) return;
+        var identity = Seed.Identity?.ToString();
+        if (identity == null) return;
+
+        _gate ??= new SemaphoreSlim(4);
+        _balanceError = null;
+
+        try
+        {
+            var targets = Vault.Entries.Count > 0
+                ? Vault.Entries.Select(e => (Id: e.Identity, Pub: QubicIdentity.FromIdentity(e.Identity))).ToList()
+                : [(Id: identity, Pub: QubicIdentity.FromIdentity(identity))];
+
+            var tasks = targets.Select(async t =>
+            {
+                await _gate.WaitAsync();
+                try
+                {
+                    var bal = await Backend.GetBalanceAsync(t.Pub);
+                    if (_disposed) return;
+                    if (bal != null) { _failed.Remove(t.Id); _balances[t.Id] = bal.Amount; }
+                    else _failed.Add(t.Id);
+                }
+                catch { if (!_disposed) _failed.Add(t.Id); }
+                finally { _gate.Release(); }
+            }).ToList();
+
+            await Task.WhenAll(tasks);
+            if (_disposed) return;
+
+            if (_balances.Count == 0 && _failed.Count > 0)
+                _balanceError = Loc["Simple_BalanceError"];
+            StateHasChanged();
+        }
+        catch (Exception)
+        {
+            if (!_disposed) { _balanceError = Loc["Simple_BalanceError"]; StateHasChanged(); }
+        }
+    }
+
+    // ── Actions ──
+    private void OpenReceive(VaultEntry entry)
+    {
+        _receiveIdentity = entry.Identity;
+        _receiveTitle = string.Format(Loc["Simple_ReceiveFor"],
+            string.IsNullOrWhiteSpace(entry.Label) ? ShortId(entry.Identity) : entry.Label);
+        _receiveOpen = true;
+    }
+
+    private void OpenReceiveActive()
+    {
+        var id = Seed.Identity?.ToString();
+        if (id == null) { GoReceive(); return; }
+        _receiveIdentity = id;
+        _receiveTitle = Loc["Receive_Title"].ToString();
+        _receiveOpen = true;
+    }
+
+    private void CloseReceive() => _receiveOpen = false;
+
+    // ── Per-address assets (web-wallet parity: owned/possessed per address) ──
+    private List<(string Name, long Units)> GetAddressAssets(string identity) =>
+        _assets.TryGetValue(identity, out var list) ? list : new();
+
+    private async Task LoadAssetsAsync()
+    {
+        if (_disposed || !Seed.HasSeed || _assetsLoading) return;
+        if (Vault.Entries.Count == 0) return;
+        if (_assets.Count > 0 && _assetsFailed.Count == 0) return; // cached
+        _assetsLoading = true;
+        _gate ??= new SemaphoreSlim(4);
+        try
+        {
+            var tasks = Vault.Entries.Select(async e =>
+            {
+                await _gate.WaitAsync();
+                try
+                {
+                    var pub = QubicIdentity.FromIdentity(e.Identity);
+                    var owned = await Backend.GetOwnedAssetsAsync(pub);
+                    if (_disposed) return;
+                    var rows = new List<(string, long)>();
+                    foreach (var a in owned ?? Array.Empty<Qubic.Rpc.Models.OwnedAssetInfo>())
+                    {
+                        if (long.TryParse(a.Data.NumberOfUnits, out var units) && units > 0)
+                            rows.Add((a.Data.IssuedAsset?.Name ?? "?", units));
+                    }
+                    _assets[e.Identity] = rows;
+                    _assetsFailed.Remove(e.Identity);
+                }
+                catch
+                {
+                    if (!_disposed) _assetsFailed.Add(e.Identity);
+                }
+                finally { _gate.Release(); }
+            }).ToList();
+            await Task.WhenAll(tasks);
+            if (!_disposed) StateHasChanged();
+        }
+        finally { _assetsLoading = false; }
+    }
+
+    private void OpenAssets(string identity)
+    {
+        _assetsIdentity = identity;
+        _assetsTitle = string.Format(Loc["Simple_AssetsFor"],
+            string.IsNullOrWhiteSpace(Vault.Entries.FirstOrDefault(e => e.Identity == identity)?.Label)
+                ? ShortId(identity)
+                : Vault.Entries.First(e => e.Identity == identity).Label);
+        _assetsOpen = true;
+    }
+
+    private void CloseAssets() => _assetsOpen = false;
+
+    private void SendFrom(VaultEntry entry)
+    {
+        // Only the active address can sign: auto-switch to the requested one first.
+        if (Seed.Identity?.ToString() != entry.Identity)
+        {
+            var current = Vault.Entries.FirstOrDefault(x => x.Identity == Seed.Identity?.ToString());
+            if (current == null) return; // seed session gone; ignore stale click
+            VaultActivation.Activate(entry);
+        }
+        Nav.NavigateTo("/send");
+    }
+
+    private void OpenAddDialog()
+    {
+        _addLabel = string.Empty;
+        _addError = null;
+        _addOpen = true;
+    }
+
+    private void CloseAdd()
+    {
+        if (_adding) return;
+        _addOpen = false;
+        _addError = null;
+    }
+
+    private void OnAddLabelKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") _ = ConfirmAdd();
+    }
+
+    private async Task ConfirmAdd()
+    {
+        if (_adding) return;
+        var label = (_addLabel ?? string.Empty).Trim();
+        if (label.Length == 0)
+        {
+            _addError = Loc["Msg_LabelRequired"];
+            return;
+        }
+        _adding = true;
+        _addError = null;
+        _statusMsg = null;
+        StateHasChanged();
+        try
+        {
+            // Web-wallet behavior: generate an additional address inside the same vault,
+            // labeled by the user, and make it active.
+            var seed = Qubic.Core.QubicSeed.Generate();
+            Vault.AddEntry(label, seed);
+            var identity = Vault.Entries.First(e => e.Seed == seed).Identity;
+            VaultActivation.Activate(Vault.Entries.First(e => e.Identity == identity));
+            _addOpen = false;
+            _statusMsg = string.Format(Loc["Simple_AddAddressDone"], ShortId(identity));
+        }
+        catch (Exception ex)
+        {
+            _addError = string.Format(Loc["Simple_AddAddressFailed"], ex.Message);
+        }
+        finally
+        {
+            _adding = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task CopyIdentity(string identity)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", identity);
+            _copiedId = identity;
+            StateHasChanged();
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(2000);
+                if (!_disposed && _copiedId == identity)
+                {
+                    _copiedId = null;
+                    await InvokeAsync(StateHasChanged);
+                }
+            });
+        }
+        catch { /* clipboard unavailable */ }
+    }
+
+    private void OpenExplorer(string identity) =>
+        _ = JS.InvokeVoidAsync("open", $"https://explorer.qubic.org/network/address/{identity}", "_blank");
+
+    private void GoSend() => Nav.NavigateTo("/send");
+    private void GoReceive() => Nav.NavigateTo("/receive");
+    private void GoAssets() => Nav.NavigateTo("/assets");
+    private void GoHistory() => Nav.NavigateTo("/history");
+    private void GoAccounts() => Nav.NavigateTo("/accounts");
+
+    private static string ShortId(string id) => id.Length <= 14 ? id : $"{id[..8]}…{id[^4..]}";
+
+    private static string FormatWhen(TrackedTransaction tx) =>
+        (tx.ResolvedUtc ?? tx.CreatedUtc).ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+
+    public void Dispose()
+    {
+        _disposed = true;
+        Seed.OnSeedChanged -= OnSeedChanged;
+        BalanceSvc.OnBalanceChanged -= OnBalanceChanged;
+        TxTracker.OnChanged -= OnTrackerChanged;
+        TickMonitor.OnTickChanged -= OnTickChanged;
+        WalletStorage.Sync.OnSyncStateChanged -= OnSyncChanged;
+        Vault.OnVaultChanged -= OnVaultChanged;
+        _gate?.Dispose();
+    }
+}

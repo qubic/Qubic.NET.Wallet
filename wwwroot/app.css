@@ -21,22 +21,23 @@
 }
 
 /* ── Qubic Design Tokens ── */
+/* Dark tokens use the web wallet's palette (same values as simple-mode.css). */
 :root {
-    --qb-bg-primary: #000000;
-    --qb-bg-secondary: #0a0a0a;
-    --qb-bg-card: #1f2024;
-    --qb-bg-card-alt: #232429;
-    --qb-bg-elevated: #2a2a30;
-    --qb-accent-cyan: #23ffff;
-    --qb-accent-cyan-dim: rgba(35, 255, 255, 0.05);
-    --qb-accent-cyan-muted: #1ac8c8;
-    --qb-accent-gold: #ffdea1;
-    --qb-accent-gold-hover: #ffe8be;
+    --qb-bg-primary: #101820;
+    --qb-bg-secondary: #101820;
+    --qb-bg-card: #151E27;
+    --qb-bg-card-alt: #192531;
+    --qb-bg-elevated: #222E39;
+    --qb-accent-cyan: #1BDEF5;
+    --qb-accent-cyan-dim: rgba(27, 222, 245, 0.12);
+    --qb-accent-cyan-muted: #3ce4f7;
+    --qb-accent-gold: #CDA747;
+    --qb-accent-gold-hover: #e0c670;
     --qb-text-primary: #ffffff;
-    --qb-text-secondary: #a1a1aa;
-    --qb-text-muted: #71717a;
-    --qb-border: rgba(35, 255, 255, 0.08);
-    --qb-border-strong: rgba(35, 255, 255, 0.2);
+    --qb-text-secondary: rgba(255, 255, 255, 0.7);
+    --qb-text-muted: rgba(255, 255, 255, 0.6);
+    --qb-border: #222930;
+    --qb-border-strong: #2e3a47;
 }
 
 /* ── Light Theme Tokens ── */
@@ -112,7 +113,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-    background-color: rgba(35, 255, 255, 0.3);
+    background-color: rgba(27, 222, 245, 0.3);
     color: white;
 }
 
@@ -266,7 +267,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .badge-qb-gold {
-    background: rgba(255, 222, 161, 0.15);
+    background: rgba(205, 167, 71, 0.15);
     color: var(--qb-accent-gold);
     font-weight: 500;
     font-size: 0.75rem;
@@ -404,7 +405,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ── Tables ── */
 [data-bs-theme="dark"] .table {
     --bs-table-bg: transparent;
-    --bs-table-hover-bg: rgba(35, 255, 255, 0.03);
+    --bs-table-hover-bg: rgba(27, 222, 245, 0.03);
     color: var(--qb-text-primary);
 }
 
@@ -425,8 +426,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Alerts ── */
 [data-bs-theme="dark"] .alert-info {
-    background: rgba(35, 255, 255, 0.06);
-    border-color: rgba(35, 255, 255, 0.12);
+    background: rgba(27, 222, 245, 0.06);
+    border-color: rgba(27, 222, 245, 0.12);
     color: var(--qb-accent-cyan);
 }
 
@@ -437,8 +438,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 [data-bs-theme="dark"] .alert-warning {
-    background: rgba(255, 222, 161, 0.08);
-    border-color: rgba(255, 222, 161, 0.15);
+    background: rgba(205, 167, 71, 0.08);
+    border-color: rgba(205, 167, 71, 0.15);
     color: var(--qb-accent-gold);
 }
 
@@ -460,7 +461,7 @@ h1, h2, h3, h4, h5, h6 {
 [data-bs-theme="dark"] .form-control:focus,
 [data-bs-theme="dark"] .form-select:focus {
     border-color: var(--qb-accent-cyan);
-    box-shadow: 0 0 0 2px rgba(35, 255, 255, 0.1);
+    box-shadow: 0 0 0 2px rgba(27, 222, 245, 0.1);
 }
 
 [data-bs-theme="dark"] .form-control::placeholder {
@@ -475,7 +476,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 [data-bs-theme="dark"] .nav-pills .nav-link.active {
-    background: rgba(35, 255, 255, 0.1);
+    background: rgba(27, 222, 245, 0.1);
     color: var(--qb-accent-cyan);
 }
 
@@ -511,7 +512,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 [data-bs-theme="dark"] .btn-outline-primary:hover {
-    background: rgba(35, 255, 255, 0.1);
+    background: rgba(27, 222, 245, 0.1);
     color: var(--qb-accent-cyan);
     border-color: var(--qb-accent-cyan);
 }
@@ -530,14 +531,14 @@ h1, h2, h3, h4, h5, h6 {
 
 [data-bs-theme="dark"] .btn-outline-warning {
     color: var(--qb-accent-gold);
-    border-color: rgba(255, 222, 161, 0.3);
+    border-color: rgba(205, 167, 71, 0.3);
     border-radius: 0.5rem;
 }
 
 [data-bs-theme="dark"] .btn-outline-warning:hover {
-    background: rgba(255, 222, 161, 0.1);
+    background: rgba(205, 167, 71, 0.1);
     color: var(--qb-accent-gold);
-    border-color: rgba(255, 222, 161, 0.5);
+    border-color: rgba(205, 167, 71, 0.5);
 }
 
 [data-bs-theme="dark"] .btn-outline-danger {
@@ -566,12 +567,12 @@ h1, h2, h3, h4, h5, h6 {
 
 [data-bs-theme="dark"] .btn-outline-info {
     color: var(--qb-accent-cyan);
-    border-color: rgba(35, 255, 255, 0.3);
+    border-color: rgba(27, 222, 245, 0.3);
     border-radius: 0.5rem;
 }
 
 [data-bs-theme="dark"] .btn-outline-info:hover {
-    background: rgba(35, 255, 255, 0.1);
+    background: rgba(27, 222, 245, 0.1);
     color: var(--qb-accent-cyan);
     border-color: var(--qb-accent-cyan);
 }
@@ -620,7 +621,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 [data-bs-theme="dark"] .badge.bg-info {
-    background: rgba(35, 255, 255, 0.1) !important;
+    background: rgba(27, 222, 245, 0.1) !important;
     color: var(--qb-accent-cyan) !important;
 }
 
@@ -630,7 +631,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 [data-bs-theme="dark"] .badge.bg-primary {
-    background: rgba(35, 255, 255, 0.12) !important;
+    background: rgba(27, 222, 245, 0.12) !important;
     color: var(--qb-accent-cyan) !important;
 }
 
@@ -698,7 +699,7 @@ main {
 }
 
 [data-bs-theme="dark"] .qb-seed-bar {
-    background: rgba(255, 222, 161, 0.08);
+    background: rgba(205, 167, 71, 0.08);
 }
 
 [data-bs-theme="light"] .table th {
@@ -806,7 +807,7 @@ main {
 }
 .form-check-input:focus {
     border-color: var(--qb-accent-cyan);
-    box-shadow: 0 0 0 0.2rem rgba(35, 255, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(27, 222, 245, 0.25);
 }
 .form-check-label { cursor: pointer; }
 
@@ -815,4 +816,233 @@ main {
     background-color: var(--qb-accent-cyan);
     color: #06202a;
     font-weight: 600;
+}
+
+/* ── UI mode (Simple/Advanced): first-run wizard cards + Settings mode cards ── */
+.qb-wizard-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.qb-wizard {
+    max-width: 620px;
+    width: 100%;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
+}
+
+.qb-mode-card {
+    display: block;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--qb-border, rgba(0, 0, 0, 0.12));
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.qb-mode-card:hover {
+    border-color: var(--qb-accent-cyan, #22d3ee);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    background: rgba(34, 211, 238, 0.04);
+}
+
+.qb-mode-card.qb-mode-active {
+    border-color: var(--qb-accent-cyan, #22d3ee);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    background: rgba(34, 211, 238, 0.06);
+}
+
+.qb-mode-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.35rem;
+    color: var(--qb-accent-cyan, #22d3ee);
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Simple mode (web-wallet style)
+   Borrowed from the qubic/wallet web wallet design: big total
+   balance, per-address cards, flat navigation, quick actions.
+   Light/dark both work through the existing qb tokens.
+   ──────────────────────────────────────────────────────────────── */
+
+.qb-simple-eye {
+    background: none;
+    border: none;
+    color: var(--qb-text-secondary);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.4rem;
+    line-height: 1;
+}
+.qb-simple-eye:hover { color: var(--qb-text-primary); background: var(--qb-bg-card-alt); }
+.qb-simple-eye i { font-size: 1.05rem; }
+
+.qb-simple-total {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 2.6rem;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    margin: 0;
+}
+.qb-simple-total-unit {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--qb-text-secondary);
+    margin-left: 0.45rem;
+}
+.qb-simple-hidden {
+    letter-spacing: 0.25em;
+    color: var(--qb-text-secondary);
+    user-select: none;
+}
+
+.qb-simple-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.9rem;
+}
+
+.qb-simple-card {
+    position: relative;
+    background: var(--qb-bg-card);
+    border: 1px solid var(--qb-border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.qb-simple-card:hover {
+    border-color: var(--qb-border-strong);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+}
+.qb-simple-card.is-active {
+    border-color: var(--qb-accent-cyan);
+    box-shadow: 0 0 0 1px var(--qb-accent-cyan);
+}
+
+.qb-simple-card-label {
+    font-weight: 600;
+    color: var(--qb-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+}
+.qb-simple-card-label .text-truncate { min-width: 0; }
+
+.qb-simple-card-id {
+    font-family: "Fira Code", monospace;
+    font-size: 0.8rem;
+    color: var(--qb-text-muted);
+    word-break: break-all;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+}
+.qb-simple-card-id:hover { color: var(--qb-accent-cyan); }
+
+.qb-simple-card-balance {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--qb-text-primary);
+    line-height: 1.15;
+}
+.qb-simple-card-balance .unit { font-size: 0.85rem; font-weight: 500; color: var(--qb-text-secondary); margin-left: 0.3rem; }
+
+.qb-simple-card-actions {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: auto;
+}
+.qb-simple-card-actions .btn { flex: 1; }
+
+.qb-simple-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--qb-accent-cyan);
+    background: var(--qb-accent-cyan-dim);
+    border: 1px solid var(--qb-border);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    flex: none;
+}
+
+.qb-simple-addcard {
+    background: transparent;
+    border: 1.5px dashed var(--qb-border-strong);
+    border-radius: 0.75rem;
+    color: var(--qb-text-secondary);
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.qb-simple-addcard:hover { border-color: var(--qb-accent-cyan); color: var(--qb-text-primary); background: var(--qb-accent-cyan-dim); }
+.qb-simple-addcard i { font-size: 1.5rem; }
+
+.qb-simple-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--qb-bg-card);
+    border: 1px solid var(--qb-border);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    color: var(--qb-text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    height: 100%;
+    text-align: left;
+}
+.qb-simple-tile:hover { border-color: var(--qb-accent-cyan); background: var(--qb-bg-card-alt); }
+.qb-simple-tile i.qb-simple-tile-icon {
+    font-size: 1.25rem;
+    color: var(--qb-accent-cyan);
+    flex: none;
+}
+.qb-simple-tile-title { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.qb-simple-tile-desc { font-size: 0.8rem; color: var(--qb-text-muted); line-height: 1.3; }
+
+.qb-simple-tx { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.25rem; border-bottom: 1px solid var(--qb-border); }
+.qb-simple-tx:last-child { border-bottom: none; }
+.qb-simple-tx-dir {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex: none; font-size: 0.9rem;
+}
+.qb-simple-tx-dir.in { color: #22c55e; background: rgba(34, 197, 94, 0.12); }
+.qb-simple-tx-dir.out { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+.qb-simple-tx-main { min-width: 0; flex: 1; }
+.qb-simple-tx-main .who { font-size: 0.85rem; font-weight: 600; color: var(--qb-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qb-simple-tx-main .when { font-size: 0.75rem; color: var(--qb-text-muted); }
+.qb-simple-tx-amount { font-family: "Fira Code", monospace; font-size: 0.9rem; white-space: nowrap; flex: none; }
+.qb-simple-tx-amount.in { color: #22c55e; }
+.qb-simple-tx-amount.out { color: var(--qb-text-primary); }
+
+.qb-simple-navheader {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--qb-text-muted);
+    padding: 1rem 1.25rem 0.3rem;
 }

@@ -1,4 +1,5 @@
 @using Qubic.Net.Wallet.Services
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject SeedSessionService Seed
 @inject VaultService Vault
 @inject NavigationManager Nav
@@ -9,6 +10,78 @@
 
 <div class="qb-sidebar p-2 d-flex flex-column">
     <nav class="nav flex-column flex-grow-1">
+        @if (UiMode.IsSimple)
+        {
+            @* ── SIMPLE: flat, dashboard-first — no section headers, everything one tap away.
+                  Material glyphs + 24px gap to mirror the web wallet's sidenav. ── *@
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                <i class="mi">home</i>@Loc["Nav_Home"]
+            </NavLink>
+            @if (Seed.HasSeed)
+            {
+                <NavLink class="nav-link" href="/send">
+                    <i class="mi">payments</i>@Loc["Nav_Send"]
+                </NavLink>
+                <NavLink class="nav-link" href="/receive">
+                    <i class="mi">qr_code_2</i>@Loc["Nav_Receive"]
+                </NavLink>
+                <NavLink class="nav-link" href="/assets">
+                    <i class="mi">category</i>@Loc["Nav_Assets"]
+                </NavLink>
+                <NavLink class="nav-link" href="/history">
+                    <i class="mi">account_balance</i>@Loc["Nav_TxHistory"]
+                </NavLink>
+                @if (Modules.IsEnabled(WalletModule.ScAuctions))
+                {
+                    <NavLink class="nav-link" href="/sc-auctions">
+                        <i class="mi">toll</i>@Loc["Nav_ScAuctions"]
+                    </NavLink>
+                }
+                @if (Modules.IsEnabled(WalletModule.Qearn))
+                {
+                    <NavLink class="nav-link" href="/qearn">
+                        <i class="mi">savings</i>QEarn
+                    </NavLink>
+                }
+            }
+            else
+            {
+                <span class="nav-link text-muted small" title="Unlock seed to enable">
+                    <i class="mi">lock</i>@Loc["Nav_UnlockToSend"]
+                </span>
+            }
+
+            @* ── MORE: collapsed on-demand access to everything the Simple preset hides;
+                  only offered once a seed is active, when the pages can actually be used ── *@
+            @if (Seed.HasSeed && _moreEntries.Count > 0)
+            {
+                @if (!_moreOpen)
+                {
+                    <button class="nav-link btn text-start w-100 d-flex align-items-center" @onclick="() => _moreOpen = true"
+                            title="@Loc["Nav_MoreHint"]">
+                        <i class="bi bi-three-dots me-2"></i>@Loc["Nav_More"]
+                        <i class="bi bi-chevron-down ms-auto small text-muted"></i>
+                    </button>
+                }
+                else
+                {
+                    <div class="nav-section-header mt-2">
+                        <span class="nav-section-label">@Loc["Nav_More"]</span>
+                        <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1 small" @onclick="EnableAllMore"
+                                title="@Loc["Nav_MoreHint"]">@Loc["Common_ShowAll"]</button>
+                    </div>
+                    @foreach (var info in _moreEntries)
+                    {
+                        <button class="nav-link btn text-start w-100" title="@Loc[info.DescKey]"
+                                @onclick="@(() => EnableModule(info.Module))">
+                            <i class="@info.Icon me-2"></i>@(info.TitleKey is { } tk ? Loc[tk] : info.TitleLiteral)
+                        </button>
+                    }
+                }
+            }
+        }
+        else
+        {
         <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
             <i class="bi bi-house me-2"></i>@Loc["Nav_Home"]
         </NavLink>
@@ -157,7 +230,7 @@
             </NavLink>
         }
 
-        @if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.DeveloperTools))
+        @if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.DeveloperTools) && !UiMode.IsSimple)
         {
             <div class="nav-section-header mt-2">
                 <span class="nav-section-label">@Loc["Nav_Section_Developer"]</span>
@@ -170,8 +243,11 @@
             </NavLink>
         }
 
-        <hr class="my-2" />
-        @if (Seed.HasSeed)
+        }
+
+        @* Sync Manager: diagnostics + watermark resets — an Advanced feature.
+           (Also drops the stray <hr> the Simple flat nav used to render above it.) *@
+        @if (Seed.HasSeed && !UiMode.IsSimple)
         {
             <NavLink class="nav-link" href="/sync">
                 <i class="bi bi-arrow-repeat me-2"></i>@Loc["Nav_SyncManager"]
@@ -191,6 +267,22 @@
     private static readonly string _version =
         typeof(NavMenu).Assembly.GetName().Version?.ToString(3) ?? "?";
 
+    // Simple mode: modules the Simple preset hides, offered one click away ("on demand").
+    private List<ModuleInfo> _moreEntries = [];
+    private bool _moreOpen;
+
+    private void EnableModule(WalletModule m)
+    {
+        Modules.SetEnabled(m, true);
+        var info = ModuleVisibilityService.All.First(i => i.Module == m);
+        Nav.NavigateTo(info.Route);
+    }
+
+    private void EnableAllMore()
+    {
+        foreach (var m in Modules.SimpleHiddenModules.ToList()) Modules.SetEnabled(m, true);
+    }
+
     // Browsable DeFi pages show without a seed; the action pages (QX/QSwap/QEarn/MSVault) only with one.
     private bool _anyDefi =>
         Modules.IsEnabled(WalletModule.ScAuctions) || Modules.IsEnabled(WalletModule.Voting)
@@ -209,9 +301,21 @@
         Features.OnChanged += OnFeatureChanged;
         Vault.OnVaultChanged += OnVaultChanged;
         Modules.OnChanged += OnModulesChanged;
+        RebuildMore();
     }
 
-    private void OnModulesChanged() => InvokeAsync(StateHasChanged);
+    protected override void OnParametersSet() => RebuildMore();
+
+    private void RebuildMore()
+    {
+        _moreEntries = Modules.SimpleHiddenModules
+            .Select(m => ModuleVisibilityService.All.First(i => i.Module == m))
+            .OrderBy(i => i.Module)
+            .ToList();
+        if (_moreEntries.Count == 0) _moreOpen = false;
+    }
+
+    private void OnModulesChanged() => InvokeAsync(() => { RebuildMore(); StateHasChanged(); });
 
     private void OnVaultChanged() => InvokeAsync(StateHasChanged);
 

@@ -1,11 +1,13 @@
 @page "/send"
 @implements IDisposable
 @inject QubicBackendService Backend
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject SeedSessionService Seed
 @inject TickMonitorService TickMonitor
 @inject TransactionTrackerService TxTracker
 @inject QubicSettingsService Settings
 @inject VaultService Vault
+@inject Qubic.Net.Wallet.Services.VaultActivationService VaultActivation
 @inject BalanceService BalanceSvc
 @inject LabelService Labels
 @inject NavigationManager Nav
@@ -32,7 +34,21 @@ else
                         }
                         @if (Seed.Identity is { } ident)
                         {
-                            <span class="mono">@($"{ident.Identity[..5]}…{ident.Identity[^5..]}")</span>
+                            @if (UiMode.IsSimple && Vault.IsUnlocked && Vault.Entries.Count > 1)
+                            {
+                                <select class="form-select form-select-sm mono d-inline-block w-auto"
+                                        value="@Seed.Identity?.ToString()" @onchange="SwitchSender"
+                                        title="@Loc["Shell_CopyIdentity"]">
+                                    @foreach (var entry in Vault.Entries)
+                                    {
+                                        <option value="@entry.Identity">@(string.IsNullOrWhiteSpace(entry.Label) ? $"{entry.Identity[..5]}…{entry.Identity[^5..]}" : entry.Label)</option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <span class="mono">@($"{ident.Identity[..5]}…{ident.Identity[^5..]}")</span>
+                            }
                         }
                         @if (BalanceSvc.Balance != null)
                         {
@@ -63,7 +79,7 @@ else
                         <label class="form-label small">@Loc["Send_Amount"]</label>
                         <QuAmountInput @bind-Value="_amount" Min="1" />
                         <div class="d-flex gap-1 mt-1 flex-wrap align-items-center">
-                            @if (BalanceSvc.Balance != null)
+                            @if (BalanceSvc.Balance != null && _showMoreOptions)
                             {
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(10)">10%</button>
                                 <button class="btn btn-outline-secondary btn-sm" @onclick="() => SetPercent(25)">25%</button>
@@ -72,45 +88,57 @@ else
                             }
                         </div>
                     </div>
-                    <div class="mb-3">
-                        @if (_showTickInput)
-                        {
-                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
-                                    title="@Loc["Common_Hide"]" @onclick="() => _showTickInput = false">
-                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]
-                                @if (_targetTick > 0)
-                                {
-                                    <span>: @TickSummary</span>
-                                }
-                                <i class="@(TickTargetPreviewVisible ? "bi bi-chevron-up" : "bi bi-chevron-down") ms-1 small"></i>
-                            </button>
-                            <div class="input-group input-group-sm mt-1">
-                                <input type="number" class="form-control" @bind="_targetTick" />
-                                @if (_targetTick > 0)
-                                {
-                                    <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
-                                }
-                            </div>
-                            @if (_targetTick == 0)
+                    @if (UiMode.IsSimple)
+                    {
+                        <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none mb-2"
+                                @onclick="() => _showMoreOptions = !_showMoreOptions">
+                            <i class="bi bi-chevron-@(_showMoreOptions ? "up" : "down") me-1"></i>@Loc["Send_MoreOptions"]
+                        </button>
+                    }
+                    @if (!UiMode.IsSimple)
+                    {
+                        <div class="mb-3">
+                            @if (_showTickInput)
                             {
-                                <div class="mt-1">
-                                    <TickTargetPreview />
+                                <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                        title="@Loc["Common_Hide"]" @onclick="() => _showTickInput = false">
+                                    <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]
+                                    @if (_targetTick > 0)
+                                    {
+                                        <span>: @TickSummary</span>
+                                    }
+                                    <i class="@(TickTargetPreviewVisible ? "bi bi-chevron-up" : "bi bi-chevron-down") ms-1 small"></i>
+                                </button>
+                                <div class="input-group input-group-sm mt-1">
+                                    <input type="number" class="form-control" @bind="_targetTick" />
+                                    @if (_targetTick > 0)
+                                    {
+                                        <button class="btn btn-outline-secondary" @onclick="() => _targetTick = 0">@Loc["Common_Auto"]</button>
+                                    }
                                 </div>
+                                @if (_targetTick == 0)
+                                {
+                                    <div class="mt-1">
+                                        <TickTargetPreview />
+                                    </div>
+                                }
                             }
-                        }
-                        else
-                        {
-                            <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
-                                    title="@Loc["Common_Change"]" @onclick="() => _showTickInput = true">
-                                <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]: @TickSummary
-                                <i class="bi bi-pencil-square ms-1 small"></i>
-                            </button>
-                        }
-                    </div>
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-link p-0 small text-decoration-none"
+                                        title="@Loc["Common_Change"]" @onclick="() => _showTickInput = true">
+                                    <i class="bi bi-sliders me-1"></i>@Loc["Send_TargetTick"]: @TickSummary
+                                    <i class="bi bi-pencil-square ms-1 small"></i>
+                                </button>
+                            }
+                        </div>
+                    }
 
-                    <button class="btn btn-primary" @onclick="SendTransaction" disabled="@(_sending || _loading)">
-                        <i class="bi bi-pen me-1"></i>@(_sending ? Loc["Send_Sending"] : Loc["Send_ReviewSign"])
-                    </button>
+                    <div class="@(UiMode.IsSimple ? "mb-3" : "")">
+                        <button class="btn btn-primary" @onclick="SendTransaction" disabled="@(_sending || _loading)">
+                            <i class="bi bi-pen me-1"></i>@(_sending ? Loc["Send_Sending"] : Loc["Send_ReviewSign"])
+                        </button>
+                    </div>
                     <div class="small text-muted mt-1">@Loc["Send_ReviewNote"]</div>
 
                     @if (_result != null)
@@ -154,6 +182,7 @@ else
     private string? _error;
     private bool _disposed;
     private bool _showTickInput;
+    private bool _showMoreOptions;
 
     private string TickSummary => _targetTick == 0 ? Loc["Common_Auto"].Value : _targetTick.ToString("N0");
 
@@ -167,6 +196,20 @@ else
     {
         TickMonitor.OnTickChanged += OnTickChanged;
         BalanceSvc.OnBalanceChanged += OnBalanceChanged;
+        Seed.OnSeedChanged += OnSeedChanged;
+        Vault.OnVaultChanged += OnVaultChanged;
+    }
+
+    private void OnSeedChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnVaultChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
     }
 
     private void OnTickChanged()
@@ -179,6 +222,16 @@ else
     {
         if (_disposed) return;
         InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    /// <summary>Simple mode: switch which vault address sends (activates the seed session).</summary>
+    private void SwitchSender(ChangeEventArgs e)
+    {
+        var identity = e.Value?.ToString();
+        if (string.IsNullOrEmpty(identity)) return;
+        var entry = Vault.Entries.FirstOrDefault(x => x.Identity == identity);
+        if (entry != null && entry.Identity != Seed.Identity?.ToString())
+            VaultActivation.Activate(entry);
     }
 
     private void SetPercent(int pct)
@@ -269,5 +322,7 @@ else
         _disposed = true;
         TickMonitor.OnTickChanged -= OnTickChanged;
         BalanceSvc.OnBalanceChanged -= OnBalanceChanged;
+        Seed.OnSeedChanged -= OnSeedChanged;
+        Vault.OnVaultChanged -= OnVaultChanged;
     }
 }

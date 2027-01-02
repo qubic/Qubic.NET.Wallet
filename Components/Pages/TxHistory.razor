@@ -9,7 +9,7 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 <h4>@Loc["TH_Title"]</h4>
-<p class="text-muted">@Loc["TH_Subtitle"]</p>
+<p class="text-muted">@Loc["TH_UnifiedSubtitle"]</p>
 
 @* ── Sync Status ── *@
 @if (WalletStorage.IsOpen)
@@ -59,323 +59,318 @@
     </div>
 }
 
-@* ── Tabs ── *@
-<ul class="nav nav-tabs mb-3">
-    <li class="nav-item">
-        <button class="nav-link @(_activeTab == Tab.Tracked ? "active" : "")" @onclick="() => _activeTab = Tab.Tracked">
-            Tracked (@TxTracker.Transactions.Count)
+@* ── Unified transaction list ──
+   One table for everything: broadcasts made from this device (live status,
+   repeat, remove) merged with the full synced history from the encrypted
+   per-seed database. Filters narrow the synced side. *@
+<div class="d-flex gap-2 align-items-center mb-3 flex-wrap">
+    <div class="btn-group" role="group" aria-label="Scope">
+        <button type="button" class="btn btn-sm @(_scope == Scope.All ? "btn-primary" : "btn-outline-secondary")"
+                @onclick="() => SetScope(Scope.All)">
+            @Loc["TH_UnifiedAll"]
         </button>
-    </li>
-    @if (WalletStorage.IsOpen)
-    {
-        <li class="nav-item">
-            <button class="nav-link @(_activeTab == Tab.All ? "active" : "")" @onclick="LoadAllTransactions">
-                All Transactions (@WalletStorage.TransactionCount)
-            </button>
-        </li>
-    }
-</ul>
+        <button type="button" class="btn btn-sm @(_scope == Scope.Mine ? "btn-primary" : "btn-outline-secondary")"
+                @onclick="() => SetScope(Scope.Mine)">
+            @Loc["TH_UnifiedMine"] (@TxTracker.Transactions.Count)
+        </button>
+    </div>
 
-@if (_activeTab == Tab.Tracked)
-{
-    @* ── Tracked Transactions Tab ── *@
-    @if (TxTracker.CurrentStoragePath != null && !WalletStorage.IsOpen)
-    {
-        <div class="small text-muted mb-2">
-            Storage: <code>@TxTracker.CurrentStoragePath</code>
-        </div>
-    }
-
-    <div class="d-flex gap-2 mb-3">
-        <button class="btn btn-sm btn-outline-secondary" @onclick="ExportToFile" disabled="@(TxTracker.Transactions.Count == 0)">
+    <div class="d-flex gap-2 align-items-center ms-auto flex-wrap">
+        @if (_scope == Scope.All)
+        {
+            <select class="form-select form-select-sm" style="width:auto" @bind="_allDirection" @bind:after="LoadAllTransactions">
+                <option value="@Qubic.Services.Storage.TransactionDirection.All">@Loc["TH_UnifiedAll"]</option>
+                <option value="@Qubic.Services.Storage.TransactionDirection.Sent">@Loc["Simple_CsvSent"]</option>
+                <option value="@Qubic.Services.Storage.TransactionDirection.Received">@Loc["Simple_CsvReceived"]</option>
+            </select>
+            <select class="form-select form-select-sm" style="width:auto" @bind="_allHashType" @bind:after="LoadAllTransactions">
+                <option value="@Qubic.Services.Storage.TxHashType.All">@Loc["TH_UnifiedAll"]</option>
+                <option value="@Qubic.Services.Storage.TxHashType.User">User</option>
+                <option value="@Qubic.Services.Storage.TxHashType.System">System</option>
+            </select>
+            <input type="number" class="form-control form-control-sm" style="width:110px" placeholder="Min tick"
+                   aria-label="Min tick" @bind="_allMinTick" @bind:event="oninput" />
+            <input type="number" class="form-control form-control-sm" style="width:110px" placeholder="Max tick"
+                   aria-label="Max tick" @bind="_allMaxTick" @bind:event="oninput" />
+        }
+        <button class="btn btn-sm btn-outline-secondary" @onclick="ExportToFile" disabled="@(TxTracker.Transactions.Count == 0)"
+                title="@Loc["TH_ExportJson"]">
             @Loc["TH_ExportJson"]
+        </button>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="ExportCsv" disabled="@(TxTracker.Transactions.Count == 0)">
+            <i class="bi bi-filetype-csv me-1"></i>CSV
         </button>
         <button class="btn btn-sm btn-outline-secondary" @onclick="() => _showImport = !_showImport">
             @(_showImport ? Loc["TH_HideImport"] : Loc["TH_ImportJson"])
         </button>
-        @if (TxTracker.Transactions.Count > 0)
+        @if (_scope == Scope.Mine && TxTracker.Transactions.Count > 0)
         {
-            <button class="btn btn-sm btn-outline-danger ms-auto" @onclick="() => _confirmClear = true">@Loc["Common_ClearAll"]</button>
+            <button class="btn btn-sm btn-outline-danger" @onclick="() => _confirmClear = true">@Loc["Common_ClearAll"]</button>
         }
     </div>
+</div>
 
-    @if (_exportMessage != null)
-    {
-        <div class="alert alert-success alert-dismissible py-1 small">
-            @_exportMessage
-            <button type="button" class="btn-close btn-close-sm" @onclick="() => _exportMessage = null"></button>
-        </div>
-    }
+@if (_exportMessage != null)
+{
+    <div class="alert alert-success alert-dismissible py-1 small">
+        @_exportMessage
+        <button type="button" class="btn-close btn-close-sm" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="() => _exportMessage = null"></button>
+    </div>
+}
 
-    @if (_showImport)
-    {
-        <div class="card mb-3 bg-body-secondary">
-            <div class="card-body py-2">
-                <label class="form-label-sm">@Loc["TH_PasteJson"]</label>
-                <div class="d-flex gap-2 mb-2">
-                    <input type="file" id="importFileInput" accept=".json" style="display:none" />
-                    <button class="btn btn-sm btn-outline-primary" @onclick="LoadFromFile">@Loc["TH_LoadFile"]</button>
-                </div>
-                <textarea class="form-control form-control-sm mono" rows="6"
-                          placeholder="Paste JSON here..." @bind="_importText"></textarea>
-                <div class="mt-2 d-flex gap-2 align-items-center">
-                    <button class="btn btn-sm btn-primary" @onclick="ImportFromText">@Loc["Common_Import"]</button>
-                    <button class="btn btn-sm btn-outline-secondary" @onclick="() => { _showImport = false; _importText = null; _importError = null; }">@Loc["Common_Cancel"]</button>
-                    @if (_importError != null)
-                    {
-                        <span class="text-danger small">@_importError</span>
-                    }
-                    @if (_importSuccess != null)
-                    {
-                        <span class="text-success small">@_importSuccess</span>
-                    }
-                </div>
+@if (_showImport)
+{
+    <div class="card mb-3 bg-body-secondary">
+        <div class="card-body py-2">
+            <label class="form-label-sm">@Loc["TH_PasteJson"]</label>
+            <div class="d-flex gap-2 mb-2">
+                <input type="file" id="importFileInput" accept=".json" style="display:none" />
+                <button class="btn btn-sm btn-outline-primary" @onclick="LoadFromFile">@Loc["TH_LoadFile"]</button>
+            </div>
+            <textarea class="form-control form-control-sm mono" rows="6"
+                      placeholder="Paste JSON here..." @bind="_importText"></textarea>
+            <div class="mt-2 d-flex gap-2 align-items-center">
+                <button class="btn btn-sm btn-primary" @onclick="ImportFromText">@Loc["Common_Import"]</button>
+                <button class="btn btn-sm btn-outline-secondary" @onclick="() => { _showImport = false; _importText = null; _importError = null; }">@Loc["Common_Cancel"]</button>
+                @if (_importError != null)
+                {
+                    <span class="text-danger small">@_importError</span>
+                }
+                @if (_importSuccess != null)
+                {
+                    <span class="text-success small">@_importSuccess</span>
+                }
             </div>
         </div>
-    }
+    </div>
+}
 
-    @if (TxTracker.Transactions.Count == 0)
-    {
-        <div class="alert alert-info">@Loc["TH_NoTracked"]</div>
-    }
-    else
-    {
-        <div class="mb-2 small text-muted">@TxTracker.Transactions.Count transaction(s)</div>
+@{
+    var rows = BuildUnifiedRows();
+}
 
-        <div class="table-responsive">
-            <table class="table table-sm table-hover">
-                <thead>
-                    <tr>
-                        <th>@Loc["Common_Status"]</th>
-                        <th>Tx ID</th>
-                        <th>@Loc["Common_Description"]</th>
-                        <th>@Loc["Common_Amount"]</th>
-                        <th>@Loc["Send_TargetTick"]</th>
-                        <th>@Loc["Common_Created"]</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var tx in TxTracker.Transactions)
-                    {
-                        <tr>
-                            <td>
-                                @switch (tx.Status)
-                                {
-                                    case TrackedTxStatus.Pending:
-                                        if (TickMonitor.IsConnected && tx.TargetTick > TickMonitor.Tick)
-                                        {
-                                            <span class="badge bg-warning text-dark" title="Waiting for tick @tx.TargetTick (current: @TickMonitor.Tick)">
-                                                Pending (@(tx.TargetTick - TickMonitor.Tick) ticks)
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-warning text-dark">@Loc["TH_St_Pending"]</span>
-                                        }
-                                        break;
-                                    case TrackedTxStatus.Confirmed:
-                                        <span class="badge bg-success">@Loc["TH_St_Confirmed"]</span>
-                                        break;
-                                    case TrackedTxStatus.Failed:
-                                        <span class="badge bg-danger">@Loc["TH_St_Failed"]</span>
-                                        break;
-                                    case TrackedTxStatus.Unknown:
-                                        <span class="badge bg-secondary">Unknown</span>
-                                        break;
-                                }
-                            </td>
-                            <td><TxHashDisplay Hash="@tx.Hash" /></td>
-                            <td style="max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap"
-                                title="@tx.Description">@tx.Description</td>
-                            <td class="mono">@tx.Amount.ToString("N0")</td>
-                            <td class="mono">@tx.TargetTick.ToString("N0")</td>
-                            <td class="small">@tx.CreatedUtc.ToLocalTime().ToString("HH:mm:ss")</td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary" @onclick="() => ToggleDetails(tx.Hash)">
-                                    @(_expandedHash == tx.Hash ? "Hide" : "Details")
-                                </button>
-                                <button class="btn btn-sm btn-outline-danger ms-1" @onclick="() => TxTracker.Remove(tx.Hash)">x</button>
-                            </td>
-                        </tr>
-                        @if (_expandedHash == tx.Hash)
-                        {
-                            <tr>
-                                <td colspan="7">
-                                    <div class="bg-body-secondary rounded p-3">
-                                        <table class="table table-sm table-borderless mb-0">
-                                            <tr>
-                                                <td class="text-muted" style="width:120px">Tx ID</td>
-                                                <td><TxHashDisplay Hash="@tx.Hash" ShowFull="true" /></td>
-                                            </tr>
-                                            <tr><td class="text-muted">Source</td><td><AddressDisplay Address="@tx.Source" /></td></tr>
-                                            <tr><td class="text-muted">Destination</td><td><AddressDisplay Address="@tx.Destination" /></td></tr>
-                                            <tr><td class="text-muted">Amount</td><td>@tx.Amount.ToString("N0") QU</td></tr>
-                                            <tr><td class="text-muted">Target Tick</td><td>@tx.TargetTick.ToString("N0")</td></tr>
-                                            <tr><td class="text-muted">Description</td><td>@tx.Description</td></tr>
-                                            <tr><td class="text-muted">Status</td><td>@tx.Status</td></tr>
-                                            @if (tx.MoneyFlew != null)
-                                            {
-                                                <tr><td class="text-muted">Money Flew</td><td>@tx.MoneyFlew</td></tr>
-                                            }
-                                            <tr><td class="text-muted">Created</td><td>@tx.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td></tr>
-                                            @if (tx.ResolvedUtc != null)
-                                            {
-                                                <tr><td class="text-muted">Resolved</td><td>@tx.ResolvedUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td></tr>
-                                            }
-                                            @if (!string.IsNullOrEmpty(tx.RawData))
-                                            {
-                                                <tr>
-                                                    <td class="text-muted">Raw Data</td>
-                                                    <td><textarea class="form-control form-control-sm mono" rows="3" readonly style="font-size:0.75em">@tx.RawData</textarea></td>
-                                                </tr>
-                                            }
-                                        </table>
-                                        @if (Seed.HasSeed)
-                                        {
-                                            <div class="mt-2">
-                                                <button class="btn btn-sm btn-outline-primary" disabled="@(_repeating == tx.Hash)"
-                                                        @onclick="() => RepeatTransaction(tx)">
-                                                    @(_repeating == tx.Hash ? "Repeating..." : "Repeat Transaction")
-                                                </button>
-                                                @if (_repeatResult == tx.Hash)
-                                                {
-                                                    <span class="text-success small ms-2">New tx broadcast! <TxHashDisplay Hash="@_repeatNewHash" TruncateChars="20" /></span>
-                                                }
-                                                @if (_repeatError != null && _repeating != tx.Hash && _repeatErrorHash == tx.Hash)
-                                                {
-                                                    <span class="text-danger small ms-2">@_repeatError</span>
-                                                }
-                                            </div>
-                                        }
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
+@if (rows.Count == 0)
+{
+    <div class="alert alert-info">
+        @if (_scope == Scope.Mine)
+        {
+            @Loc["TH_NoTracked"]
+        }
+        else if (!WalletStorage.IsOpen || WalletStorage.TransactionCount == 0)
+        {
+            @Loc["TH_UnifiedNoSync"]
+        }
+        else
+        {
+            @Loc["TH_UnifiedNoMatch"]
+        }
+    </div>
 }
 else
 {
-    @* ── All Transactions Tab ── *@
-    <div class="d-flex gap-2 mb-3 align-items-center flex-wrap">
-        <select class="form-select form-select-sm" style="width:auto" @bind="_allDirection" @bind:after="LoadAllTransactions">
-            <option value="@Qubic.Services.Storage.TransactionDirection.All">All</option>
-            <option value="@Qubic.Services.Storage.TransactionDirection.Sent">Sent</option>
-            <option value="@Qubic.Services.Storage.TransactionDirection.Received">Received</option>
-        </select>
-        <select class="form-select form-select-sm" style="width:auto" @bind="_allHashType" @bind:after="LoadAllTransactions">
-            <option value="@Qubic.Services.Storage.TxHashType.All">All Types</option>
-            <option value="@Qubic.Services.Storage.TxHashType.User">User</option>
-            <option value="@Qubic.Services.Storage.TxHashType.System">System</option>
-        </select>
-        <input type="number" class="form-control form-control-sm" style="width:120px" placeholder="Min tick"
-               @bind="_allMinTick" @bind:event="oninput" />
-        <input type="number" class="form-control form-control-sm" style="width:120px" placeholder="Max tick"
-               @bind="_allMaxTick" @bind:event="oninput" />
-        <button class="btn btn-sm btn-primary" @onclick="LoadAllTransactions">Filter</button>
+    <div class="mb-2 small text-muted">
+        @if (_scope == Scope.Mine)
+        {
+            @TxTracker.Transactions.Count
+        }
+        else
+        {
+            @(rows.Count)@(WalletStorage.IsOpen ? $" / {WalletStorage.TransactionCount}" : "")
+        }
+        <span class="ms-1">@Loc["TH_UnifiedAll"].Value.ToLowerInvariant()</span>
     </div>
 
-    @if (_allTransactions == null || _allTransactions.Count == 0)
-    {
-        <div class="alert alert-info">No synced transactions yet. Sync will populate this view as transactions are fetched.</div>
-    }
-    else
-    {
-        <div class="table-responsive">
-            <table class="table table-sm table-hover">
-                <thead>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>@Loc["Common_Time"]</th>
+                    <th>@Loc["Common_Status"]</th>
+                    <th>@Loc["Common_Description"]</th>
+                    <th>@Loc["TH_UnifiedFrom"] / @Loc["TH_UnifiedTo"]</th>
+                    <th class="text-end">@Loc["Common_Amount"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in rows)
+                {
                     <tr>
-                        <th>Time</th>
-                        <th>Tick</th>
-                        <th>Tx Hash</th>
-                        <th>Source</th>
-                        <th>Destination</th>
-                        <th>Amount</th>
-                        <th>Sources</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var tx in _allTransactions)
-                    {
-                        <tr>
-                            <td class="small text-nowrap">@FormatTimestamp(tx.TimestampMs)</td>
-                            <td class="mono">@tx.Tick.ToString("N0")</td>
-                            <td><TxHashDisplay Hash="@tx.Hash" /></td>
-                            <td><AddressDisplay Address="@tx.Source" TruncateChars="6" /></td>
-                            <td><AddressDisplay Address="@tx.Destination" TruncateChars="6" /></td>
-                            <td class="mono">@long.Parse(tx.Amount).ToString("N0")</td>
-                            <td>
-                                @foreach (var src in tx.SyncedFrom.Split(',', StringSplitOptions.RemoveEmptyEntries))
-                                {
-                                    <span class="badge bg-info text-dark me-1">@src</span>
-                                }
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary" @onclick="() => ToggleAllDetails(tx.Hash)">
-                                    @(_allExpandedHash == tx.Hash ? "Hide" : "Details")
+                        <td class="small text-nowrap">
+                            @if (row.IsTracked)
+                            {
+                                @row.Tracked!.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                            }
+                            else
+                            {
+                                @FormatTimestamp(row.Stored!.TimestampMs)
+                            }
+                        </td>
+                        @{ var badge = BadgeFor(row); }
+                        <td><span class="badge @badge.Class">@badge.Text</span></td>
+                        <td style="max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap"
+                            title="@(row.IsTracked ? row.Tracked!.Description : row.Stored!.Hash)">
+                            @if (row.IsTracked)
+                            {
+                                @row.Tracked!.Description
+                            }
+                            else
+                            {
+                                <TxHashDisplay Hash="@row.Stored!.Hash" />
+                            }
+                        </td>
+                        <td>
+                            @if (row.IsTracked)
+                            {
+                                var isIn = row.Incoming;
+                                <span class="badge @(isIn ? "bg-success-subtle text-success-emphasis" : "bg-secondary-subtle text-secondary-emphasis") me-1">
+                                    <i class="bi @(isIn ? "bi-arrow-down-left" : "bi-arrow-up-right")"></i>
+                                    @(isIn ? Loc["Simple_CsvReceived"] : Loc["Simple_CsvSent"])
+                                </span>
+                                <AddressDisplay Address="@(isIn ? row.Tracked!.Source : row.Tracked!.Destination)" TruncateChars="6" />
+                            }
+                            else
+                            {
+                                <AddressDisplay Address="@row.Stored!.Source" TruncateChars="6" />
+                                <span class="mx-1 text-muted">→</span>
+                                <AddressDisplay Address="@row.Stored.Destination" TruncateChars="6" />
+                            }
+                        </td>
+                        <td class="mono text-end">
+                            @(row.IsTracked ? row.Tracked!.Amount.ToString("N0") : long.Parse(row.Stored!.Amount).ToString("N0"))
+                        </td>
+                        <td class="text-nowrap">
+                            @if (row.IsTracked)
+                            {
+                                <button class="btn btn-sm btn-outline-primary" title="@Loc["Common_Details"]" @onclick="() => ToggleDetails(row.Hash)">
+                                    @(_expandedHash == row.Hash ? Loc["Common_Hide"] : Loc["Common_Details"])
                                 </button>
+                                <button class="btn btn-sm btn-outline-danger ms-1" title="@Loc["Common_Remove"]" @onclick="() => TxTracker.Remove(row.Hash)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-outline-primary" title="@Loc["Common_Details"]" @onclick="() => ToggleAllDetails(row.Hash)">
+                                    @(_allExpandedHash == row.Hash ? Loc["Common_Hide"] : Loc["Common_Details"])
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                    @if (row.IsTracked && _expandedHash == row.Hash)
+                    {
+                        var tx = row.Tracked!;
+                        <tr>
+                            <td colspan="6">
+                                <div class="bg-body-secondary rounded p-3">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr>
+                                            <td class="text-muted" style="width:120px">Tx ID</td>
+                                            <td><TxHashDisplay Hash="@tx.Hash" ShowFull="true" /></td>
+                                        </tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedFrom"]</td><td><AddressDisplay Address="@tx.Source" /></td></tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedTo"]</td><td><AddressDisplay Address="@tx.Destination" /></td></tr>
+                                        <tr><td class="text-muted">@Loc["Common_Amount"]</td><td>@tx.Amount.ToString("N0") QU</td></tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedTick"]</td><td>@tx.TargetTick.ToString("N0")</td></tr>
+                                        <tr><td class="text-muted">@Loc["Common_Description"]</td><td>@tx.Description</td></tr>
+                                        <tr><td class="text-muted">@Loc["Common_Status"]</td><td>@tx.Status</td></tr>
+                                        @if (tx.MoneyFlew != null)
+                                        {
+                                            <tr><td class="text-muted">Money Flew</td><td>@tx.MoneyFlew</td></tr>
+                                        }
+                                        <tr><td class="text-muted">@Loc["Common_Created"]</td><td>@tx.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td></tr>
+                                        @if (tx.ResolvedUtc != null)
+                                        {
+                                            <tr><td class="text-muted">Resolved</td><td>@tx.ResolvedUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td></tr>
+                                        }
+                                        @if (!string.IsNullOrEmpty(tx.RawData))
+                                        {
+                                            <tr>
+                                                <td class="text-muted">Raw Data</td>
+                                                <td><textarea class="form-control form-control-sm mono" rows="3" readonly style="font-size:0.75em">@tx.RawData</textarea></td>
+                                            </tr>
+                                        }
+                                    </table>
+                                    @if (Seed.HasSeed)
+                                    {
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-primary" disabled="@(_repeating == tx.Hash)"
+                                                    @onclick="() => RepeatTransaction(tx)">
+                                                @(_repeating == tx.Hash ? "Repeating..." : "Repeat Transaction")
+                                            </button>
+                                            @if (_repeatResult == tx.Hash)
+                                            {
+                                                <span class="text-success small ms-2">New tx broadcast! <TxHashDisplay Hash="@_repeatNewHash" TruncateChars="20" /></span>
+                                            }
+                                            @if (_repeatError != null && _repeating != tx.Hash && _repeatErrorHash == tx.Hash)
+                                            {
+                                                <span class="text-danger small ms-2">@_repeatError</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
                             </td>
                         </tr>
-                        @if (_allExpandedHash == tx.Hash)
-                        {
-                            <tr>
-                                <td colspan="8">
-                                    <div class="bg-body-secondary rounded p-3">
-                                        <table class="table table-sm table-borderless mb-0">
-                                            <tr><td class="text-muted" style="width:120px">Tx Hash</td><td><TxHashDisplay Hash="@tx.Hash" ShowFull="true" /></td></tr>
-                                            <tr><td class="text-muted">Source</td><td><AddressDisplay Address="@tx.Source" ShowFull="true" /></td></tr>
-                                            <tr><td class="text-muted">Destination</td><td><AddressDisplay Address="@tx.Destination" ShowFull="true" /></td></tr>
-                                            <tr><td class="text-muted">Amount</td><td>@long.Parse(tx.Amount).ToString("N0") QU</td></tr>
-                                            <tr><td class="text-muted">Tick</td><td>@tx.Tick.ToString("N0")</td></tr>
-                                            @if (tx.TimestampMs.HasValue)
-                                            {
-                                                <tr><td class="text-muted">Timestamp</td><td>@DateTimeOffset.FromUnixTimeMilliseconds(tx.TimestampMs.Value).UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss") UTC</td></tr>
-                                            }
-                                            <tr><td class="text-muted">Input Type</td><td>@tx.InputType</td></tr>
-                                            @if (tx.InputSize > 0 && !string.IsNullOrEmpty(tx.InputData))
-                                            {
-                                                <tr><td class="text-muted">Input Size</td><td>@tx.InputSize</td></tr>
-                                            }
-                                            @if (tx.MoneyFlew.HasValue)
-                                            {
-                                                <tr><td class="text-muted">Money Flew</td><td>@tx.MoneyFlew</td></tr>
-                                            }
-                                            @if (tx.Success.HasValue)
-                                            {
-                                                <tr><td class="text-muted">Success</td><td>@tx.Success</td></tr>
-                                            }
-                                            <tr><td class="text-muted">Synced From</td><td>@tx.SyncedFrom</td></tr>
-                                            <tr><td class="text-muted">Synced At</td><td>@tx.SyncedAtUtc</td></tr>
-                                            @{ var rawHex = ReconstructRawHex(tx); }
-                                            @if (rawHex != null)
-                                            {
-                                                <tr>
-                                                    <td class="text-muted">Raw Data</td>
-                                                    <td><textarea class="form-control form-control-sm mono" rows="3" readonly style="font-size:0.75em">@rawHex</textarea></td>
-                                                </tr>
-                                            }
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
                     }
-                </tbody>
-            </table>
-        </div>
+                    @if (!row.IsTracked && _allExpandedHash == row.Hash)
+                    {
+                        var tx = row.Stored!;
+                        <tr>
+                            <td colspan="6">
+                                <div class="bg-body-secondary rounded p-3">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr><td class="text-muted" style="width:120px">Tx Hash</td><td><TxHashDisplay Hash="@tx.Hash" ShowFull="true" /></td></tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedFrom"]</td><td><AddressDisplay Address="@tx.Source" ShowFull="true" /></td></tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedTo"]</td><td><AddressDisplay Address="@tx.Destination" ShowFull="true" /></td></tr>
+                                        <tr><td class="text-muted">@Loc["Common_Amount"]</td><td>@long.Parse(tx.Amount).ToString("N0") QU</td></tr>
+                                        <tr><td class="text-muted">@Loc["TH_UnifiedTick"]</td><td>@tx.Tick.ToString("N0")</td></tr>
+                                        @if (tx.TimestampMs.HasValue)
+                                        {
+                                            <tr><td class="text-muted">@Loc["Common_Time"]</td><td>@DateTimeOffset.FromUnixTimeMilliseconds(tx.TimestampMs.Value).UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss") UTC</td></tr>
+                                        }
+                                        <tr><td class="text-muted">Input Type</td><td>@tx.InputType</td></tr>
+                                        @if (tx.InputSize > 0 && !string.IsNullOrEmpty(tx.InputData))
+                                        {
+                                            <tr><td class="text-muted">Input Size</td><td>@tx.InputSize</td></tr>
+                                        }
+                                        @if (tx.MoneyFlew.HasValue)
+                                        {
+                                            <tr><td class="text-muted">Money Flew</td><td>@tx.MoneyFlew</td></tr>
+                                        }
+                                        @if (tx.Success.HasValue)
+                                        {
+                                            <tr><td class="text-muted">Success</td><td>@tx.Success</td></tr>
+                                        }
+                                        <tr><td class="text-muted">Synced From</td><td>@tx.SyncedFrom</td></tr>
+                                        <tr><td class="text-muted">Synced At</td><td>@tx.SyncedAtUtc</td></tr>
+                                        @{ var rawHex = ReconstructRawHex(tx); }
+                                        @if (rawHex != null)
+                                        {
+                                            <tr>
+                                                <td class="text-muted">Raw Data</td>
+                                                <td><textarea class="form-control form-control-sm mono" rows="3" readonly style="font-size:0.75em">@rawHex</textarea></td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
 
+    @if (_scope == Scope.All && WalletStorage.IsOpen)
+    {
         <div class="d-flex gap-2 align-items-center">
             <button class="btn btn-sm btn-outline-secondary" disabled="@(_allOffset == 0)" @onclick="PrevPage">Prev</button>
             <span class="small text-muted">Page @(_allOffset / _allPageSize + 1)</span>
-            <button class="btn btn-sm btn-outline-secondary" disabled="@(_allTransactions.Count < _allPageSize)" @onclick="NextPage">Next</button>
+            <button class="btn btn-sm btn-outline-secondary" disabled="@(_allTransactions == null || _allTransactions.Count < _allPageSize)" @onclick="NextPage">Next</button>
         </div>
     }
 }
+
 
 <ConfirmModal Visible="_confirmClear"
              Title="@Loc["Common_ClearAll"]"
@@ -385,8 +380,15 @@ else
              OnCancel="() => _confirmClear = false" />
 
 @code {
-    private enum Tab { Tracked, All }
-    private Tab _activeTab = Tab.Tracked;
+    private enum Scope { All, Mine }
+    private Scope _scope = Scope.All;
+
+    /// <summary>One view model for the unified list: a broadcast we made
+    /// (live status, repeat/remove) or a synced row from the encrypted DB.</summary>
+    private sealed record UnifiedRow(string Hash, TrackedTransaction? Tracked, Qubic.Services.Storage.StoredTransaction? Stored, bool Incoming)
+    {
+        public bool IsTracked => Tracked != null;
+    }
     private bool _showSyncDetails;
     private bool _confirmClear;
 
@@ -448,7 +450,6 @@ else
 
     private void LoadAllTransactions()
     {
-        _activeTab = Tab.All;
         _allTransactions = WalletStorage.GetTransactions(new Qubic.Services.Storage.TransactionQuery
         {
             Direction = _allDirection,
@@ -458,6 +459,81 @@ else
             Offset = _allOffset,
             Limit = _allPageSize
         });
+    }
+
+    private void SetScope(Scope scope)
+    {
+        _scope = scope;
+        if (scope == Scope.All && WalletStorage.IsOpen && _allTransactions == null)
+            LoadAllTransactions();
+    }
+
+    /// <summary>
+    /// Builds the single list shown on the page. "My broadcasts" is the
+    /// tracker (live status). "All transactions" merges the synced DB rows
+    /// (paged) with broadcasts that are not yet in the DB, newest first —
+    /// so a just-sent transaction shows up immediately with its live status
+    /// instead of waiting for sync to pick it up.
+    /// </summary>
+    private List<UnifiedRow> BuildUnifiedRows()
+    {
+        if (_scope == Scope.Mine)
+        {
+            var mine = Seed.Identity?.ToString();
+            return TxTracker.Transactions
+                .OrderByDescending(t => t.CreatedUtc)
+                .Select(t => new UnifiedRow(t.Hash, t, null,
+                    mine != null && t.Destination == mine && t.Source != t.Destination))
+                .ToList();
+        }
+
+        var me = Seed.Identity?.ToString();
+        var rows = new List<UnifiedRow>();
+        var trackedHashes = new HashSet<string>();
+        foreach (var t in TxTracker.Transactions)
+        {
+            trackedHashes.Add(t.Hash);
+            rows.Add(new UnifiedRow(t.Hash, t, null,
+                me != null && t.Destination == me && t.Source != t.Destination));
+        }
+
+        if (WalletStorage.IsOpen && _allTransactions != null)
+        {
+            foreach (var s in _allTransactions)
+            {
+                if (trackedHashes.Contains(s.Hash)) continue; // broadcast row already present, with live status
+                rows.Add(new UnifiedRow(s.Hash, null, s,
+                    me != null && s.Destination == me && s.Source != s.Destination));
+            }
+        }
+
+        return rows
+            .OrderByDescending(r => r.IsTracked ? r.Tracked!.CreatedUtc : ResolvedTime(r.Stored!))
+            .ToList();
+    }
+
+    private static DateTimeOffset ResolvedTime(Qubic.Services.Storage.StoredTransaction s) =>
+        s.TimestampMs.HasValue
+            ? DateTimeOffset.FromUnixTimeMilliseconds(s.TimestampMs.Value)
+            : DateTimeOffset.MinValue;
+
+    /// <summary>Badge CSS class for a row's status (tracked = live, stored = success flag).</summary>
+    private (string Class, string Text) BadgeFor(UnifiedRow row)
+    {
+        if (row.IsTracked)
+        {
+            return row.Tracked!.Status switch
+            {
+                TrackedTxStatus.Pending => ("bg-warning text-dark", Loc["TH_St_Pending"].Value),
+                TrackedTxStatus.Confirmed => ("bg-success", Loc["TH_St_Confirmed"].Value),
+                TrackedTxStatus.Failed => ("bg-danger", Loc["TH_St_Failed"].Value),
+                _ => ("bg-secondary", "Unknown"),
+            };
+        }
+        var s = row.Stored!;
+        if (s.Success == true) return ("bg-success", Loc["TH_St_Confirmed"].Value);
+        if (s.Success == false) return ("bg-danger", Loc["TH_St_Failed"].Value);
+        return ("bg-secondary", Loc["TH_UnifiedPendingBadge"].Value);
     }
 
     private void PrevPage()
@@ -481,6 +557,43 @@ else
             var base64 = Convert.ToBase64String(bytes);
             var filename = $"qubic-tx-{DateTime.Now:yyyyMMdd-HHmmss}.json";
             await JS.InvokeVoidAsync("downloadFile", filename, "application/json", base64);
+            _exportMessage = string.Format(Loc["Fmt_Exported"], TxTracker.Transactions.Count, filename);
+        }
+        catch (Exception ex)
+        {
+            _exportMessage = Loc["Msg_ExportFailed"] + ex.Message;
+        }
+    }
+
+    /// <summary>Spreadsheet-friendly export of the tracked transactions (web-wallet parity).</summary>
+    private async Task ExportCsv()
+    {
+        try
+        {
+            static string Esc(string? s) => s == null ? ""
+                : (s.Contains(',') || s.Contains('"') || s.Contains('\n') ? '"' + s.Replace("\"", "\"\"") + '"' : s);
+            var me = Seed.Identity?.ToString();
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("Date,Direction,Counterparty,Amount,TargetTick,Status,Hash");
+            foreach (var tx in TxTracker.Transactions.OrderBy(t => t.CreatedUtc))
+            {
+                var isIn = me != null && tx.Destination == me && tx.Source != me;
+                var dir = isIn ? Loc["Simple_CsvReceived"].ToString() : Loc["Simple_CsvSent"].ToString();
+                var party = isIn ? string.Format(Loc["Simple_CsvFrom"], tx.Source)
+                                 : string.Format(Loc["Simple_CsvTo"], tx.Destination);
+                sb.AppendLine(string.Join(",",
+                    Esc(tx.CreatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")),
+                    Esc(dir),
+                    Esc(party),
+                    tx.Amount.ToString(),
+                    tx.TargetTick.ToString(),
+                    Esc(tx.Status.ToString()),
+                    Esc(tx.Hash)));
+            }
+            var bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
+            var base64 = Convert.ToBase64String(bytes);
+            var filename = $"qubic-transactions-{DateTime.Now:yyyyMMdd-HHmmss}.csv";
+            await JS.InvokeVoidAsync("downloadFile", filename, "text/csv", base64);
             _exportMessage = string.Format(Loc["Fmt_Exported"], TxTracker.Transactions.Count, filename);
         }
         catch (Exception ex)

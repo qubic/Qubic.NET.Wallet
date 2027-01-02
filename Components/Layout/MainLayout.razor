@@ -18,6 +18,7 @@
 @inject FileDialogService DialogService
 @inject IJSRuntime JS
 @inject Qubic.Services.Networks.NetworkSwitchService NetworkSwitch
+@inject Qubic.Services.Networks.NetworkProfileService Profiles
 @inject Qubic.Services.Networks.ChainResetService ChainReset
 @inject Qubic.Services.Networks.NetworkFingerprintService Fingerprint
 @inject Qubic.Services.Features.FeatureService Features
@@ -25,9 +26,11 @@
 @inject Qubic.WalletConnect.QubicWalletConnectService WalletConnectSvc
 @inject Qubic.Net.Wallet.LocalApi.LocalSigningEndpoint LocalEndpoint
 @inject Qubic.Net.Wallet.Services.TrackedTxReconciler Reconciler
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
-<div class="d-flex flex-column vh-100">
+@* Simple mode gets the web-wallet shell (fonts, colors, flat nav) via qb-mode-simple. *@
+<div class="d-flex flex-column vh-100 @(UiMode.IsSimple ? "qb-mode-simple" : "")">
     <nav class="qb-navbar">
         <a class="qb-logo" href="/">
             <img src="qubic-logo.svg" alt="Qubic" class="logo-dark" />
@@ -187,7 +190,7 @@
             <NetworkSwitcher />
             @if (TickMonitor.IsConnected)
             {
-                <button class="btn btn-sm btn-qb-danger" @onclick="Disconnect">
+                <button class="btn btn-sm btn-qb-danger" @onclick="Disconnect" title="@Loc["WC_Disconnect"]">
                     <i class="bi bi-power"></i>
                 </button>
                 <span class="badge-qb-success mono">E@(TickMonitor.Epoch) | T@(TickMonitor.Tick)</span>
@@ -230,7 +233,11 @@
         <main class="flex-grow-1 overflow-auto p-4">
             <ErrorBoundary @ref="_errorBoundary">
                 <ChildContent>
-                    @Body
+                    @* Keyed by active identity: switching the address in the header
+                       re-mounts the current page so it re-initializes for that address. *@
+                    <div @key="Seed.Identity?.ToString()" style="display:contents">
+                        @Body
+                    </div>
                 </ChildContent>
                 <ErrorContent>
                     <div class="d-flex flex-column align-items-center justify-content-center py-5">
@@ -247,6 +254,7 @@
     </div>
 </div>
 
+<FirstRunWizard OnChosen="OnFirstRunChosen" />
 <SigningReviewHost />
 <WalletConnectProposalHost />
 <TransactionProgressHost />
@@ -262,7 +270,7 @@
                 <div class="toast-body">
                     <i class="bi bi-check-circle-fill text-success me-2"></i>@string.Format(_reconciled == 1 ? Loc["TH_ReconciledCount"] : Loc["TH_ReconciledCountPlural"], _reconciled)
                 </div>
-                <button type="button" class="btn-close me-2 m-auto" aria-label="Close" @onclick="() => _dismissReconciled = true"></button>
+                <button type="button" class="btn-close me-2 m-auto" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="() => _dismissReconciled = true"></button>
             </div>
         </div>
     </div>
@@ -276,7 +284,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title"><i class="bi bi-shield-plus me-2"></i>@Loc["Shell_SaveSeedToVaultTitle"]</h6>
-                    <button type="button" class="btn-close" @onclick="CloseSaveToVault"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseSaveToVault"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
@@ -340,7 +348,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title"><i class="bi bi-shield-plus me-2"></i>@Loc["Shell_AddSeedToVaultTitle"]</h6>
-                    <button type="button" class="btn-close" @onclick="CloseAddToVault"></button>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="CloseAddToVault"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
@@ -389,6 +397,8 @@
     private VaultSwitchDialog? _switchDlg;
 
     private void OnVaultSwitched() => InvokeAsync(StateHasChanged);
+
+    private void OnFirstRunChosen() => InvokeAsync(StateHasChanged);
     private Dictionary<string, string> _vaultLabels = [];
     private int _vaultSelectVersion;
 
@@ -426,6 +436,7 @@
     {
         TickMonitor.OnTickChanged += OnTickChanged;
         Reconciler.OnReconciled += OnReconciled;
+        UiMode.OnModeChanged += OnModeChanged;
         TickDrift.OnDriftChanged += OnDriftChanged;
         Vault.OnVaultChanged += OnVaultChanged;
         AutoLock.OnAutoLockTriggered += OnAutoLockTriggered;
@@ -489,6 +500,23 @@
     {
         if (_disposed) return;
         InvokeAsync(() => { if (!_disposed) StateHasChanged(); });
+    }
+
+    private void OnModeChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(async () =>
+        {
+            if (_disposed) return;
+            // Simple mode is mainnet-only: silently return to Mainnet if a test/dev net is active.
+            try
+            {
+                if (UiMode.IsSimple && Profiles.Active is { } p && !p.IsMainnet)
+                    await NetworkSwitch.SwitchAsync("mainnet");
+            }
+            catch { /* best effort; switcher errors surface elsewhere */ }
+            StateHasChanged();
+        });
     }
 
     private void OnVaultChanged()
@@ -706,7 +734,13 @@
         var identity = e.Value?.ToString();
         if (identity == null) return;
         var entry = Vault.GetEntry(identity);
-        if (entry != null) ActivateVaultEntry(entry);
+        if (entry == null) return;
+        if (entry.Identity == Seed.Identity?.ToString()) return;
+        VaultActivation.Activate(entry);
+        // Re-mount the current page so address-bound state (balances, forms,
+        // pending input) re-initializes against the newly active address.
+        var uri = Nav.Uri;
+        Nav.NavigateTo(uri, replace: true);
     }
 
     private void ActivateVaultEntry(VaultEntry entry)
@@ -926,6 +960,7 @@
     {
         _disposed = true;
         TickMonitor.OnTickChanged -= OnTickChanged;
+        UiMode.OnModeChanged -= OnModeChanged;
         Reconciler.OnReconciled -= OnReconciled;
         TickDrift.OnDriftChanged -= OnDriftChanged;
         NetworkSwitch.OnSwitched -= OnNetworkSwitched;

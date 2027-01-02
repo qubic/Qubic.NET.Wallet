@@ -1,0 +1,123 @@
+@* ────────────────────────────────────────────────────────────────────
+   Quick receive dialog (Simple mode): QR code for one vault address
+   plus copy-address / copy-QR shortcuts. Reused from the Simple Home
+   cards. Address-only QR keeps it equivalent to the web wallet's
+   per-address receive dialog.
+   ──────────────────────────────────────────────────────────────────── *@
+@implements IDisposable
+@inject QubicBackendService Backend
+@inject IJSRuntime JS
+@inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
+
+@if (Visible)
+{
+    <div class="modal d-block" tabindex="-1" style="background:rgba(0,0,0,0.5)" @onclick="Close">
+        <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation>
+            <div class="modal-content">
+                <div class="modal-header card-header-accent">
+                    <h5 class="modal-title">@Title</h5>
+                    <button type="button" class="btn-close" aria-label="@Loc["Common_Close"]" title="@Loc["Common_Close"]" @onclick="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="small text-muted">@Loc["Simple_ReceiveInfo"]</p>
+                    <div class="qb-qr-box mx-auto mb-3">
+                        @if (_qrSvg != null)
+                        {
+                            @((MarkupString)_qrSvg)
+                        }
+                    </div>
+                    <div class="mono small text-break user-select-all mb-3">@Identity</div>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <button class="btn btn-sm btn-qb-primary" @onclick="CopyAddress">
+                            <i class="bi @(_copied ? "bi-check-lg" : "bi-clipboard") me-1"></i>
+                            @(_copied ? Loc["Common_Copied"] : Loc["Receive_CopyAddress"])
+                        </button>
+                        @if (_qrCopied)
+                        {
+                            <span class="btn btn-sm btn-qb-ghost"><i class="bi bi-check-lg text-success me-1"></i>@Loc["Common_Copied"]</span>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-qb-ghost" @onclick="CopyQr">
+                                <i class="bi bi-image me-1"></i>@Loc["Receive_CopyQr"]
+                            </button>
+                        }
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" @onclick="Close">@Loc["Common_Close"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Visible { get; set; }
+    /// <summary>Address to receive on. Empty QR until set.</summary>
+    [Parameter] public string? Identity { get; set; }
+    /// <summary>Dialog title, e.g. "Receive on Savings".</summary>
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private bool _copied;
+    private bool _qrCopied;
+    private string? _qrSvg;
+
+    protected override void OnParametersSet()
+    {
+        _qrSvg = string.IsNullOrEmpty(Identity) ? null : BuildQr(Identity);
+        if (!Visible) { _copied = false; _qrCopied = false; }
+    }
+
+    private static string BuildQr(string identity)
+    {
+        var gen = new QRCoder.QRCodeGenerator();
+        var data = gen.CreateQrCode(identity, QRCoder.QRCodeGenerator.ECCLevel.M);
+        return new QRCoder.SvgQRCode(data).GetGraphic(5, "#000000", "#ffffff", true, QRCoder.SvgQRCode.SizingMode.ViewBoxAttribute);
+    }
+
+    private async Task CopyAddress()
+    {
+        if (string.IsNullOrEmpty(Identity)) return;
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", Identity);
+        _copied = true;
+    }
+
+    private async Task CopyQr()
+    {
+        if (_qrSvg == null || string.IsNullOrEmpty(Identity)) return;
+        try
+        {
+            await JS.InvokeVoidAsync("eval", $@"
+                (function() {{
+                    var el = document.querySelector('.qb-qr-box svg');
+                    if (!el) return;
+                    var xml = new XMLSerializer().serializeToString(el);
+                    var svg64 = btoa(unescape(encodeURIComponent(xml)));
+                    var img = new Image();
+                    img.onload = function() {{
+                        var canvas = document.createElement('canvas');
+                        canvas.width = img.width; canvas.height = img.height;
+                        canvas.getContext('2d').drawImage(img, 0, 0);
+                        canvas.toBlob(function(blob) {{
+                            if (!blob) return;
+                            navigator.clipboard.write([new ClipboardItem({{ 'image/png': blob }})]);
+                        }});
+                    }};
+                    img.src = 'data:image/svg+xml;base64,' + svg64;
+                }})();
+            ");
+            _qrCopied = true;
+        }
+        catch
+        {
+            // Clipboard image write can be unavailable (permissions/insecure context);
+            // the address copy button is always there as a fallback.
+        }
+    }
+
+    private async Task Close() => await OnClose.InvokeAsync();
+
+    public void Dispose() { }
+}

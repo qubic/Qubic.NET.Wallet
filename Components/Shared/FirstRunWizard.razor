@@ -1,0 +1,53 @@
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
+@inject Qubic.Services.Features.FeatureService Features
+@inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
+
+@if (Visible)
+{
+    <div class="qb-wizard-backdrop">
+        <div class="qb-wizard card">
+            <div class="card-body">
+                <h4 class="mb-1">@Loc["UiMode_WizardTitle"]</h4>
+                <p class="text-muted small mb-3">@Loc["UiMode_WizardQuestion"]</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100" @onclick="@(e => Choose(Qubic.Net.Wallet.Services.UiMode.Simple))">
+                            <i class="bi bi-sun qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_SimpleTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_SimpleDesc"]</p>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100" @onclick="@(e => Choose(Qubic.Net.Wallet.Services.UiMode.Advanced))">
+                            <i class="bi bi-binoculars qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_AdvancedTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_AdvancedDesc"]</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>True when the user has not picked a mode yet (first start).</summary>
+    private bool Visible => UiMode.IsFirstRun;
+
+    /// <summary>Raised after a mode was chosen, so hosts can refresh layout immediately.</summary>
+    [Parameter] public EventCallback OnChosen { get; set; }
+
+    private async Task Choose(Qubic.Net.Wallet.Services.UiMode mode)
+    {
+        if (!Visible) return;
+        UiMode.SetMode(mode);
+        if (mode == Qubic.Net.Wallet.Services.UiMode.Simple)
+        {
+            // Simple mode needs no opt-in review: keep the library defaults for optional
+            // features and mark the set reviewed, so the heavy dialog never pops up later.
+            Features.CompleteReview(Qubic.Services.Features.FeatureService.All.ToDictionary(
+                f => f.Feature, f => Features.IsEnabled(f.Feature)));
+        }
+        await OnChosen.InvokeAsync();
+    }
+}

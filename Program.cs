@@ -150,6 +150,8 @@ class Program
         services.AddLocalization(o => o.ResourcesPath = "Resources");
         services.AddSingleton<Qubic.Net.Wallet.Localization.LanguageService>();
         services.AddSingleton<Qubic.Net.Wallet.Services.AppRestartService>();
+        services.AddSingleton<Qubic.Net.Wallet.Services.UiModeService>();
+        services.AddSingleton<Qubic.Net.Wallet.Services.UiResetService>();
         services.AddSingleton<Qubic.Net.Wallet.Services.ModuleVisibilityService>();
     }
 
@@ -237,6 +239,11 @@ class Program
             {
                 context.Response.StatusCode = 403;
                 context.Response.ContentType = "text/plain";
+                // Never let a browser cache the 403: a cached "Access denied" for a CSS/font
+                // URL breaks styling after the user later authenticates (seen via tunnels).
+                context.Response.Headers.CacheControl = "no-store, no-cache, must-revalidate";
+                context.Response.Headers.Pragma = "no-cache";
+                context.Response.Headers.Expires = "0";
                 await context.Response.WriteAsync("Access denied. Open the app from the URL shown in the console.");
                 return;
             }

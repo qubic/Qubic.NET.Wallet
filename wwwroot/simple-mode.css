@@ -1,0 +1,462 @@
+/* ── Simple mode: web-wallet visual parity ──
+   Values mined from the web wallet's shipped bundle (styles.css + main.js, AGPL —
+   only numeric tokens reused, no CSS copied): bg #101820, panels/dialogs #192531
+   with #222930 borders, card #151E27 r12, hover #222E39, accent #1BDEF5 (filled =
+   black text, outlined = cyan label), gold #CDA747, nav active row #494F55,
+   icons 20px, Space Grotesk, muted = white at 60%. */
+
+/* Icon font (Material Icons, Apache 2.0) so Simple-mode glyphs match the web wallet. */
+@font-face {
+    font-family: "Material Icons";
+    src: url("fonts/MaterialIcons-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+.qb-mode-simple .mi {
+    font-family: "Material Icons";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+    vertical-align: middle;
+}
+
+/* Web-wallet palette, applied ONLY inside the Simple shell (Advanced mode untouched). */
+.qb-mode-simple {
+    --ww-bg: #101820;
+    --ww-bg-card: #151E27;
+    --ww-bg-raised: #192531;
+    --ww-bg-hover: #222E39;
+    --ww-accent: #1BDEF5;
+    --ww-accent-dim: rgba(27, 222, 245, 0.12);
+    --ww-gold: #CDA747;
+    --ww-text: #ffffff;
+    --ww-text-muted: rgba(255, 255, 255, 0.6);
+    --ww-text-faint: rgba(255, 255, 255, 0.4);
+    --ww-border: #222930;
+    --ww-nav-active: #494F55;
+
+    background: var(--ww-bg);
+    color: var(--ww-text);
+}
+
+/* ── Shell: navbar / sidebar / content share one seamless background ── */
+.qb-mode-simple .qb-navbar {
+    background: var(--ww-bg);
+    border-bottom: 1px solid #222930;
+    min-height: 64px;
+}
+
+.qb-mode-simple .qb-navbar .qb-logo,
+.qb-mode-simple .qb-navbar .qb-controls {
+    color: var(--ww-text);
+}
+
+/* Web-wallet buttons: filled = cyan + black text; outlined = cyan label + border. */
+.qb-mode-simple .btn-qb-primary {
+    background: var(--ww-accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.qb-mode-simple .btn-qb-primary:hover {
+    background: #3ce4f7;
+    color: #000;
+}
+
+.qb-mode-simple .btn-qb-secondary {
+    background: transparent;
+    color: var(--ww-accent);
+    border: 1px solid rgba(27, 222, 245, 0.4);
+    border-radius: 4px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.qb-mode-simple .btn-qb-secondary:hover {
+    background: var(--ww-accent-dim);
+    color: var(--ww-accent);
+    border-color: var(--ww-accent);
+}
+
+/* Raw Bootstrap button classes used inside pages → web-wallet palette.
+   (Pages written before the restyle emit btn-primary/btn-secondary/btn-danger;
+   unstyled they fall through to the legacy gold theme.) */
+.qb-mode-simple .btn-primary {
+    background: var(--ww-accent);
+    border-color: var(--ww-accent);
+    color: #000;
+}
+
+.qb-mode-simple .btn-primary:hover,
+.qb-mode-simple .btn-primary:focus {
+    background: #3ce4f7;
+    border-color: #3ce4f7;
+    color: #000;
+}
+
+.qb-mode-simple .btn-outline-primary {
+    background: transparent;
+    border-color: rgba(27, 222, 245, 0.4);
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .btn-outline-primary:hover,
+.qb-mode-simple .btn-outline-primary:focus {
+    background: var(--ww-accent-dim);
+    border-color: var(--ww-accent);
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .btn-secondary:hover,
+.qb-mode-simple .btn-secondary:focus {
+    background: var(--ww-bg-hover);
+    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .btn-danger {
+    background: #F44336;
+    border-color: #F44336;
+    color: #fff;
+}
+
+.qb-mode-simple .btn-danger:hover {
+    background: #ff5b4f;
+    border-color: #ff5b4f;
+    color: #fff;
+}
+
+.qb-mode-simple .qb-navbar .btn-qb-ghost,
+.qb-mode-simple .btn-qb-ghost {
+    color: var(--ww-text-muted);
+    border: none;
+    border-radius: 4px;
+}
+
+.qb-mode-simple .qb-navbar .btn-qb-ghost:hover,
+.qb-mode-simple .btn-qb-ghost:hover {
+    color: var(--ww-text);
+    background: var(--ww-bg-hover);
+}
+
+/* Inputs & selects → web-wallet filled text fields (container #222e39, cyan focus) */
+.qb-mode-simple .form-control,
+.qb-mode-simple .form-select {
+    background-color: #222E39;
+    border: 1px solid transparent;
+    color: var(--ww-text);
+    border-radius: 4px;
+    font-family: "Space Grotesk", sans-serif;
+    min-height: 36px;
+    padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+}
+
+/* Restore the dropdown caret: app.css's .qb-navbar .form-select uses the
+   background shorthand (!important), which wipes Bootstrap's caret image.
+   Re-declare it, recolored for the dark surface. */
+.qb-mode-simple select.form-select,
+.qb-mode-simple .qb-navbar .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right .75rem center !important;
+    background-size: 16px 12px !important;
+}
+
+.qb-mode-simple .form-control::placeholder {
+    color: var(--ww-text-muted);
+    opacity: 1;
+}
+
+.qb-mode-simple .form-control:focus,
+.qb-mode-simple .form-select:focus {
+    background-color: #222E39;
+    border-color: var(--ww-accent);
+    box-shadow: none;
+    color: var(--ww-text);
+    outline: none;
+}
+
+.qb-mode-simple .form-control:disabled,
+.qb-mode-simple .form-select:disabled {
+    background-color: #1E2935;
+    color: var(--ww-text-muted);
+}
+
+/* Address table view (web-wallet mat-table look) */
+.qb-mode-simple .qb-simple-tablecard {
+    background: var(--ww-bg-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 1px 1px 1px 0px rgba(63, 62, 62, 1);
+}
+
+.qb-mode-simple .qb-simple-table {
+    color: var(--ww-text);
+    font-family: "Space Grotesk", sans-serif;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ww-text);
+}
+
+.qb-mode-simple .qb-simple-table thead th {
+    color: var(--ww-text-muted);
+    font-weight: 500;
+    font-size: 0.85em;
+    border-bottom: 1px solid #222930;
+    padding: 0.75rem 1rem;
+}
+
+.qb-mode-simple .qb-simple-table td {
+    border-bottom: 1px solid rgba(34, 41, 48, 0.6);
+    padding: 0.75rem 1rem;
+}
+
+.qb-mode-simple .qb-simple-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.qb-mode-simple .qb-simple-table tbody tr.row-active td {
+    background: rgba(27, 222, 245, 0.05);
+}
+
+/* Badges → web-wallet raised chips */
+.qb-mode-simple .badge-qb-cyan {
+    background: var(--ww-bg-raised);
+    color: var(--ww-text);
+    border-radius: 4px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.qb-mode-simple .badge-qb-gold {
+    background: rgba(205, 167, 71, 0.2);
+    color: var(--ww-gold);
+    border-radius: 4px;
+}
+
+.qb-mode-simple .badge-qb-success,
+.qb-mode-simple .badge-qb-warning,
+.qb-mode-simple .badge-qb-danger {
+    border-radius: 4px;
+}
+
+.qb-mode-simple .badge-qb-success {
+    background: rgba(74, 222, 128, 0.15);
+}
+
+.qb-mode-simple .qb-divider {
+    background: var(--ww-border);
+}
+
+/* ── Sidebar: flat full-width nav rows, 250px, active = grey bar + cyan text ── */
+.qb-mode-simple .qb-sidebar {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    background: var(--ww-bg);
+    border-right: none;
+    padding: 0.5rem 0;
+}
+
+.qb-mode-simple .qb-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 0;
+    color: var(--ww-text);
+    font-size: 16px;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.qb-mode-simple .qb-sidebar .nav-link:hover {
+    background: var(--ww-bg-hover);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .qb-sidebar .nav-link.active {
+    background: var(--ww-nav-active);
+    color: var(--ww-accent);
+    font-weight: 500;
+}
+
+.qb-mode-simple .qb-sidebar .nav-link i,
+.qb-mode-simple .qb-sidebar .nav-link .mi {
+    color: var(--ww-text-muted);
+    font-size: 22px;
+}
+
+.qb-mode-simple .qb-sidebar .nav-link:hover i,
+.qb-mode-simple .qb-sidebar .nav-link:hover .mi,
+.qb-mode-simple .qb-sidebar .nav-link.active i,
+.qb-mode-simple .qb-sidebar .nav-link.active .mi {
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .qb-sidebar .nav-section-header {
+    border-color: var(--ww-border);
+}
+
+.qb-mode-simple .qb-sidebar .nav-section-label {
+    color: var(--ww-text-muted);
+}
+
+.qb-mode-simple .qb-sidebar-version {
+    color: var(--ww-text-faint);
+    border-color: var(--ww-border);
+}
+
+/* ── Content area ── */
+.qb-mode-simple main {
+    background: var(--ww-bg);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .qb-seed-bar {
+    background: var(--ww-bg);
+    border-color: var(--ww-border);
+    color: var(--ww-gold);
+}
+
+/* ── Cards & tiles: #151E27, radius 12, 1px offset shadow, no visible border ── */
+.qb-mode-simple .card,
+.qb-mode-simple .modal-content {
+    background: var(--ww-bg-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 1px 1px 1px 0 rgba(63, 62, 62, 0.6);
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .card-header {
+    background: transparent;
+    border-color: var(--ww-border);
+    color: var(--ww-text);
+}
+
+/* ── Simple page widgets ── */
+.qb-mode-simple .qb-simple-total {
+    color: var(--ww-text);
+}
+
+.qb-mode-simple .qb-simple-card {
+    background: var(--ww-bg-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 1px 1px 1px 0 rgba(63, 62, 62, 0.6);
+}
+
+.qb-mode-simple .qb-simple-card.is-active {
+    border: 1px solid var(--ww-accent);
+    box-shadow: none;
+}
+
+.qb-mode-simple .qb-simple-card-id {
+    color: var(--ww-text-muted);
+    font-family: "Fira Code", monospace;
+}
+
+.qb-mode-simple .qb-simple-card-idrow {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.qb-mode-simple .qb-simple-card-idrow .qb-simple-card-id {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.qb-mode-simple .qb-simple-card-id:hover {
+    color: var(--ww-accent);
+}
+
+.qb-mode-simple .qb-simple-badge {
+    background: var(--ww-accent-dim);
+    color: var(--ww-accent);
+    border-radius: 4px;
+}
+
+.qb-mode-simple .qb-simple-addcard {
+    background: transparent;
+    border: 1px dashed var(--ww-text-faint);
+    border-radius: 12px;
+    color: var(--ww-text-muted);
+}
+
+.qb-mode-simple .qb-simple-addcard:hover {
+    border-color: var(--ww-accent);
+    color: var(--ww-text);
+    background: var(--ww-accent-dim);
+}
+
+.qb-mode-simple .qb-simple-tile {
+    background: var(--ww-bg-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 1px 1px 1px 0 rgba(63, 62, 62, 0.6);
+    color: var(--ww-text);
+    text-align: left;
+}
+
+.qb-mode-simple .qb-simple-tile:hover {
+    background: var(--ww-bg-hover);
+}
+
+.qb-mode-simple .qb-simple-tx {
+    border-color: var(--ww-border);
+}
+
+.qb-mode-simple .qb-simple-tx-amount {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+/* Explorer glyph next to the identity (web wallet has one on every card). */
+.qb-mode-simple .qb-simple-explore {
+    color: var(--ww-text-muted);
+    background: none;
+    border: none;
+    padding: 0 0.15rem;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.qb-mode-simple .qb-simple-explore:hover {
+    color: var(--ww-accent);
+}
+
+/* Text helpers inside Simple mode */
+.qb-mode-simple .text-muted {
+    color: var(--ww-text-muted) !important;
+}
+
+.qb-mode-simple h4, .qb-mode-simple h5, .qb-mode-simple h6 {
+    font-family: "Space Grotesk", sans-serif;
+    color: var(--ww-text);
+}
+
+.qb-mode-simple a {
+    color: var(--ww-accent);
+}

@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>在菜单中显示更多页面</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>欢迎使用 Qubic 钱包</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>您想如何使用钱包？您可以随时在设置中更改。</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>简洁</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>核心功能：发送、接收和查看余额。</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>全部功能：交易、治理、开发者工具和所有选项。</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>简洁模式仅显示核心功能。高级模式显示所有功能。</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>执行时间自动处理，无需了解 tick。</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>显示全部</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>语言</value>
   </data>
@@ -103,8 +142,20 @@
   <data name="Common_Clear" xml:space="preserve">
     <value>清除</value>
   </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>关闭</value>
+  </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>重新连接</value>
   </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>保险库</value>
@@ -615,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>金额</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>移除</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>加载</value>
@@ -1161,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>连接中…</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>交易记录</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>统一列表：您的转账广播与完整同步历史显示在同一处。</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>所有交易</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>我的转账</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>广播中</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>暂无同步交易。您发出的转账会显示在此处；完整历史记录将随同步逐步出现。</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>没有符合当前筛选条件的交易。</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>来自</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>交易历史</value>
@@ -1951,9 +2029,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>交易</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>标签</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>数据</value>
   </data>
@@ -1980,12 +2055,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>除非在此启用，否则可选功能处于关闭状态。关闭的功能完全不运行。</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>刷新标签</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>从远程注册表加载标签</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>自动重发失败的交易</value>
@@ -3586,5 +3655,131 @@
   </data>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>目标身份无效。</value>
+  </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>总余额</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>隐藏余额</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>显示余额</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>您的地址</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>添加地址</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>在同一保险库中生成附加地址。</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>新地址的标签</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>添加地址</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>地址 {0} 已添加到保险库，现已激活。</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>无法添加地址：{0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>快速操作</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>在浏览器中查看</value>
+  </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>显示表格</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>显示卡片</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>{0} 的资产</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>查看资产</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>打开资产页面</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>无法加载资产：{0}</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>查看全部活动</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>在高级模式下显示详情</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>在 {0} 接收</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>从 {0} 发送</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>分享此二维码或地址即可接收 QU。分享是安全的——它不能用于花钱。</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>此地址发送和接收的所有内容。</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>导出 CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>已接收</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>返回总览</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>钱包设置</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>核心设置。其余都在高级模式中。</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>高级设置</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>管理地址</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>重命名、查看并切换您的地址。</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>无法加载余额，请检查网络连接。</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>新地址</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>网络、功能、数据导入/导出及其它所有选项。</value>
   </data>
 </root>

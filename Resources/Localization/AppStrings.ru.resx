@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Настройки</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Ещё</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>Показать больше страниц в меню</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>Добро пожаловать в Qubic Wallet</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>Как вы хотите использовать кошелёк? Это можно изменить в любой момент в настройках.</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>Простой</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>Главное: отправка, получение и просмотр баланса.</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>Расширенный</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>Всё: торговля, управление, инструменты разработчика и все параметры.</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>Простой режим показывает только главное. Расширенный режим — все функции.</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>Время выполнения определяется автоматически — знания о тиках не требуется.</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>Показать все</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>Язык</value>
   </data>
@@ -103,8 +142,20 @@
   <data name="Common_Clear" xml:space="preserve">
     <value>Очистить</value>
   </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Подробнее</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Закрыть</value>
+  </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>Переподключить</value>
   </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>Хранилище</value>
@@ -615,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Сумма</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Удалить</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Загрузить</value>
@@ -1161,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Подключение...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>История транзакций</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>Один список: ваши отправления отображаются вместе с полной синхронизированной историей.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>Все транзакции</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>Мои отправления</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>отправляется</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>Синхронизированных транзакций пока нет. Ваши отправления отслеживаются здесь; полная история появится по мере синхронизации.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>Нет транзакций, соответствующих текущим фильтрам.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>Кому</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>От</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Тик</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>История транзакций</value>
@@ -1951,9 +2029,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>Транзакции</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>Метки</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>Данные</value>
   </data>
@@ -1980,12 +2055,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>Дополнительные функции выключены, пока не включены здесь. Выключенные функции не работают вовсе.</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>Обновить метки</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>Загружать метки из удалённого реестра</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>Автоматически повторять неудавшиеся транзакции</value>
@@ -3586,5 +3655,131 @@
   </data>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Недопустимый идентификатор назначения.</value>
+  </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Общий баланс</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Скрыть балансы</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Показать балансы</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Ваши адреса</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Добавить адрес</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Создать дополнительный адрес в том же хранилище.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Метка нового адреса</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Добавить адрес</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>Адрес {0} добавлен в хранилище. Сейчас он активен.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Не удалось добавить адрес: {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Быстрые действия</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Последняя активность</value>
+  </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>Открыть в обозревателе</value>
+  </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Показать таблицу</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Показать карточки</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Баланс</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Активы {0}</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>Показать активы</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Открыть страницу активов</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить активы: {0}</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>Вся активность</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Показать подробности в расширенном режиме</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Получить на {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Отправить с {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Поделитесь этим кодом или адресом, чтобы получить QU. Это безопасно — потратить с его помощью невозможно.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Всё, что этот адрес отправил и получил.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Экспорт CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Отправлено</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Получено</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>Кому</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>От</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Назад к обзору</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Настройки кошелька</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>Главное. Всё остальное — в расширенном режиме.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Расширенные настройки</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Управление адресами</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Переименовывайте, просматривайте и переключайте адреса.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Не удалось загрузить балансы. Проверьте соединение.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>Новый адрес</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Сети, функции, импорт/экспорт данных и все остальные параметры.</value>
   </data>
 </root>

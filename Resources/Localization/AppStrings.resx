@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>Show more pages in the menu</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>Welcome to Qubic Wallet</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>How do you want to use the wallet? You can change this anytime in Settings.</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>The essentials: send, receive and follow your balance.</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>Everything: trading, governance, dev tools and all options.</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>Simple shows only the essentials. Advanced shows every feature.</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>Timing is handled automatically — no tick knowledge needed.</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>Show all</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>Language</value>
   </data>
@@ -103,8 +142,20 @@
   <data name="Common_Clear" xml:space="preserve">
     <value>Clear</value>
   </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Close</value>
+  </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>Reconnect</value>
   </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>Vault</value>
@@ -615,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Amount</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Remove</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Load</value>
@@ -1161,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Connecting...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>Transaction History</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>One list: your broadcasts live here alongside your full synced history.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>All transactions</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>My broadcasts</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>broadcasting</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>No synced transactions yet. Broadcasts you make are tracked here; your full history appears as sync collects it.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>No transactions match the current filters.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>Transaction History</value>
@@ -1951,9 +2029,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>Transactions</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>Labels</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>Data</value>
   </data>
@@ -1980,12 +2055,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>Optional features are off unless enabled here. Features that are off do not run at all.</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>Refresh Labels</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>Load labels from remote registry</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>Auto-Resend Failed Transactions</value>
@@ -3586,5 +3655,131 @@ Fee: 100 QU</value>
   </data>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Invalid destination identity.</value>
+  </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Total balance</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Hide balances</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Show balances</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Your addresses</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Add address</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Generate an additional address inside the same vault.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Label for the new address</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Add address</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>Address {0} added to your vault. It is now active.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Could not add the address: {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>View on explorer</value>
+  </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Show table</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Show cards</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Assets of {0}</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>Show assets</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Open assets page</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Assets could not be loaded: {0}</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>View all activity</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Show details in Advanced mode</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Receive on {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Send from {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Share this code or address to receive QU. It is safe to share — it never allows spending.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Everything this address sent and received.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Back to overview</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Wallet settings</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>The essentials. Everything else lives in Advanced mode.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Advanced settings</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Manage addresses</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Rename, review and switch between your addresses.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Could not load balances. Check your connection.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>New address</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Networks, features, data import/export and every other option.</value>
   </data>
 </root>

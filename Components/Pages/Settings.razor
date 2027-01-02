@@ -11,9 +11,72 @@
 @inject NavigationManager Nav
 @inject Qubic.Net.Wallet.Localization.LanguageService Language
 @inject Qubic.Net.Wallet.Services.AppRestartService AppRestart
+@inject Qubic.Net.Wallet.Services.UiModeService UiMode
 @inject Microsoft.Extensions.Localization.IStringLocalizer<AppStrings> Loc
 
 <h4>@Loc["ST_Title"]</h4>
+
+@if (UiMode.IsSimple && !_showAdvancedInSimple)
+{
+    @* ── SIMPLE: essentials only — no tab wall; everything else lives in Advanced ── *@
+    <p class="text-muted">@Loc["Simple_SettingsIntro"]</p>
+    <div class="row"><div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-translate me-1"></i>@Loc["Language_Title"]</div>
+            <div class="card-body">
+                <label class="form-label small">@Loc["Language_Label"]</label>
+                <select class="form-select" value="@Language.CurrentCode" @onchange="OnLanguageChanged">
+                    @foreach (var lang in Qubic.Net.Wallet.Localization.LanguageService.Supported)
+                    {
+                        <option value="@lang.Code">@lang.NativeName@(lang.Code == "en" ? "" : $" ({lang.EnglishName})")</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-columns-gap me-1"></i>@Loc["ST_UiMode"]</div>
+            <div class="card-body">
+                <p class="small text-muted mb-2">@Loc["ST_UiModeHelp"]</p>
+                <div class="row g-2">
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 qb-mode-active"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Simple))">
+                            <i class="bi bi-sun qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_SimpleTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_SimpleDesc"]</p>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Advanced))">
+                            <i class="bi bi-binoculars qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_AdvancedTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_AdvancedDesc"]</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (_activeTab != "advanced")
+        {
+        <a class="btn btn-outline-secondary w-100 mb-3" href="/accounts">
+            <i class="bi bi-wallet2 me-1"></i>@Loc["Simple_ManageAddresses"]
+        </a>
+
+        <a class="qb-simple-tile w-100 text-start" href="/settings?tab=advanced">
+            <i class="bi bi-hdd-network qb-simple-tile-icon"></i>
+            <span>
+                <span class="qb-simple-tile-title d-block">@Loc["Simple_OpenAdvanced"]</span>
+                <span class="qb-simple-tile-desc d-block">@Loc["Simple_OpenAdvancedDesc"]</span>
+            </span>
+        </a>
+        }
+    </div></div>
+}
+else
+{
 <p class="text-muted">@Loc["ST_Subtitle"]</p>
 
 <ul class="nav nav-tabs mb-3">
@@ -32,10 +95,6 @@
     <li class="nav-item">
         <a class="nav-link @(_activeTab == "transactions" ? "active" : "")" href="" @onclick="@(() => SetTab("transactions"))" @onclick:preventDefault>
             <i class="bi bi-arrow-left-right me-1"></i>@Loc["ST_Tab_Transactions"]</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link @(_activeTab == "labels" ? "active" : "")" href="" @onclick="@(() => SetTab("labels"))" @onclick:preventDefault>
-            <i class="bi bi-tags me-1"></i>@Loc["ST_Tab_Labels"]</a>
     </li>
     <li class="nav-item">
         <a class="nav-link @(_activeTab == "data" ? "active" : "")" href="" @onclick="@(() => SetTab("data"))" @onclick:preventDefault>
@@ -57,6 +116,31 @@
                         <option value="@lang.Code">@lang.NativeName@(lang.Code == "en" ? "" : $" ({lang.EnglishName})")</option>
                     }
                 </select>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-columns-gap me-1"></i>@Loc["ST_UiMode"]</div>
+            <div class="card-body">
+                <p class="small text-muted mb-2">@Loc["ST_UiModeHelp"]</p>
+                <div class="row g-2">
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 @(UiMode.IsSimple ? "qb-mode-active" : "")"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Simple))">
+                            <i class="bi bi-sun qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_SimpleTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_SimpleDesc"]</p>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="qb-mode-card w-100 h-100 @(!UiMode.IsSimple ? "qb-mode-active" : "")"
+                                @onclick="@(() => SetUiMode(Qubic.Net.Wallet.Services.UiMode.Advanced))">
+                            <i class="bi bi-binoculars qb-mode-icon"></i>
+                            <h6 class="mb-1">@Loc["UiMode_AdvancedTitle"]</h6>
+                            <p class="small text-muted mb-0">@Loc["UiMode_AdvancedDesc"]</p>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -128,45 +212,6 @@ else if (_activeTab == "transactions")
                        value="@Cfg.AutoResendMaxRetries"
                        @onchange="e => Cfg.AutoResendMaxRetries = int.TryParse(e.Value?.ToString(), out var v) ? v : 3" />
             </div>
-        }
-    </div></div>
-}
-else if (_activeTab == "labels")
-{
-    <div class="row"><div class="col-md-6">
-        <div class="mb-3">
-            <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="remoteLabels"
-                       checked="@Features.IsEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels)"
-                       @onchange="OnRemoteLabelsToggled" />
-                <label class="form-check-label" for="remoteLabels">
-                    @Loc["ST_RemoteLabels"]
-                </label>
-            </div>
-            <div class="form-text">
-                Fetches known address labels from <code>static.qubic.org</code> on startup.
-                Only used on networks with the Mainnet data bundle enabled.
-            </div>
-        </div>
-
-        @if (Cfg.RemoteLabelsEnabled)
-        {
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <button class="btn btn-outline-primary btn-sm" @onclick="RefreshLabels" disabled="@StaticData.IsLoading">
-                    <i class="bi bi-arrow-clockwise me-1"></i>@(StaticData.IsLoading ? Loc["Common_Loading"] : Loc["ST_RefreshLabels"])
-                </button>
-                @if (StaticData.LastFetched != null)
-                {
-                    <span class="text-muted small">
-                        @Labels.RemoteLabelCount labels at @StaticData.LastFetched.Value.ToString("HH:mm:ss")
-                    </span>
-                }
-            </div>
-
-            @if (StaticData.LastError != null)
-            {
-                <div class="alert alert-danger small py-1 mb-0">@StaticData.LastError</div>
-            }
         }
     </div></div>
 }
@@ -252,12 +297,21 @@ else if (_activeTab == "data")
         }
     </div></div>
 }
+}
 
 @code {
     private string _theme = "light";
     private string _activeTab = "general";
+    private bool _showAdvancedInSimple;
 
     private void SetTab(string tab) => _activeTab = tab;
+
+    private void SetUiMode(Qubic.Net.Wallet.Services.UiMode mode)
+    {
+        if (UiMode.Current == mode) return;
+        UiMode.SetMode(mode);
+        StateHasChanged();
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -291,15 +345,6 @@ else if (_activeTab == "data")
         _theme = e.Value?.ToString() ?? "light";
         Cfg.SetCustom("theme", _theme);
         await JS.InvokeVoidAsync("setTheme", _theme);
-    }
-
-    private async Task OnRemoteLabelsToggled(ChangeEventArgs e)
-    {
-        Features.SetEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels, (bool)(e.Value ?? false));
-        if (Features.IsEnabled(Qubic.Services.Features.WalletFeature.RemoteLabels))
-            await RefreshLabels();
-        else
-            StaticData.Disable();
     }
 
     private async Task OnFeatureChanged()
@@ -404,6 +449,8 @@ else if (_activeTab == "data")
         var tab = System.Web.HttpUtility.ParseQueryString(uri.Query)["tab"];
         if (tab == "vault") { Nav.NavigateTo("/accounts"); return; } // vault management moved to the Vault page
         if (!string.IsNullOrEmpty(tab)) _activeTab = tab;
+        // Simple mode shows a compact pane; an explicit ?tab= deep link opens the full Advanced settings.
+        _showAdvancedInSimple = !string.IsNullOrEmpty(tab);
     }
 
 }

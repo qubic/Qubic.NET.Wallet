@@ -79,6 +79,45 @@
   <data name="Nav_Settings" xml:space="preserve">
     <value>Paramètres</value>
   </data>
+  <data name="Nav_More" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="Nav_MoreHint" xml:space="preserve">
+    <value>Afficher plus de pages dans le menu</value>
+  </data>
+  <data name="UiMode_WizardTitle" xml:space="preserve">
+    <value>Bienvenue dans Qubic Wallet</value>
+  </data>
+  <data name="UiMode_WizardQuestion" xml:space="preserve">
+    <value>Comment voulez-vous utiliser le portefeuille ? Vous pouvez changer cela à tout moment dans les paramètres.</value>
+  </data>
+  <data name="UiMode_SimpleTitle" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="UiMode_SimpleDesc" xml:space="preserve">
+    <value>L'essentiel : envoyer, recevoir et suivre votre solde.</value>
+  </data>
+  <data name="UiMode_AdvancedTitle" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="UiMode_AdvancedDesc" xml:space="preserve">
+    <value>Tout : trading, gouvernance, outils de développement et toutes les options.</value>
+  </data>
+  <data name="ST_UiMode" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="ST_UiModeHelp" xml:space="preserve">
+    <value>Simple n'affiche que l'essentiel. Avancé affiche toutes les fonctionnalités.</value>
+  </data>
+  <data name="Send_MoreOptions" xml:space="preserve">
+    <value>Plus d'options</value>
+  </data>
+  <data name="Send_TickAutoNote" xml:space="preserve">
+    <value>La synchronisation est gérée automatiquement — aucune connaissance des ticks requise.</value>
+  </data>
+  <data name="Common_ShowAll" xml:space="preserve">
+    <value>Tout afficher</value>
+  </data>
   <data name="Language_Title" xml:space="preserve">
     <value>Langue</value>
   </data>
@@ -103,8 +142,20 @@
   <data name="Common_Clear" xml:space="preserve">
     <value>Effacer</value>
   </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
   <data name="Common_Close" xml:space="preserve">
     <value>Fermer</value>
+  </data>
+  <data name="Common_Reconnect" xml:space="preserve">
+    <value>Reconnecter</value>
   </data>
   <data name="Shell_Vault" xml:space="preserve">
     <value>Coffre</value>
@@ -615,9 +666,6 @@
   </data>
   <data name="Common_AmountField" xml:space="preserve">
     <value>Montant</value>
-  </data>
-  <data name="Common_Remove" xml:space="preserve">
-    <value>Retirer</value>
   </data>
   <data name="Common_Load" xml:space="preserve">
     <value>Charger</value>
@@ -1161,6 +1209,36 @@
   </data>
   <data name="Common_Connecting" xml:space="preserve">
     <value>Connexion...</value>
+  </data>
+  <data name="TH_UnifiedTitle" xml:space="preserve">
+    <value>Historique des transactions</value>
+  </data>
+  <data name="TH_UnifiedSubtitle" xml:space="preserve">
+    <value>Une seule liste : vos envois apparaissent en même temps que votre historique synchronisé complet.</value>
+  </data>
+  <data name="TH_UnifiedAll" xml:space="preserve">
+    <value>Toutes les transactions</value>
+  </data>
+  <data name="TH_UnifiedMine" xml:space="preserve">
+    <value>Mes envois</value>
+  </data>
+  <data name="TH_UnifiedPendingBadge" xml:space="preserve">
+    <value>diffusion</value>
+  </data>
+  <data name="TH_UnifiedNoSync" xml:space="preserve">
+    <value>Aucune transaction synchronisée pour le moment. Vos envois sont suivis ici ; votre historique complet apparaît au fur et à mesure de la synchronisation.</value>
+  </data>
+  <data name="TH_UnifiedNoMatch" xml:space="preserve">
+    <value>Aucune transaction ne correspond aux filtres actuels.</value>
+  </data>
+  <data name="TH_UnifiedTo" xml:space="preserve">
+    <value>Vers</value>
+  </data>
+  <data name="TH_UnifiedFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="TH_UnifiedTick" xml:space="preserve">
+    <value>Tick</value>
   </data>
   <data name="TH_Title" xml:space="preserve">
     <value>Historique des transactions</value>
@@ -1951,9 +2029,6 @@
   <data name="ST_Tab_Transactions" xml:space="preserve">
     <value>Transactions</value>
   </data>
-  <data name="ST_Tab_Labels" xml:space="preserve">
-    <value>Libellés</value>
-  </data>
   <data name="ST_Tab_Data" xml:space="preserve">
     <value>Données</value>
   </data>
@@ -1980,12 +2055,6 @@
   </data>
   <data name="ST_FeaturesIntro" xml:space="preserve">
     <value>Les fonctionnalités optionnelles sont désactivées sauf si vous les activez ici. Désactivées, elles ne s'exécutent pas du tout.</value>
-  </data>
-  <data name="ST_RefreshLabels" xml:space="preserve">
-    <value>Actualiser les libellés</value>
-  </data>
-  <data name="ST_RemoteLabels" xml:space="preserve">
-    <value>Charger les libellés depuis le registre distant</value>
   </data>
   <data name="ST_AutoResend" xml:space="preserve">
     <value>Renvoyer automatiquement les transactions échouées</value>
@@ -3586,5 +3655,131 @@ Frais : 100 QU</value>
   </data>
   <data name="CCF_ErrInvalidDest" xml:space="preserve">
     <value>Identité de destination invalide.</value>
+  </data>
+  <data name="Simple_TotalBalance" xml:space="preserve">
+    <value>Solde total</value>
+  </data>
+  <data name="Simple_HideAmounts" xml:space="preserve">
+    <value>Masquer les soldes</value>
+  </data>
+  <data name="Simple_ShowAmounts" xml:space="preserve">
+    <value>Afficher les soldes</value>
+  </data>
+  <data name="Simple_Accounts" xml:space="preserve">
+    <value>Vos adresses</value>
+  </data>
+  <data name="Simple_AddAddress" xml:space="preserve">
+    <value>Ajouter une adresse</value>
+  </data>
+  <data name="Simple_AddAddressHint" xml:space="preserve">
+    <value>Générez une adresse supplémentaire dans le même coffre.</value>
+  </data>
+  <data name="Simple_AddAddressLabel" xml:space="preserve">
+    <value>Libellé de la nouvelle adresse</value>
+  </data>
+  <data name="Simple_AddAddressConfirm" xml:space="preserve">
+    <value>Ajouter l'adresse</value>
+  </data>
+  <data name="Simple_AddAddressDone" xml:space="preserve">
+    <value>L'adresse {0} a été ajoutée à votre coffre. Elle est maintenant active.</value>
+  </data>
+  <data name="Simple_AddAddressFailed" xml:space="preserve">
+    <value>Impossible d'ajouter l'adresse : {0}</value>
+  </data>
+  <data name="Simple_QuickActions" xml:space="preserve">
+    <value>Actions rapides</value>
+  </data>
+  <data name="Simple_HistoryTitle" xml:space="preserve">
+    <value>Activité récente</value>
+  </data>
+  <data name="Simple_ViewOnExplorer" xml:space="preserve">
+    <value>Voir sur l'explorateur</value>
+  </data>
+  <data name="Simple_ShowTable" xml:space="preserve">
+    <value>Afficher le tableau</value>
+  </data>
+  <data name="Simple_ShowCards" xml:space="preserve">
+    <value>Afficher les cartes</value>
+  </data>
+  <data name="Simple_TblAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Simple_TblBalance" xml:space="preserve">
+    <value>Solde</value>
+  </data>
+  <data name="Simple_TblActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Simple_AssetsFor" xml:space="preserve">
+    <value>Actifs de {0}</value>
+  </data>
+  <data name="Simple_ShowAssets" xml:space="preserve">
+    <value>Voir les actifs</value>
+  </data>
+  <data name="Simple_OpenAssetsPage" xml:space="preserve">
+    <value>Ouvrir la page des actifs</value>
+  </data>
+  <data name="Simple_AssetsLoadFailed" xml:space="preserve">
+    <value>Impossible de charger les actifs : {0}</value>
+  </data>
+  <data name="Simple_ViewAllHistory" xml:space="preserve">
+    <value>Voir toute l'activité</value>
+  </data>
+  <data name="Simple_HideDetails" xml:space="preserve">
+    <value>Afficher les détails en mode Avancé</value>
+  </data>
+  <data name="Simple_ReceiveFor" xml:space="preserve">
+    <value>Recevoir sur {0}</value>
+  </data>
+  <data name="Simple_SendFrom" xml:space="preserve">
+    <value>Envoyer depuis {0}</value>
+  </data>
+  <data name="Simple_ReceiveInfo" xml:space="preserve">
+    <value>Partagez ce code ou cette adresse pour recevoir des QU. Le partager est sûr : il ne permet jamais de dépenser.</value>
+  </data>
+  <data name="Simple_HistorySubtitle" xml:space="preserve">
+    <value>Tout ce que cette adresse a envoyé et reçu.</value>
+  </data>
+  <data name="Simple_ExportCsv" xml:space="preserve">
+    <value>Exporter en CSV</value>
+  </data>
+  <data name="Simple_CsvSent" xml:space="preserve">
+    <value>Envoyé</value>
+  </data>
+  <data name="Simple_CsvReceived" xml:space="preserve">
+    <value>Reçu</value>
+  </data>
+  <data name="Simple_CsvTo" xml:space="preserve">
+    <value>À</value>
+  </data>
+  <data name="Simple_CsvFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="Simple_GoBack" xml:space="preserve">
+    <value>Retour à l'aperçu</value>
+  </data>
+  <data name="Simple_SettingsTitle" xml:space="preserve">
+    <value>Paramètres du portefeuille</value>
+  </data>
+  <data name="Simple_SettingsIntro" xml:space="preserve">
+    <value>L'essentiel. Tout le reste se trouve en mode Avancé.</value>
+  </data>
+  <data name="Simple_OpenAdvanced" xml:space="preserve">
+    <value>Paramètres avancés</value>
+  </data>
+  <data name="Simple_ManageAddresses" xml:space="preserve">
+    <value>Gérer les adresses</value>
+  </data>
+  <data name="Simple_ManageAddressesDesc" xml:space="preserve">
+    <value>Renommez, examinez et basculez entre vos adresses.</value>
+  </data>
+  <data name="Simple_BalanceError" xml:space="preserve">
+    <value>Impossible de charger les soldes. Vérifiez votre connexion.</value>
+  </data>
+  <data name="Simple_NewAddressLabel" xml:space="preserve">
+    <value>Nouvelle adresse</value>
+  </data>
+  <data name="Simple_OpenAdvancedDesc" xml:space="preserve">
+    <value>Réseaux, fonctions, import/export de données et toutes les autres options.</value>
   </data>
 </root>
