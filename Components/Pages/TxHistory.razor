@@ -426,6 +426,10 @@ else
         Reconciler.OnReconciled += _onReconciled;
         WalletStorage.Sync.OnSyncStateChanged += OnSyncChanged;
         Seed.OnSeedChanged += OnSeedChanged;
+        // Default scope is "All transactions": load the synced rows up front
+        // so a fresh page load shows history immediately.
+        if (WalletStorage.IsOpen)
+            LoadAllTransactions();
     }
 
     /// <summary>The active address changed (header switcher / Send sender / card Send):
