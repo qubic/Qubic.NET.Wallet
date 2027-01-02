@@ -425,6 +425,30 @@ else
         TickMonitor.OnTickChanged += OnTickChanged;
         Reconciler.OnReconciled += _onReconciled;
         WalletStorage.Sync.OnSyncStateChanged += OnSyncChanged;
+        Seed.OnSeedChanged += OnSeedChanged;
+        // Default scope is "All transactions": load the synced rows up front
+        // so a fresh page load shows history immediately.
+        if (WalletStorage.IsOpen)
+            LoadAllTransactions();
+    }
+
+    /// <summary>The active address changed (header switcher / Send sender / card Send):
+    /// the wallet DB was swapped under us, so reload the synced rows and reset
+    /// paging + expanded details to the new address's data.</summary>
+    private void OnSeedChanged()
+    {
+        if (_disposed) return;
+        InvokeAsync(() =>
+        {
+            if (_disposed) return;
+            _allTransactions = null;
+            _allOffset = 0;
+            _expandedHash = null;
+            _allExpandedHash = null;
+            if (_scope == Scope.All && WalletStorage.IsOpen)
+                LoadAllTransactions();
+            StateHasChanged();
+        });
     }
 
     private void OnTrackerChanged()
@@ -533,7 +557,9 @@ else
         var s = row.Stored!;
         if (s.Success == true) return ("bg-success", Loc["TH_St_Confirmed"].Value);
         if (s.Success == false) return ("bg-danger", Loc["TH_St_Failed"].Value);
-        return ("bg-secondary", Loc["TH_UnifiedPendingBadge"].Value);
+        // Synced rows exist in the chain archive by definition — they are
+        // confirmed; only the money-flew outcome is unknown.
+        return ("bg-success", Loc["TH_St_Confirmed"].Value);
     }
 
     private void PrevPage()
@@ -723,5 +749,6 @@ else
         if (_onReconciled != null) Reconciler.OnReconciled -= _onReconciled;
         TickMonitor.OnTickChanged -= OnTickChanged;
         WalletStorage.Sync.OnSyncStateChanged -= OnSyncChanged;
+        Seed.OnSeedChanged -= OnSeedChanged;
     }
 }
