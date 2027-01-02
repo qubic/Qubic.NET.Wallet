@@ -14,7 +14,7 @@
     font-display: block;
 }
 
-.mi {
+.qb-mode-simple .mi {
     font-family: "Material Icons";
     font-weight: normal;
     font-style: normal;
@@ -44,7 +44,7 @@
     --ww-text: #ffffff;
     --ww-text-muted: rgba(255, 255, 255, 0.6);
     --ww-text-faint: rgba(255, 255, 255, 0.4);
-    --ww-border: rgba(255, 255, 255, 0.08);
+    --ww-border: #222930;
     --ww-nav-active: #494F55;
 
     background: var(--ww-bg);
@@ -434,7 +434,7 @@
 }
 
 /* Explorer glyph next to the identity (web wallet has one on every card). */
-.qb-simple-explore {
+.qb-mode-simple .qb-simple-explore {
     color: var(--ww-text-muted);
     background: none;
     border: none;
@@ -443,7 +443,7 @@
     line-height: 1;
 }
 
-.qb-simple-explore:hover {
+.qb-mode-simple .qb-simple-explore:hover {
     color: var(--ww-accent);
 }
 
